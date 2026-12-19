@@ -1,0 +1,9 @@
+node_modules/
+dist/
+!prototype/dist/
+.angular/
+test-results/
+playwright-report/
+*.png
+!docs/**/*.png
+.env

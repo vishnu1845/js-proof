@@ -1,0 +1,66 @@
+# JSProof: guide for Claude
+
+JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angular 22 site). **Read this file first**, then `docs/VISION.md` (why and what), `docs/ARCHITECTURE.md` (how the code works), `docs/PRACTICE-LAB.md` (the hero feature), `docs/CONTENT-GUIDE.md` (how to write a lesson and its exercises) and `docs/ROADMAP.md` (status and plan). The syllabus is `docs/SYLLABUS.md`, generated from `syllabus/syllabus.mjs`.
+
+**One line:** every example runs live in the reader's browser, and every lesson ends with practice where the reader writes and runs real code, with tests, hints and a solution they can show and hide.
+
+## Status
+
+**Phase 0: not started.** The repo holds the plan, the syllabus, the tested Practice Lab engine (`scaffold/`), a working prototype (`prototype/`) and the scripts. The Angular app does not exist yet: the first session follows `docs/SETUP.md`.
+
+## Working with Vishnu
+
+- Replies are casual and brief. He often writes "bro", "dude", Hinglish. Lessons, notes and exercises are always in **simple English**.
+- **Never commit or push.** Vishnu does every git commit and push himself. When work is done and every check is green, stop and tell him it's ready, with a one-line suggested commit message.
+- **"next"** means: build the next topic in `docs/ROADMAP.md` → "Build order", end to end (checklist below), then reply in 4–6 short lines.
+- Code: the simplest, cleanest approach; section comments as `// SECTION NAME` (no `// ===== =====` banners). No line without a reason.
+- **Names in examples:** classic anime names (Naruto, Goku, Mikasa, Sasuke, Itachi, Kakashi, Luffy, Zoro) or classic modern names (Alex, Alice, Sarah). Never old-style names, and not his own name.
+- In public text about him (README, About page) he is a **"Software Developer"**, not "Angular developer".
+
+## "next": definition of done for a topic
+
+1. **Read the outline** in the topic's `topic.ts` (generated from `syllabus/syllabus.mjs`). Keep its slugs and order; if a lesson should change, change `syllabus.mjs` and regenerate (`node scripts/gen-syllabus.mjs --app`).
+2. **Check every fact against a primary source:** MDN, the ECMAScript spec (tc39.es/ecma262), TC39's finished-proposals list for ES years. Never trust memory or blog posts for "which ES year" or "which browsers". Then **run it**: every claim in the notes must be shown by a runnable example.
+3. **Build each lesson** in `src/app/topics/NN-topic/<slug>/`:
+   - `notes.md` (format in `docs/CONTENT-GUIDE.md`): definition, runnable examples (` ```js run ` with an ` ```output ` block under each), how it works, key points, remember.
+   - `exercises.ts`: 1–3 exercises (`Exercise[]` from `@practice/exercise.model`); the reference is `11-closures/what-is-a-closure/exercises.ts`.
+   - A custom `demo` component only when a code block can't show it (an animation of the event loop, a DOM sandbox).
+   - Register the lesson in `lessons.ts` and add `{ slug, title, es }` to `topic.ts` → `lessons`.
+4. **Glossary:** new terms in `src/app/glossary/glossary-terms.ts` (A–Z), link first mentions with `[[term]]`, run the link script (same workflow as NgMastery).
+5. **Prove it, in this order, all green:** `npm run format`, `npm run lint`, `npm run test:ci`, `npm run check:exercises` (every solution passes, every starter fails, every predicted output matches, in Chromium, Firefox and WebKit), `npm run build`, `npm run e2e` (every page at 360px, no console errors, every ` ```js run ` block prints its ` ```output `).
+6. **Docs:** update the counters in `docs/ROADMAP.md` and the Status line above.
+7. **Notion** (if the connector is available): fill the topic's page under "JavaScript" (format below).
+8. **Stop.** Reply in 4–6 short lines: what's ready, the surprising facts the runs showed, any engine differences, the suggested commit message, what's next.
+
+## Commands (once the app exists)
+
+```bash
+npm start                                    # dev server on :4200
+npm run build                                # production build, every route prerendered (static site)
+npm run check:exercises -- 11-closures       # prove one topic's exercises (add --browser=all for 3 engines)
+node scripts/gen-syllabus.mjs --app          # regenerate topic.ts outlines from syllabus/syllabus.mjs
+cd prototype && node build.mjs               # rebuild the one-file Practice Lab prototype
+```
+
+## Rules that keep the site honest
+
+- **The browser is the source of truth.** If a run disagrees with MDN or with what you expected, the run wins; find out why and say it in the notes.
+- **Every ES-year claim** matches TC39's finished-proposals table. ES2026 = upsert (`Map.prototype.getOrInsert`), `Iterator.concat`, JSON.parse source text, Uint8Array Base64/hex, `Array.fromAsync`, `Error.isError`, `Math.sumPrecise`. Temporal and `using` are **ES2027**.
+- **Engine differences are content, not bugs.** When Firefox or Safari prints a different error message or doesn't support a feature yet, record it (` ```output firefox `) and show it on the page.
+- **The sandbox is the only place reader code runs.** Never `eval` reader code on the site's page; never add `allow-same-origin` to the frame.
+
+## Notion page format
+
+Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p/43bb4674b643813e9cadda574ee6f0f9), named like `11 · Scope Chain & Closures`. It starts with the lesson checklist (from the syllabus). When the topic is built, replace the content with:
+
+1. The checklist, every item ticked (`- [x]`).
+2. `---`, then per lesson: `## 1️⃣ Title`, a blue callout `<callout icon="📌" color="blue_bg">` with the definition, a short code block with its output, a key-points list, and one green callout `<callout icon="🧪" color="green_bg">` naming the lesson's exercises.
+3. `## ⚡ Rapid-fire`: 10–15 bullets, `- <b>question?</b> → short answer`.
+
+## Lessons learned
+
+(Add hard-won lessons here as the build goes, like NgMastery's CLAUDE.md.)
+
+- **Inlining a big bundle into one HTML file:** escape `<script`, `</script` and `<!--` as `\x3C…` (see `prototype/build.mjs`). A `<!--` inside a regex in a library (acorn has one) plus a `<script` string puts the HTML parser in "script data double escaped" state and the page silently never runs.
+- **The sandbox frame has an opaque origin**, so the real `localStorage` throws `SecurityError` there. The runtime installs an in-memory Storage in the frame; storage lessons run with `env: 'dom'`.
+- **Only Chromium was available in the planning workspace**; Firefox and WebKit were never run there. The first CI run in all three engines is the real cross-engine test.

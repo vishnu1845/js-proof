@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JSProof · Practice Lab prototype</title>
+    <meta name="claude:search" content="An interactive JavaScript lesson page about closures. You run and edit a code example, then solve three exercises in a code editor: predict the output, write a function, fix a bug, with hidden tests, hints and a solution you can show and hide. Dark theme with a yellow JavaScript accent, like an online coding tutorial or playground." />
+    <style>
+      :root {
+        --bg: #1a1a19;
+        --sidebar-bg: #141413;
+        --surface: #222221;
+        --raised: #2b2b29;
+        --border: #34342f;
+        --text: #ecebe6;
+        --text-2: #c3c1b8;
+        --muted: #9a988f;
+        --muted-2: #6f6d66;
+        --accent: #f7df1e;
+        --accent-2: #ffb547;
+        --accent-soft: rgba(247, 223, 30, 0.35);
+        --code-bg: #161615;
+        --active-line: rgba(255, 255, 255, 0.035);
+        --selection: rgba(247, 223, 30, 0.22);
+        --success: #5fd38d;
+        --success-soft: rgba(95, 211, 141, 0.12);
+        --danger: #ff7a70;
+        --danger-soft: rgba(255, 122, 112, 0.13);
+        --warn: #f5c451;
+        --syn-keyword: #ff9d6c;
+        --syn-string: #a8dba0;
+        --syn-number: #f5c451;
+        --syn-comment: #7c7a72;
+        --syn-fn: #8cc8ff;
+        --syn-def: #ecebe6;
+        --syn-prop: #d6c8ff;
+        --syn-type: #ffd479;
+        --syn-punct: #a7a59c;
+        --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --radius: 12px;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
+      a { color: var(--accent); }
+      code { font-family: var(--mono); font-size: 0.88em; background: var(--raised); padding: 0.1em 0.35em; border-radius: 5px; }
+      .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: var(--sidebar-bg); border-bottom: 1px solid var(--border); }
+      .logo { font-weight: 800; letter-spacing: -0.02em; font-size: 18px; }
+      .logo b { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .proto { font-size: 12px; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 99px; }
+      main { max-width: 860px; margin: 0 auto; padding: 28px 20px 80px; }
+      .crumbs { color: var(--muted); font-size: 14px; }
+      h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.2; margin: 6px 0 12px; letter-spacing: -0.02em; }
+      h2 { font-size: 22px; margin: 40px 0 8px; letter-spacing: -0.01em; }
+      h3 { font-size: 18px; margin: 10px 0 4px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .badge { font-size: 12px; padding: 3px 10px; border-radius: 99px; background: var(--raised); color: var(--text-2); border: 1px solid var(--border); text-decoration: none; }
+      .badge.ok { color: var(--success); }
+      .callout { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 14px 18px; }
+      .callout p { margin: 0; }
+      ul.points { padding-left: 20px; } ul.points li { margin: 6px 0; }
+      .lead { color: var(--text-2); margin-top: 0; }
+
+      button { font: 600 14px/1 var(--sans); border-radius: 9px; padding: 9px 13px; cursor: pointer; border: 1px solid var(--border); background: var(--raised); color: var(--text); display: inline-flex; align-items: center; gap: 8px; min-height: 38px; }
+      button:hover:not([disabled]) { border-color: var(--muted-2); }
+      button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      button[disabled] { opacity: 0.55; cursor: default; }
+      .btn-primary { background: var(--accent); color: #1a1a19; border-color: transparent; }
+      .btn-primary:hover:not([disabled]) { filter: brightness(1.06); border-color: transparent; }
+      .btn-ghost { background: transparent; }
+      kbd { font: 11px var(--mono); opacity: 0.7; border: 1px solid currentColor; border-radius: 4px; padding: 1px 4px; }
+      .spacer { flex: 1; }
+      .meta { color: var(--muted); font-size: 12px; }
+
+      .editor { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+      .editor .cm-editor { max-height: 420px; }
+
+      .example { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+      .example-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+      .tag { font: 600 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; padding-left: 4px; }
+      .example-foot { padding: 6px 4px 0; }
+      #example.is-editing .example { border-color: var(--accent-soft); }
+
+      .console { margin-top: 8px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; font: 13px/1.55 var(--mono); padding: 6px 0; max-height: 280px; overflow: auto; }
+      .log { padding: 3px 12px; white-space: pre-wrap; overflow-wrap: anywhere; border-bottom: 1px solid rgba(255,255,255,0.03); }
+      .log:last-child { border-bottom: 0; }
+      .log-error { color: var(--danger); background: var(--danger-soft); }
+      .log-warn { color: var(--warn); }
+      .log-muted { color: var(--muted); font-family: var(--sans); font-size: 13px; }
+      .log-icon { margin-right: 8px; }
+
+      .exercise { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin: 18px 0; }
+      .ex-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .kind { font: 700 12px var(--sans); padding: 3px 10px; border-radius: 99px; }
+      .kind-predict { background: rgba(140, 200, 255, 0.14); color: #8cc8ff; }
+      .kind-write { background: rgba(247, 223, 30, 0.14); color: var(--accent); }
+      .kind-fix { background: rgba(255, 122, 112, 0.14); color: var(--danger); }
+      .kind-polyfill { background: rgba(214, 200, 255, 0.14); color: #d6c8ff; }
+      .level { font-size: 12px; color: var(--muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 99px; }
+      .chip { font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--border); }
+      .chip-new { color: var(--muted); }
+      .chip-tried { color: var(--warn); }
+      .chip-solved { color: var(--success); border-color: rgba(95,211,141,0.4); }
+      .chip-help { color: #8cc8ff; }
+      .prompt { color: var(--text-2); margin: 4px 0 12px; }
+      .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+      .guess-label { display: grid; gap: 6px; margin-top: 12px; font-size: 14px; color: var(--text-2); font-weight: 600; }
+      .guess { width: 100%; resize: vertical; background: var(--code-bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font: 14px/1.5 var(--mono); }
+      .guess:focus { outline: 2px solid var(--accent-soft); }
+      .verdict { margin-top: 10px; }
+      .verdict.is-pass, .verdict.is-fail { border-radius: 10px; padding: 12px 14px; }
+      .verdict.is-pass { background: var(--success-soft); }
+      .verdict.is-fail { background: var(--danger-soft); }
+      .compare { font: 13px/1.6 var(--mono); margin-top: 8px; white-space: pre-wrap; }
+      .compare .ok { color: var(--success); } .compare .bad { color: var(--danger); }
+      .explain { color: var(--text-2); margin: 10px 0 0; font-size: 15px; }
+      .hints { margin: 10px 0 0; padding-left: 22px; color: var(--text-2); }
+      .hints li { margin: 6px 0; padding: 8px 12px; background: rgba(247,223,30,0.06); border: 1px solid rgba(247,223,30,0.18); border-radius: 10px; }
+      .hints:empty { display: none; }
+      .results { margin-top: 10px; }
+      .tabs { display: flex; gap: 4px; }
+      .tab { min-height: 32px; padding: 6px 12px; font-size: 13px; background: transparent; border-color: transparent; color: var(--muted); }
+      .tab.is-active { color: var(--text); background: var(--raised); border-color: var(--border); }
+      .tests { margin-top: 8px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 0; }
+      .test-summary { padding: 6px 14px 10px; font-weight: 700; }
+      .test-summary.is-pass { color: var(--success); } .test-summary.is-fail { color: var(--danger); }
+      .test { display: flex; gap: 10px; padding: 5px 14px; font-size: 14px; }
+      .test.pass .test-icon { color: var(--success); } .test.fail .test-icon { color: var(--danger); }
+      .test-detail { margin: 0 14px 6px 36px; padding: 8px 10px; background: var(--danger-soft); border-radius: 8px; font: 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+      .test-detail .lbl { color: var(--muted); font-family: var(--sans); }
+      .tests .explain { padding: 0 14px 6px; }
+      .solution { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+      .solution-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+      footer.note { color: var(--muted); font-size: 13px; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 16px; }
+      @media (max-width: 520px) {
+        main { padding: 20px 14px 60px; }
+        .exercise { padding: 14px; }
+        kbd { display: none; }
+        .meta { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar"><span class="logo">JS<b>Proof</b></span><span class="proto">Practice Lab · prototype</span></div>
+    <main>
+      <div class="crumbs">Part 2 · Functions &amp; Scope › 11 · Scope Chain &amp; Closures</div>
+      <h1>What a closure is</h1>
+      <div class="badges">
+        <span class="badge">Core</span>
+        <span class="badge ok">Baseline: widely available</span>
+        <a class="badge" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures" target="_blank" rel="noopener">MDN ↗</a>
+        <span class="badge">Hero topic</span>
+      </div>
+
+      <div class="callout">
+        <p>A <strong>closure</strong> is a function together with the variables of the place where it was created. The function keeps using those variables even after the outer function has returned.</p>
+      </div>
+
+      <h2>Example</h2>
+      <p class="lead">Every example runs for real in your browser. Press <strong>Run</strong>, or <strong>Edit</strong> to change it and run your own version. Try <code>while (true) {}</code> too: the sandbox stops it.</p>
+      <div id="example"></div>
+
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>Every function in JavaScript is a closure: it remembers the scope it was <strong>created</strong> in, not the one it is called from.</li>
+        <li>Each call of the outer function makes <strong>new</strong> variables, so <code>hello</code> and <code>namaste</code> don't share <code>greeting</code>.</li>
+        <li>Closures give private state without classes: only the inner functions can reach the variable.</li>
+      </ul>
+
+      <h2>Practice</h2>
+      <p class="lead">Write and run real code. Tests check your answer, hints unlock one at a time, and the solution stays hidden until you ask for it. Your code and progress are saved in this browser.</p>
+      <div id="exercises"></div>
+
+      <footer class="note">Prototype of the JSProof Practice Lab. Your code runs in a separate Web Worker sandbox (killed after 2.5 s if it never finishes), with CodeMirror 6 as the editor. Running on: <span id="engine"></span>.</footer>
+    </main>
+    <script>/*__APP__*/</script>
+  </body>
+</html>

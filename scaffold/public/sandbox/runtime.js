@@ -1,0 +1,443 @@
+// SANDBOX RUNTIME
+// Runs inside the sandbox (a Web Worker, or a sandboxed iframe for DOM lessons), never on the site's page.
+// No imports: the runner inlines this file as text. It:
+//   1. captures console.* and streams each line to the host, formatted like DevTools
+//   2. tracks timers, so we know when the reader's code has really finished
+//   3. runs the reader's code (+ hidden tests in the same scope) as a module or classic script
+//   4. runs test() blocks and reports pass/fail with readable expected/received values
+//
+// Host → sandbox: { type: 'run', code, tests, mode: 'module' | 'script', settleMs, testTimeoutMs }
+// Sandbox → host: { type: 'log', level, text, indent } · { type: 'phase', phase: 'loaded' } · { type: 'clear' }
+//                 { type: 'done', ok, error, tests, timersLeft, ms }
+(function () {
+  'use strict';
+  const G = globalThis;
+  const IS_WORKER = typeof G.importScripts === 'function';
+  const post = IS_WORKER ? (m) => G.postMessage(m) : (m) => G.parent.postMessage({ __jsp: true, ...m }, '*');
+  const now = () => G.performance.now();
+
+  // INSPECT
+  // Formats any value the way Chrome DevTools prints it in console.log, so learners see familiar output.
+  const MAX_ITEMS = 100;
+  const MAX_DEPTH = 3;
+
+  function quote(s) {
+    return "'" + s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n') + "'";
+  }
+
+  function keyText(k) {
+    if (typeof k === 'symbol') return '[' + k.toString() + ']';
+    return /^[A-Za-z_$][\w$]*$/.test(k) ? k : quote(k);
+  }
+
+  function fnText(f) {
+    const src = Function.prototype.toString.call(f);
+    if (/^class[\s{]/.test(src)) return 'class ' + (f.name || '(anonymous)');
+    const name = f.name || '(anonymous)';
+    const params = (src.match(/^[^(]*\(([^)]*)\)/) || [, ''])[1].replace(/\s+/g, ' ').trim();
+    if (/^(async\s*)?\(?[\w$\s,]*\)?\s*=>/.test(src) && !/^function/.test(src)) return src.length < 40 ? src : name + ' => {…}';
+    const prefix = /^async/.test(src) ? 'async ƒ ' : /^function\s*\*|^\*/.test(src) ? 'ƒ* ' : 'ƒ ';
+    return prefix + name + '(' + params + ')';
+  }
+
+  function ctorName(o) {
+    const proto = Object.getPrototypeOf(o);
+    if (proto === null) return '[Object: null prototype]';
+    const c = proto.constructor;
+    return c && typeof c === 'function' && c.name && c !== Object ? c.name : '';
+  }
+
+  function inspect(v, depth, seen, nested) {
+    switch (typeof v) {
+      case 'string': return nested ? quote(v) : v;
+      case 'number': return Object.is(v, -0) ? '-0' : String(v);
+      case 'bigint': return v + 'n';
+      case 'boolean': return String(v);
+      case 'undefined': return 'undefined';
+      case 'symbol': return v.toString();
+      case 'function': return fnText(v);
+    }
+    if (v === null) return 'null';
+    if (seen.includes(v)) return '[Circular]';
+    if (depth > MAX_DEPTH) return Array.isArray(v) ? '[Array]' : '{…}';
+    const next = seen.concat([v]);
+    const sub = (x) => inspect(x, depth + 1, next, true);
+
+    if (v instanceof Error || Object.prototype.toString.call(v) === '[object Error]') {
+      const head = (v.name || 'Error') + (v.message ? ': ' + v.message : '');
+      return nested ? head : head + (v.cause !== undefined ? ' { cause: ' + sub(v.cause) + ' }' : '');
+    }
+    if (v instanceof Date) return isNaN(v) ? 'Invalid Date' : v.toISOString();
+    if (v instanceof RegExp) return String(v);
+    if (typeof Promise !== 'undefined' && v instanceof Promise) return 'Promise {…}';
+    if (v instanceof WeakMap) return 'WeakMap {}';
+    if (v instanceof WeakSet) return 'WeakSet {}';
+    if (v instanceof Map) {
+      const items = [...v].slice(0, MAX_ITEMS).map(([k, val]) => sub(k) + ' => ' + sub(val));
+      return 'Map(' + v.size + ') {' + items.join(', ') + (v.size > MAX_ITEMS ? ', …' : '') + '}';
+    }
+    if (v instanceof Set) {
+      const items = [...v].slice(0, MAX_ITEMS).map(sub);
+      return 'Set(' + v.size + ') {' + items.join(', ') + (v.size > MAX_ITEMS ? ', …' : '') + '}';
+    }
+    if (ArrayBuffer.isView(v) && !(v instanceof DataView)) {
+      return v.constructor.name + '(' + v.length + ') [' + Array.from(v.slice(0, MAX_ITEMS)).join(', ') + ']';
+    }
+    if (Array.isArray(v)) {
+      const out = [];
+      let holes = 0;
+      const flush = () => { if (holes) { out.push(holes === 1 ? 'empty' : 'empty × ' + holes); holes = 0; } };
+      for (let i = 0; i < Math.min(v.length, MAX_ITEMS); i++) {
+        if (!(i in v)) { holes++; continue; }
+        flush();
+        out.push(sub(v[i]));
+      }
+      flush();
+      if (v.length > MAX_ITEMS) out.push('… ' + (v.length - MAX_ITEMS) + ' more');
+      const extra = Object.keys(v).filter((k) => !/^\d+$/.test(k)).map((k) => keyText(k) + ': ' + sub(v[k]));
+      return '[' + out.concat(extra).join(', ') + ']';
+    }
+    // plain objects and class instances
+    const name = ctorName(v);
+    const keys = Reflect.ownKeys(v).filter((k) => Object.getOwnPropertyDescriptor(v, k).enumerable);
+    const parts = keys.slice(0, MAX_ITEMS).map((k) => {
+      const d = Object.getOwnPropertyDescriptor(v, k);
+      const val = 'value' in d ? sub(d.value) : d.get && d.set ? '[Getter/Setter]' : d.get ? '[Getter]' : '[Setter]';
+      return keyText(k) + ': ' + val;
+    });
+    if (keys.length > MAX_ITEMS) parts.push('…');
+    return (name ? name + ' ' : '') + '{' + parts.join(', ') + '}';
+  }
+
+  const show = (v) => inspect(v, 0, [], false);
+  const showNested = (v) => inspect(v, 0, [], true);
+
+  // CONSOLE
+  // Supports %s %d %i %f %o %O %c substitutions like browsers do.
+  function formatArgs(args) {
+    if (typeof args[0] === 'string' && /%[sdifoOc%]/.test(args[0])) {
+      let i = 1;
+      const head = args[0].replace(/%([sdifoOc%])/g, (m, t) => {
+        if (t === '%') return '%';
+        if (i >= args.length) return m;
+        const a = args[i++];
+        if (t === 's') return typeof a === 'string' ? a : show(a);
+        if (t === 'd' || t === 'i') return String(parseInt(a, 10));
+        if (t === 'f') return String(parseFloat(a));
+        if (t === 'c') return '';
+        return showNested(a);
+      });
+      return [head].concat(args.slice(i).map(show)).join(' ');
+    }
+    return args.map(show).join(' ');
+  }
+
+  let indent = 0;
+  const counts = new Map();
+  const timers = new Map();
+  const emit = (level, text) => post({ type: 'log', level, text, indent });
+
+  const fakeConsole = {
+    log: (...a) => emit('log', formatArgs(a)),
+    info: (...a) => emit('info', formatArgs(a)),
+    debug: (...a) => emit('debug', formatArgs(a)),
+    warn: (...a) => emit('warn', formatArgs(a)),
+    error: (...a) => emit('error', formatArgs(a)),
+    dir: (v) => emit('log', showNested(v)),
+    trace: (...a) => emit('log', 'Trace: ' + formatArgs(a)),
+    assert: (cond, ...a) => { if (!cond) emit('error', 'Assertion failed' + (a.length ? ': ' + formatArgs(a) : '')); },
+    group: (...a) => { if (a.length) emit('log', formatArgs(a)); indent++; },
+    groupCollapsed: (...a) => { if (a.length) emit('log', formatArgs(a)); indent++; },
+    groupEnd: () => { indent = Math.max(0, indent - 1); },
+    count: (label = 'default') => { const n = (counts.get(label) || 0) + 1; counts.set(label, n); emit('log', label + ': ' + n); },
+    countReset: (label = 'default') => counts.delete(label),
+    time: (label = 'default') => timers.set(label, now()),
+    timeLog: (label = 'default') => emit('log', label + ': ' + (now() - (timers.get(label) ?? now())).toFixed(3) + ' ms'),
+    timeEnd: (label = 'default') => { emit('log', label + ': ' + (now() - (timers.get(label) ?? now())).toFixed(3) + ' ms'); timers.delete(label); },
+    clear: () => post({ type: 'clear' }),
+    table: (data) => emit('table', tableText(data)),
+  };
+
+  function tableText(data) {
+    if (data === null || typeof data !== 'object') return show(data);
+    const rows = Object.entries(data);
+    const cols = [];
+    for (const [, r] of rows) if (r && typeof r === 'object') for (const k of Object.keys(r)) if (!cols.includes(k)) cols.push(k);
+    const head = ['(index)'].concat(cols.length ? cols : ['Value']);
+    const body = rows.map(([i, r]) => [i].concat(cols.length ? cols.map((c) => (r && c in r ? showNested(r[c]) : '')) : [showNested(r)]));
+    const widths = head.map((h, c) => Math.max(h.length, ...body.map((row) => String(row[c]).length)));
+    const line = (cells) => cells.map((x, c) => String(x).padEnd(widths[c])).join(' │ ');
+    return [line(head), widths.map((w) => '─'.repeat(w)).join('─┼─'), ...body.map(line)].join('\n');
+  }
+
+  Object.defineProperty(G, 'console', { value: fakeConsole, configurable: true, writable: true });
+
+  // STORAGE (frame only)
+  // The frame has an opaque origin, so the real localStorage throws a SecurityError. Lessons about storage
+  // get an in-memory Storage with the same API instead (it starts empty on every run).
+  if (!IS_WORKER) {
+    class MemoryStorage {
+      #data = new Map();
+      get length() { return this.#data.size; }
+      key(i) { return [...this.#data.keys()][i] ?? null; }
+      getItem(k) { return this.#data.has(String(k)) ? this.#data.get(String(k)) : null; }
+      setItem(k, v) { this.#data.set(String(k), String(v)); }
+      removeItem(k) { this.#data.delete(String(k)); }
+      clear() { this.#data.clear(); }
+    }
+    for (const name of ['localStorage', 'sessionStorage']) {
+      let works = true;
+      try { void G[name]; } catch { works = false; }
+      if (!works) Object.defineProperty(G, name, { value: new MemoryStorage(), configurable: true });
+    }
+  }
+
+  // TIMERS
+  // Track pending timers so "done" means the code really finished, not just its first sync part.
+  const pending = new Set();
+  const realSetTimeout = G.setTimeout.bind(G);
+  const realClearTimeout = G.clearTimeout.bind(G);
+  const realSetInterval = G.setInterval.bind(G);
+  const realClearInterval = G.clearInterval.bind(G);
+
+  G.setTimeout = function (fn, ms, ...args) {
+    const id = realSetTimeout(() => { pending.delete(id); typeof fn === 'function' ? fn(...args) : (0, eval)(fn); }, ms);
+    pending.add(id);
+    return id;
+  };
+  G.clearTimeout = (id) => { pending.delete(id); realClearTimeout(id); };
+  G.setInterval = function (fn, ms, ...args) {
+    const id = realSetInterval(fn, ms, ...args);
+    pending.add(id);
+    return id;
+  };
+  G.clearInterval = (id) => { pending.delete(id); realClearInterval(id); };
+
+  // ERRORS
+  // Map a stack trace back to a line of the reader's code.
+  let programUrl = '';
+  let userLines = 0;
+
+  function lineOf(err) {
+    const stack = (err && err.stack) || '';
+    const at = stack.indexOf(programUrl);
+    if (!programUrl || at < 0) return null;
+    const m = stack.slice(at + programUrl.length).match(/^:(\d+)(?::(\d+))?/);
+    return m ? Number(m[1]) : null;
+  }
+
+  function describe(err, where) {
+    const isErr = err instanceof Error || Object.prototype.toString.call(err) === '[object Error]';
+    const text = isErr ? (err.name || 'Error') + ': ' + err.message : 'Uncaught ' + showNested(err);
+    const line = isErr ? lineOf(err) : null;
+    return { text, line: line && line <= userLines ? line : null, inTests: !!(line && line > userLines), where };
+  }
+
+  const uncaught = [];
+  function reportUncaught(err, where) {
+    const d = describe(err, where);
+    uncaught.push(d);
+    emit('error', (where === 'promise' ? 'Uncaught (in promise) ' : 'Uncaught ') + d.text + (d.line ? '  (line ' + d.line + ')' : ''));
+  }
+  // while the program loads, load() reports its error itself (once)
+  let loading = false;
+  G.addEventListener('error', (e) => { e.preventDefault(); if (!loading) reportUncaught(e.error ?? e.message, 'error'); });
+  G.addEventListener('unhandledrejection', (e) => { e.preventDefault(); reportUncaught(e.reason, 'promise'); });
+
+  // TESTS
+  const tests = [];
+  G.test = (name, fn) => tests.push({ name, fn });
+  G.it = G.test;
+
+  function deepEqual(a, b, seen = []) {
+    if (Object.is(a, b)) return true;
+    if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+    if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+    if (seen.some(([x, y]) => x === a && y === b)) return true;
+    seen = seen.concat([[a, b]]);
+    if (a instanceof Date) return a.getTime() === b.getTime();
+    if (a instanceof RegExp) return String(a) === String(b);
+    if (a instanceof Map) {
+      if (a.size !== b.size) return false;
+      for (const [k, v] of a) if (!b.has(k) || !deepEqual(v, b.get(k), seen)) return false;
+      return true;
+    }
+    if (a instanceof Set) {
+      if (a.size !== b.size) return false;
+      for (const v of a) if (!b.has(v)) return false;
+      return true;
+    }
+    if (Array.isArray(a) && a.length !== b.length) return false;
+    const ka = Reflect.ownKeys(a);
+    const kb = Reflect.ownKeys(b);
+    if (ka.length !== kb.length) return false;
+    return ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && deepEqual(a[k], b[k], seen));
+  }
+
+  class AssertionError extends Error {
+    constructor(message, expected, received) {
+      super(message);
+      this.name = 'AssertionError';
+      this.expected = expected;
+      this.received = received;
+    }
+  }
+
+  G.expect = function expect(received) {
+    const make = (negate) => {
+      const check = (pass, what, expected, showExpected = true) => {
+        if (pass !== negate) return;
+        throw new AssertionError(
+          'expected ' + showNested(received) + (negate ? ' not ' : ' ') + what + (showExpected ? ' ' + showNested(expected) : ''),
+          showExpected ? showNested(expected) : undefined,
+          showNested(received),
+        );
+      };
+      return {
+        toBe: (exp) => check(Object.is(received, exp), 'to be', exp),
+        toEqual: (exp) => check(deepEqual(received, exp), 'to equal', exp),
+        toBeTruthy: () => check(!!received, 'to be truthy', null, false),
+        toBeFalsy: () => check(!received, 'to be falsy', null, false),
+        toBeNull: () => check(received === null, 'to be', null),
+        toBeUndefined: () => check(received === undefined, 'to be', undefined),
+        toBeNaN: () => check(Number.isNaN(received), 'to be', NaN),
+        toBeCloseTo: (exp, digits = 2) => check(Math.abs(received - exp) < 10 ** -digits / 2, 'to be close to', exp),
+        toBeGreaterThan: (exp) => check(received > exp, 'to be greater than', exp),
+        toBeLessThan: (exp) => check(received < exp, 'to be less than', exp),
+        toContain: (exp) => check(received != null && received.includes(exp), 'to contain', exp),
+        toHaveLength: (exp) => check(received != null && received.length === exp, 'to have length', exp),
+        toBeInstanceOf: (C) => check(received instanceof C, 'to be an instance of', C),
+        toThrow: (exp) => {
+          if (typeof received !== 'function') throw new AssertionError('toThrow() needs a function: expect(() => …).toThrow()');
+          let thrown = null;
+          let didThrow = false;
+          try { received(); } catch (e) { didThrow = true; thrown = e; }
+          const msg = thrown && thrown.message;
+          const matches = !didThrow ? false
+            : exp === undefined ? true
+            : exp instanceof RegExp ? exp.test(msg)
+            : typeof exp === 'function' ? thrown instanceof exp
+            : String(msg).includes(exp);
+          if (matches !== negate) return;
+          throw new AssertionError(
+            negate ? 'expected the function not to throw, but it threw ' + showNested(thrown)
+              : didThrow ? 'expected it to throw ' + showNested(exp) + ' but it threw ' + showNested(thrown)
+              : 'expected the function to throw' + (exp === undefined ? '' : ' ' + showNested(exp)) + ', but it did not throw',
+          );
+        },
+      };
+    };
+    const api = make(false);
+    api.not = make(true);
+    api.resolves = { toBe: async (e) => expect(await received).toBe(e), toEqual: async (e) => expect(await received).toEqual(e) };
+    api.rejects = {
+      toThrow: async (e) => {
+        try { await received; } catch (err) { return expect(() => { throw err; }).toThrow(e); }
+        throw new AssertionError('expected the promise to reject, but it resolved');
+      },
+    };
+    return api;
+  };
+
+  // Logs of the run, for exercises that check output: expect(logs()).toEqual(['0', '1', '2'])
+  const logLines = [];
+  G.logs = () => logLines.slice();
+  for (const level of ['log', 'info']) {
+    fakeConsole[level] = (...a) => {
+      const text = formatArgs(a);
+      logLines.push(text);
+      emit(level, text);
+    };
+  }
+
+  // wait for a promise, but give up after ms
+  function within(promise, ms, label) {
+    return new Promise((resolve, reject) => {
+      const t = realSetTimeout(() => reject(new Error(label + ' did not finish in ' + ms + ' ms')), ms);
+      Promise.resolve(promise).then((v) => { realClearTimeout(t); resolve(v); }, (e) => { realClearTimeout(t); reject(e); });
+    });
+  }
+
+  const tick = () => new Promise((r) => realSetTimeout(r, 0));
+
+  // RUN
+  async function load(code, mode) {
+    const blob = new Blob([code], { type: 'text/javascript' });
+    programUrl = URL.createObjectURL(blob);
+    if (IS_WORKER) {
+      if (mode === 'module') await import(programUrl);
+      else G.importScripts(programUrl);
+      return;
+    }
+    // iframe: a real <script>, so DOM lessons behave like a normal page
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      if (mode === 'module') s.type = 'module';
+      s.src = programUrl;
+      const onError = (e) => { G.removeEventListener('error', onError, true); reject(e.error || new Error(e.message)); };
+      G.addEventListener('error', onError, true);
+      s.onload = () => { G.removeEventListener('error', onError, true); resolve(); };
+      document.body.appendChild(s);
+    });
+  }
+
+  async function start({ code, tests: testCode = '', mode = 'module', settleMs = 2000, testTimeoutMs = 2000 }) {
+    const t0 = now();
+    userLines = code.split('\n').length;
+    // tests share the reader's scope: same module (or same global scope for scripts)
+    const program = testCode ? code + '\n;\n' + testCode : code;
+    let error = null;
+
+    try {
+      loading = true;
+      await load(program, mode);
+    } catch (e) {
+      const d = describe(e, 'run');
+      error = d;
+      emit('error', 'Uncaught ' + d.text + (d.line ? '  (line ' + d.line + ')' : ''));
+    }
+
+    loading = false;
+    // the synchronous part finished: the host stops its "infinite loop" watchdog
+    post({ type: 'phase', phase: 'loaded' });
+
+    // let microtasks of the main code finish before tests run
+    await tick();
+
+    const results = [];
+    if (!error) {
+      for (const t of tests) {
+        try {
+          await within(t.fn(), testTimeoutMs, 'The test');
+          results.push({ name: t.name, pass: true });
+        } catch (e) {
+          const isAssertion = e && e.name === 'AssertionError';
+          results.push({
+            name: t.name,
+            pass: false,
+            message: isAssertion ? e.message : describe(e, 'test').text,
+            expected: isAssertion ? e.expected : undefined,
+            received: isAssertion ? e.received : undefined,
+          });
+        }
+      }
+    }
+
+    // wait until no timers are pending (or settleMs passes), so setTimeout output is complete
+    const deadline = now() + settleMs;
+    while (pending.size && now() < deadline) await new Promise((r) => realSetTimeout(r, 15));
+    await tick();
+
+    post({
+      type: 'done',
+      ok: !error && uncaught.length === 0 && results.every((r) => r.pass),
+      error,
+      uncaught: uncaught.length,
+      tests: results,
+      timersLeft: pending.size,
+      ms: Math.round(now() - t0),
+    });
+  }
+
+  G.__jspStart = start;
+})();

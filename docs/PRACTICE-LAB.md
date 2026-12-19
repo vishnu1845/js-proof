@@ -1,0 +1,129 @@
+# Practice Lab
+
+The hero feature. Readers don't only read code: they **run every example, edit it, and solve exercises** with tests, hints and a solution they can show and hide, on the same page as the lesson.
+
+- **Try it:** `prototype/dist/practice-lab.html` (one file, open it in a browser). Built from `prototype/src` with the real engine.
+- **Engine source:** `scaffold/src/app/practice/` (moves to `src/app/practice/` in setup) and `scaffold/public/sandbox/`.
+- **Status:** the engine and checker are built and tested in Chromium (both sandbox paths, plus the static-file setup the site will use). The Angular components are Phase 1.
+
+## What the reader gets
+
+### 1. Runnable examples (every ` ```js run ` block in the notes)
+
+| Control | What it does |
+| --- | --- |
+| **▶ Run** (Ctrl/⌘ + Enter) | Runs the code in the sandbox; console output appears under it, formatted like DevTools |
+| **✎ Edit** | The read-only block becomes an editor. Change anything, run again |
+| **↺ Reset** | Back to the original code |
+| **Open in Playground** | The full-page editor with this code (Phase 1) |
+| Footer | "Ran in Chrome 158 · V8 · 4 ms", so the reader knows which engine answered |
+
+Before the first run, the block shows the ` ```output ` the author recorded (proven in CI), labelled "Expected output". After a run it shows what *this* browser printed.
+
+### 2. Exercises (the Practice section at the end of each lesson)
+
+| Kind | The reader… | Checked by |
+| --- | --- | --- |
+| **Predict** | reads code and types what it logs, then runs it | comparing the guess with the real console output (forgiving about spaces and quote style, strict about order and values) |
+| **Write** | writes code from a starter | hidden tests |
+| **Fix** | repairs broken code | hidden tests |
+| **Polyfill** | rebuilds a built-in (`myMap`, `myBind`, `promiseAll`) | hidden tests with edge cases |
+
+Every exercise card has:
+
+- **Run** (Ctrl/⌘ + Enter): runs the code *and* the hidden tests in the same scope. Tabs: **Console** and **Tests N/M**. A failing test shows *Expected* and *Received*.
+- **💡 Hint (n/3)**: hints unlock one at a time, from a nudge to almost the answer.
+- **👁 Show solution / 🙈 Hide solution**: the reference answer, read-only, with a short explanation. Showing it before solving marks the exercise "Solved with help" (honest, not punishing).
+- **⇄ Compare with mine**: a unified diff of the reader's code against the solution.
+- **↺ Reset**: back to the starter.
+- **Status chip**: Not started · In progress · Solved · Solved with help.
+- **Autosave**: the reader's code and progress are saved in `localStorage` as they type.
+- After a predict reveal, the code becomes editable ("change `var` to `let` and run it again").
+
+### 3. Playground (`/playground`, Phase 1)
+
+A full-page editor with console, any example opens there, and the code is shared by URL (compressed into the `#hash` with lz-string, so nothing is stored on a server).
+
+### 4. Practice index (`/practice`, Phase 3)
+
+Every exercise on the site, filterable by topic, kind, level, status and "interview classics". Plus a review queue: missed predictions come back after 1, 3 and 7 days.
+
+## How the engine works
+
+```text
+lesson page ──runCode(factory, { code, tests, mode, env })──► SandboxFactory
+                                                              │
+                         env: 'worker' (default)              │            env: 'dom'
+              new Worker('/sandbox/worker.js') ◄──────────────┴──────────► <iframe sandbox="allow-scripts"
+                     │  importScripts('runtime.js')                          src="/sandbox/frame.html">
+                     ▼                                                        + loop protection (acorn)
+            runtime: console capture · timer tracking · test()/expect() · run code+tests as module/script
+                     │
+                     └──► postMessage: log lines (streamed) … then { done, tests, error, timersLeft, ms }
+```
+
+| File | Role |
+| --- | --- |
+| `public/sandbox/runtime.js` | Runs **inside** the sandbox. No imports. Captures `console.*` (log, info, warn, error, table, group, count, time, assert, dir), formats values like DevTools (`[1, empty, 3]`, `Map(1) {'a' => 1}`, `-0`, `10n`, class instances, circular refs), tracks timers so "done" means really done, provides `test()`, `expect()` and `logs()`, maps error stack traces back to the reader's line. In the frame it installs an in-memory `localStorage`/`sessionStorage` (the real ones throw on an opaque origin) |
+| `public/sandbox/worker.js`, `frame.html` | The two sandbox shells. Static files: cached, no `blob:` workers needed |
+| `practice/runner/run-code.ts` | Host side, framework-free: starts a fresh sandbox per run, streams logs, enforces limits, terminates or removes the sandbox when done |
+| `practice/runner/site-sandbox.ts` | The site's factory; lazy-loads loop protection only for DOM runs |
+| `practice/runner/loop-protect.ts` | For the frame (it may share the page's thread): every loop checks the clock and throws after the limit. Inserts code on the same line so error line numbers stay right |
+| `practice/check-prediction.ts` | Compares a predicted output with the real one, line by line |
+| `practice/exercise.model.ts` | The `Exercise` and `ExerciseProgress` types |
+| `scripts/check-exercises.mjs` | CI proof for every `exercises.ts` (see below) |
+
+### Limits and modes
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `mode` | `'module'` | Strict mode, top-level `await`, `import()`. Use `'script'` for sloppy-mode lessons (`this` in a plain function, `var` on the global object) |
+| `env` | `'worker'` | `'dom'` for code that needs `document`/`window` (DOM, events, storage, rendering) |
+| `syncLimitMs` | 2500 | The synchronous part must finish in this time, or the worker is killed ("Is there an infinite loop?") |
+| `settleMs` | 2000 | After the code runs, wait up to this long for pending timers, so `setTimeout` output is complete |
+| `testTimeoutMs` | 2000 | Per test |
+
+### Test API (inside tests)
+
+```js
+test('name in plain English', () => { /* or async () => {} */ });
+expect(x).toBe(y)            // Object.is
+expect(x).toEqual(y)         // deep: arrays, objects, Map, Set, Date, NaN
+expect(fn).toThrow()         // also toThrow('message part'), toThrow(/regex/), toThrow(TypeError)
+expect(x).toBeTruthy() · toBeFalsy() · toBeNull() · toBeUndefined() · toBeNaN()
+expect(x).toBeCloseTo(0.3) · toBeGreaterThan(n) · toBeLessThan(n) · toContain(v) · toHaveLength(n) · toBeInstanceOf(C)
+expect(x).not.toBe(y)        // .not works with every matcher
+await expect(promise).resolves.toBe(v) · await expect(promise).rejects.toThrow('msg')
+logs()                       // console lines printed so far: expect(logs()).toEqual(['0', '1'])
+```
+
+### Security
+
+- Reader code **never** runs on the site's page. Workers have no DOM and are terminated after each run. The frame is `sandbox="allow-scripts"` **without** `allow-same-origin`, so it has an opaque origin: no access to the site's DOM, cookies or storage (tested: reading `parent.document` throws `SecurityError`).
+- Messages from the frame are accepted only when `e.source` is that frame.
+- Each run uses a new worker or frame: no state leaks between runs or between exercises.
+
+## Proving exercises (CI)
+
+`node scripts/check-exercises.mjs [filter] [--browser=chromium|firefox|webkit|all]` bundles every `exercises.ts` with esbuild and runs it through the same runtime and runner in real browsers:
+
+- write / fix / polyfill: the **solution passes every test**, and the **starter fails at least one** (otherwise the exercise teaches nothing).
+- predict: the code logs **exactly** `output`, and typing that output is accepted.
+- ids are unique, there are 1–3 hints, nothing hangs.
+
+Tested in the planning workspace: the sample passes, and a deliberately broken copy (wrong predicted output, broken solution) is caught with clear messages. Add it to `package.json` as `"check:exercises": "node scripts/check-exercises.mjs"` and to CI with `--browser=all`.
+
+## Angular components to build (Phase 1)
+
+| Component | Job |
+| --- | --- |
+| `<app-code-editor>` | CodeMirror 6 wrapper: `value` model, `readonly` input, `runRequested` output (Ctrl/⌘ + Enter), JS language, the site theme. Lazy: imported only inside `@defer` blocks |
+| `<app-run-example>` | Renders a ` ```js run ` block: prerendered `<pre>` (SEO, no layout shift) → on first interaction `@defer (on interaction; prefetch on viewport)` swaps in the editor. Run / Edit / Reset / Open in Playground, console, engine label |
+| `<app-code-lab>` | One exercise card: everything in "Exercises" above |
+| `<app-practice-section>` | Loads a lesson's `exercises.ts` `@defer (on viewport)` and lists the cards |
+| `ConsoleView` | Renders log lines (levels, indent, `console.table` as a real table) |
+| `PracticeStore` | `localStorage` progress per `topic/lesson/exercise`, SSR-safe (reuse NgMastery's `browser-storage.ts`), exposes signals for the sidebar badges and topic progress |
+| `RunnerService` | Wraps `runCode` + `siteSandbox()`; one place to change limits |
+| `/playground` page | Full-page editor, URL hash sharing |
+
+Port the prototype's UI (it's plain DOM in `prototype/src/main.ts`) into these components; keep the behaviour and the CSS variables.

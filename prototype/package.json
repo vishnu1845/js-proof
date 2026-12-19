@@ -1,0 +1,25 @@
+{
+  "name": "jsproof-practice-lab-prototype",
+  "version": "1.0.0",
+  "description": "One-file prototype of the JSProof Practice Lab",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc -p .",
+    "test": "python test_proto.py"
+  },
+  "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/merge": "^6.13.0",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "acorn": "^8.19.2",
+    "acorn-walk": "^8.3.5",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "typescript": "^7.1.2"
+  },
+  "private": true
+}

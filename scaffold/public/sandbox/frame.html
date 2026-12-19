@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- The sandbox frame for DOM lessons. The site loads it as <iframe sandbox="allow-scripts">, which gives it
+     an opaque origin: the reader's code gets a real document but can't touch the site, its storage or cookies. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>JSProof sandbox</title>
+    <script src="runtime.js"></script>
+  </head>
+  <body>
+    <script>
+      window.addEventListener('message', (e) => {
+        if (e.source === window.parent && e.data && e.data.type === 'run') __jspStart(e.data);
+      });
+    </script>
+  </body>
+</html>
