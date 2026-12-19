@@ -6,7 +6,7 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 
 ## Status
 
-**Phase 0: not started.** The repo holds the plan, the syllabus, the tested Practice Lab engine (`scaffold/`), a working prototype (`prototype/`) and the scripts. The Angular app does not exist yet: the first session follows `docs/SETUP.md`.
+**Phase 0: done (19 Dec 2026), not deployed yet.** The Angular 22 app runs on NgMastery's shell: 10 parts and 52 topics in the sidebar as "Soon", no lessons yet, static prerender, CI for three engines. The engine from `scaffold/` now lives in `src/app/practice/` and `public/sandbox/`. **Next: Phase 1, the Practice Lab** (`docs/ROADMAP.md`).
 
 ## Working with Vishnu
 
@@ -63,4 +63,7 @@ Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p
 
 - **Inlining a big bundle into one HTML file:** escape `<script`, `</script` and `<!--` as `\x3C…` (see `prototype/build.mjs`). A `<!--` inside a regex in a library (acorn has one) plus a `<script` string puts the HTML parser in "script data double escaped" state and the page silently never runs.
 - **The sandbox frame has an opaque origin**, so the real `localStorage` throws `SecurityError` there. The runtime installs an in-memory Storage in the frame; storage lessons run with `env: 'dom'`.
-- **Only Chromium was available in the planning workspace**; Firefox and WebKit were never run there. The first CI run in all three engines is the real cross-engine test.
+- **Only Chromium is available in Claude's cloud workspace** (its firewall blocks Playwright's Firefox and WebKit downloads). Run three-engine checks on Vishnu's PC or in CI. The first three-engine run (19 Dec 2026, Windows) passed: the closures exercises and every page, in Chromium, Firefox and WebKit.
+- **Generated files must already be Prettier-clean.** `gen-syllabus.mjs` writes `topic.ts` with one space before `//` and double quotes around titles with an apostrophe, so regenerating never breaks `format:check`.
+- **Unit tests can't use `node:fs`**: the Angular Vitest runner bundles specs for a browser-like environment. To check files by name, use a dynamic import with a template literal (`import(\`./${folder}/topic.ts\`)`): esbuild bundles every match, and a wrong name fails the test.
+- **Static hosts need a top-level `404.html`.** Without one, Cloudflare Pages treats the site as a single-page app and answers every unknown URL with the home page. `postbuild` copies the prerendered `/404` page there; `scripts/serve-static.mjs` serves the build the same way for e2e.

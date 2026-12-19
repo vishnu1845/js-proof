@@ -8,7 +8,7 @@ A free, open-source JavaScript course where every example runs live in your brow
 ![Angular](https://img.shields.io/badge/Built%20with-Angular%2022-dd0031?logo=angular&logoColor=white)
 ![Status](https://img.shields.io/badge/status-in%20build-ffb547)
 
-> **Status:** planning done, build starting. The syllabus, the Practice Lab engine and a working prototype are in this repo. See [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status:** Phase 0 done: the Angular app runs, with the full syllabus listed and no lessons yet. Next is the Practice Lab (Phase 1). See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## What makes it different
 
@@ -45,8 +45,13 @@ Open [`prototype/dist/practice-lab.html`](prototype/dist/practice-lab.html) in a
 Start with [CLAUDE.md](CLAUDE.md), then [docs/VISION.md](docs/VISION.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PRACTICE-LAB.md](docs/PRACTICE-LAB.md), [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) and [docs/SETUP.md](docs/SETUP.md).
 
 ```bash
-node scripts/gen-syllabus.mjs             # syllabus/syllabus.mjs → docs/SYLLABUS.md + topic files
-node scripts/check-exercises.mjs          # prove every exercise in a real browser (--browser=all for 3 engines)
+npm install
+npx playwright install                    # Chromium, Firefox and WebKit for the checks
+npm start                                 # dev server on http://localhost:4200
+npm run build                             # static site in dist/js-proof/browser, every route prerendered
+npm run e2e                               # every page in 3 engines at 360px (after a build)
+npm run check:exercises -- --browser=all  # prove every exercise in Chromium, Firefox and WebKit
+npm run gen:syllabus                      # syllabus/syllabus.mjs → docs/SYLLABUS.md + topic files
 cd prototype && npm install && node build.mjs   # rebuild the prototype
 ```
 

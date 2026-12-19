@@ -1,0 +1,117 @@
+<section class="hero">
+  <div class="hero-copy">
+    <h1 class="hero-title">
+      JavaScript,
+      <span class="hero-proof">proven.</span>
+    </h1>
+    <p class="hero-text">
+      The whole language in 52 topics, from your first variable to the event loop. Every example
+      runs live in your browser, and every lesson ends with practice: you write real code, run the
+      tests, and get hints when you're stuck.
+    </p>
+    <div class="hero-actions">
+      @if (startUrl(); as url) {
+        <a class="btn btn-primary" [routerLink]="url">{{ startLabel() }}</a>
+      }
+      <a class="btn" routerLink="/about">How this site is built</a>
+    </div>
+    <p class="hero-status">
+      @if (catalog.lessonPath.length) {
+        {{ catalog.lessonPath.length }} of {{ catalog.plannedLessonCount }} lessons are live.
+        @if (progress.doneCount()) {
+          You have finished {{ progress.doneCount() }}.
+        }
+      } @else {
+        Early access: the first lessons are being written. {{ catalog.plannedLessonCount }} lessons
+        are planned.
+      }
+    </p>
+  </div>
+
+  <!-- A taste of the "predict" exercises: guess first, then reveal -->
+  <figure class="hero-card">
+    <figcaption class="card-label">What does this log?</figcaption>
+    <pre class="card-code"><code>console.log([10, 10, 10].map(parseInt));</code></pre>
+    <details class="card-answer">
+      <summary>Show the answer</summary>
+      <pre class="card-output"><code>[10, NaN, 2]</code></pre>
+      <p>
+        <code>map</code>
+        passes the index too, so the calls are
+        <code>parseInt('10', 0)</code>
+        ,
+        <code>parseInt('10', 1)</code>
+        and
+        <code>parseInt('10', 2)</code>
+        . Radix 1 is invalid, and "10" in base 2 is 2.
+      </p>
+    </details>
+  </figure>
+</section>
+
+<section class="map" aria-labelledby="map-title">
+  <div class="map-head">
+    <h2 id="map-title">The syllabus</h2>
+    <p class="map-hint">
+      @if (liveTopicCount === catalog.topics.length) {
+        All {{ liveTopicCount }} topics are ready. Each one uses only what the topics before it
+        teach.
+      } @else {
+        {{ liveTopicCount }} of {{ catalog.topics.length }} topics are ready. The rest follow in
+        this order, and each topic uses only what the topics before it teach.
+        <span class="hero-key">★ marks a hero topic, built first and with the most practice.</span>
+      }
+    </p>
+  </div>
+
+  <div class="parts">
+    @for (part of catalog.parts; track part.id) {
+      <section class="part" [attr.aria-label]="part.title">
+        <h3 class="part-title">{{ part.title }}</h3>
+        <ol class="topics">
+          @for (topic of part.topics; track topic.id) {
+            <li>
+              @if (isLive(topic)) {
+                <a
+                  class="topic is-live"
+                  [routerLink]="'/' + topic.slug"
+                  [style.--built]="builtShare(topic)"
+                >
+                  <span class="topic-no">{{ topicNumber(topic) }}</span>
+                  <span class="topic-title">
+                    {{ topic.title }}
+                    @if (topic.hero) {
+                      <span class="hero-star" aria-hidden="true">★</span>
+                      <span class="visually-hidden">(hero topic)</span>
+                    }
+                  </span>
+                  <span class="topic-meta">
+                    @if (progress.isTopicDone(topic)) {
+                      <ng-icon class="topic-done" name="lucideCircleCheck" aria-label="Finished" />
+                    }
+                    {{ topic.lessons.length }}/{{ topic.outline.length }}
+                    <span class="visually-hidden">lessons ready</span>
+                  </span>
+                </a>
+              } @else {
+                <div class="topic" [class.is-next]="topic.id === nextTopicId">
+                  <span class="topic-no">{{ topicNumber(topic) }}</span>
+                  <span class="topic-title">
+                    {{ topic.title }}
+                    @if (topic.hero) {
+                      <span class="hero-star" aria-hidden="true">★</span>
+                      <span class="visually-hidden">(hero topic)</span>
+                    }
+                  </span>
+                  <span class="topic-meta">
+                    {{ topic.id === nextTopicId ? 'Next' : topic.outline.length + ' lessons' }}
+                  </span>
+                </div>
+              }
+            </li>
+          }
+        </ol>
+      </section>
+    }
+  </div>
+</section>

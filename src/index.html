@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="js">
+  <head>
+    <meta charset="utf-8" />
+    <title>JSProof · JavaScript, proven in your browser</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Learn JavaScript topic by topic. Every example runs live in your browser, and every lesson ends with practice: write real code, run the tests, get hints."
+    />
+    <meta name="theme-color" content="#191919" />
+    <!-- SHARE PREVIEW (LinkedIn, WhatsApp, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSProof" />
+    <meta property="og:title" content="JSProof · JavaScript, proven in your browser" />
+    <meta
+      property="og:description"
+      content="52 topics, from your first variable to the event loop. Every example runs live, and every lesson ends with practice."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // THEME BOOTSTRAP
+      // Runs before Angular starts so a saved light theme never flashes dark.
+      (function () {
+        try {
+          var root = document.documentElement;
+          var mode = localStorage.getItem('jsp-theme') || 'dark';
+          var accent = localStorage.getItem('jsp-accent') || 'js';
+          if (mode === 'system') {
+            mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          root.setAttribute('data-theme', mode === 'light' ? 'light' : 'dark');
+          root.setAttribute('data-accent', accent);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

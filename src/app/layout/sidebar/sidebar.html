@@ -1,0 +1,75 @@
+<div class="brand-row">
+  <a class="brand" routerLink="/" aria-label="JSProof home">
+    <app-logo />
+    <span class="brand-name">
+      JS
+      <span class="brand-proof">Proof</span>
+    </span>
+  </a>
+</div>
+
+<nav class="nav" aria-label="Topics">
+  <a
+    class="nav-link"
+    routerLink="/"
+    routerLinkActive="is-active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    ariaCurrentWhenActive="page"
+  >
+    <ng-icon name="lucideBookOpen" aria-hidden="true" />
+    Roadmap
+  </a>
+
+  <!-- The whole syllabus is listed; topics without lessons yet are greyed out, not links -->
+  @for (part of catalog.parts; track part.id) {
+    <section class="part" [attr.aria-labelledby]="'part-' + part.id">
+      <h2 class="part-title" [id]="'part-' + part.id">{{ part.title }}</h2>
+      <ul class="topics">
+        @for (topic of part.topics; track topic.id) {
+          <li>
+            @if (isLive(topic)) {
+              <a class="topic-link" [routerLink]="'/' + topic.slug" routerLinkActive="is-active">
+                <span class="topic-no">{{ topicNumber(topic) }}</span>
+                <span class="topic-name">{{ topic.title }}</span>
+                @if (progress.isTopicDone(topic)) {
+                  <ng-icon class="topic-done" name="lucideCircleCheck" aria-label="Finished" />
+                }
+              </a>
+            } @else {
+              <span class="topic-link is-soon">
+                <span class="topic-no">{{ topicNumber(topic) }}</span>
+                <span class="topic-name">{{ topic.title }}</span>
+                <span class="soon">Soon</span>
+              </span>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</nav>
+
+<!-- Quiet on purpose: most people reach the glossary from a dotted word in the notes -->
+<div class="sidebar-foot">
+  <span class="foot-count">{{ liveTopicCount }}/{{ catalog.topics.length }} topics ready</span>
+  <span class="foot-links">
+    <a
+      class="foot-link"
+      routerLink="/glossary"
+      routerLinkActive="is-active"
+      ariaCurrentWhenActive="page"
+    >
+      <ng-icon name="lucideBookA" aria-hidden="true" />
+      Glossary
+    </a>
+    <a
+      class="foot-link"
+      routerLink="/about"
+      routerLinkActive="is-active"
+      ariaCurrentWhenActive="page"
+    >
+      <ng-icon name="lucideCode" aria-hidden="true" />
+      About
+    </a>
+  </span>
+</div>

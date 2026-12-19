@@ -1,0 +1,198 @@
+:host {
+  display: block;
+}
+
+.topic {
+  display: grid;
+  // minmax(0, …) lets the column shrink, so a long code line scrolls inside its box
+  // instead of stretching the whole page on phones
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+// TOPIC HEADER
+.topic-head {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.topic-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  font-size: clamp(var(--fs-xl), 4vw, var(--fs-3xl));
+}
+
+.topic-no {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+// LESSON LINKS: all visible on wide screens; on phones one scrolling row, faded at the edges
+.lesson-links {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-inline: calc(var(--space-1) * -1);
+  padding: var(--space-1);
+
+  @media (max-width: 48rem) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 1rem,
+      #000 calc(100% - 2rem),
+      transparent
+    );
+  }
+}
+
+.lesson-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.4rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &.is-active {
+    border-color: var(--border-strong);
+    background: var(--raised);
+    color: var(--text);
+  }
+}
+
+.lesson-index {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-done {
+  color: var(--success);
+}
+
+// LESSON INTRO
+.lesson-intro {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lesson-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  // An API name like ViewContainerRef.createComponent() is one long word: let it wrap on phones
+  h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.done-toggle {
+  min-height: 2rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+
+  &.is-done {
+    border-color: color-mix(in oklab, var(--success) 50%, transparent);
+    color: var(--success);
+  }
+}
+
+.definition {
+  font-size: var(--fs-md);
+}
+
+// NOTES
+.lesson-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  scroll-margin-top: calc(var(--topbar-height) + var(--space-4));
+}
+
+.note-title {
+  font-size: var(--fs-md);
+}
+
+.finish {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// PREVIOUS / NEXT
+.pager {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.pager-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--border-strong);
+    background: var(--surface);
+  }
+
+  &.is-next {
+    justify-content: flex-end;
+    grid-column: -2;
+    text-align: right;
+  }
+}
+
+.pager-label {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.pager-title {
+  display: block;
+  font-weight: 500;
+}
+
+@media (max-width: 40rem) {
+  .pager-link.is-next {
+    grid-column: auto;
+  }
+}
+
+.lesson-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}

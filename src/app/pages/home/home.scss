@@ -1,0 +1,230 @@
+:host {
+  display: grid;
+  gap: var(--space-8);
+}
+
+// HERO: the pitch on the left, a "predict the output" card on the right
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--space-4);
+}
+
+// Lighter weight + tight tracking reads modern; heavy bold reads like an old landing page.
+.hero-title {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.hero-text {
+  color: var(--text-muted);
+  font-size: var(--fs-md);
+  max-width: 38rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+
+  .btn {
+    min-height: 2.75rem;
+    padding-inline: var(--space-5);
+    font-size: var(--fs-base);
+  }
+}
+
+.hero-status {
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+}
+
+// The brand gradient lives on one word
+.hero-proof {
+  background: var(--gradient);
+  background-clip: text;
+  color: transparent;
+}
+
+// PREDICT CARD: the code, then the answer behind a <details>
+.hero-card {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.card-label {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.card-code,
+.card-output {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  font-size: var(--fs-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-output {
+  border-left: 3px solid var(--accent);
+}
+
+.card-answer {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+
+  summary {
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  p {
+    margin: var(--space-3) 0 0;
+  }
+}
+
+// THE SYLLABUS: 52 rows in learning order, grouped by part, in two columns on wide screens
+.map {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.map-head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.map-hint {
+  max-width: 44rem;
+  color: var(--text-muted);
+}
+
+.parts {
+  columns: 2 24rem;
+  column-gap: var(--space-7);
+}
+
+.part {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
+  break-inside: avoid;
+}
+
+.part-title {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.topics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// One topic per row: number, title, then lessons ready or planned
+.topic {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-faint);
+  text-decoration: none;
+}
+
+.topic-no {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.topic-title {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.topic-meta {
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+// A ready topic: full-strength text, and a gradient line as long as the built share
+.topic.is-live {
+  border-bottom-color: transparent;
+  background:
+    var(--gradient) left bottom / var(--built, 100%) 2px no-repeat,
+    linear-gradient(var(--border), var(--border)) left bottom / 100% 1px no-repeat;
+  color: var(--text);
+
+  .topic-no,
+  .topic-meta {
+    color: var(--text-muted);
+  }
+
+  &:hover .topic-title {
+    color: var(--accent);
+  }
+}
+
+.hero-star {
+  color: var(--accent);
+  font-size: var(--fs-xs);
+}
+
+.hero-key {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+}
+
+.topic-done {
+  display: inline-block;
+  margin-right: var(--space-1);
+  color: var(--success);
+  font-size: 0.9rem;
+  vertical-align: -0.2em;
+}
+
+// The next topic to be built
+.topic.is-next {
+  color: var(--text-muted);
+
+  .topic-meta {
+    color: var(--accent);
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}

@@ -1,9 +1,35 @@
-node_modules/
-dist/
-!prototype/dist/
+# Build output
+/dist
+/tmp
+/out-tsc
+/.angular/cache
 .angular/
+!prototype/dist/
+
+# Node
+node_modules/
+npm-debug.log
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Tests
+/coverage
 test-results/
 playwright-report/
+__screenshots__/
+
+# Images (except docs)
 *.png
 !docs/**/*.png
+
+# System and secrets
+.DS_Store
+Thumbs.db
 .env

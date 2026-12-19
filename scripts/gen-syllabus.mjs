@@ -13,7 +13,16 @@ const TOPICS_DIR = join(ROOT, toApp ? 'src/app/topics' : 'scaffold/src/app/topic
 const pad = (n) => String(n).padStart(2, '0');
 const folder = (t) => `${pad(t.id)}-${t.slug}`;
 const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-const ES_LABEL = (es) => (!es ? '' : es === 'web' ? 'Web API' : es === 'node' ? 'Node' : es === 'es5' ? 'ES5' : 'ES' + es.slice(2));
+const ES_LABEL = (es) =>
+  !es
+    ? ''
+    : es === 'web'
+      ? 'Web API'
+      : es === 'node'
+        ? 'Node'
+        : es === 'es5'
+          ? 'ES5'
+          : 'ES' + es.slice(2);
 const LEVEL = { basic: 'Basic', core: 'Core', advanced: 'Advanced' };
 const lessonCount = TOPICS.reduce((n, t) => n + t.lessons.length, 0);
 
@@ -34,7 +43,9 @@ let md = `# JSProof syllabus
 ## Build order
 
 1. **Launch set (1 Jan 2027):** ${LAUNCH.map((id) => `${pad(id)} ${TOPICS[id - 1].title}`).join(' · ')}
-2. **Remaining heroes:** ${HEROES.filter((id) => !LAUNCH.includes(id)).map((id) => `${pad(id)} ${TOPICS[id - 1].title}`).join(' · ')}
+2. **Remaining heroes:** ${HEROES.filter((id) => !LAUNCH.includes(id))
+  .map((id) => `${pad(id)} ${TOPICS[id - 1].title}`)
+  .join(' · ')}
 3. **Then the rest in syllabus order.** Full order: ${BUILD_ORDER.map(pad).join(', ')}
 
 ## Overview
@@ -63,12 +74,34 @@ for (const p of PARTS) {
 // ES feature map: where each edition is taught
 md += `\n## ES feature map\n\nEvery lesson tagged with an edition, newest first. The site's \`/es\` page is generated from the same tags, with a live "supported in your browser?" check.\n\n`;
 const byEs = {};
-for (const t of TOPICS) for (const [slug, title, es] of t.lessons) if (es) (byEs[es] ??= []).push(`${title} (${pad(t.id)}/${slug})`);
-const order = ['es2027', 'es2026', 'es2025', 'es2024', 'es2023', 'es2022', 'es2021', 'es2020', 'es2019', 'es2018', 'es2017', 'es2016', 'es2015', 'es5', 'web', 'node'];
+for (const t of TOPICS)
+  for (const [slug, title, es] of t.lessons)
+    if (es) (byEs[es] ??= []).push(`${title} (${pad(t.id)}/${slug})`);
+const order = [
+  'es2027',
+  'es2026',
+  'es2025',
+  'es2024',
+  'es2023',
+  'es2022',
+  'es2021',
+  'es2020',
+  'es2019',
+  'es2018',
+  'es2017',
+  'es2016',
+  'es2015',
+  'es5',
+  'web',
+  'node',
+];
 for (const es of order) if (byEs[es]) md += `- **${ES_LABEL(es)}:** ${byEs[es].join(' · ')}\n`;
 
 mkdirSync(join(ROOT, 'docs'), { recursive: true });
 writeFileSync(join(ROOT, 'docs/SYLLABUS.md'), md);
+
+// A string literal the way Prettier writes it: single quotes, or double when the text has an apostrophe
+const quote = (text) => (text.includes("'") ? JSON.stringify(text) : `'${text}'`);
 
 // TOPIC FILES
 mkdirSync(TOPICS_DIR, { recursive: true });
@@ -81,8 +114,10 @@ for (const t of TOPICS) {
     continue;
   }
   mkdirSync(dir, { recursive: true });
-  const width = Math.max(...t.lessons.map(([s]) => s.length)) + 4;
-  const outline = t.lessons.map(([slug, title, es]) => `    ${`'${slug}',`.padEnd(width)}// ${title}${es ? ' · ' + ES_LABEL(es) : ''}`).join('\n');
+  // One space before the comment: the same layout Prettier gives, so format:check stays green
+  const outline = t.lessons
+    .map(([slug, title, es]) => `    '${slug}', // ${title}${es ? ' · ' + ES_LABEL(es) : ''}`)
+    .join('\n');
   writeFileSync(
     file,
     `import { Topic } from '@core/models/topic.model';
@@ -90,7 +125,7 @@ for (const t of TOPICS) {
 export const ${camel(t.slug)}Topic: Topic = {
   id: ${t.id},
   slug: '${t.slug}',
-  title: '${t.title.replace(/'/g, "\\'")}',
+  title: ${quote(t.title)},
   part: '${t.part}',
   level: '${t.level}',${t.hero ? '\n  hero: true,' : ''}
   outline: [
@@ -110,7 +145,7 @@ writeFileSync(
 
 /** The ${PARTS.length} parts of the syllabus, in learning order. */
 export const PARTS: readonly Part[] = [
-${PARTS.map((p) => `  { id: '${p.id}', title: '${p.title.replace(/'/g, "\\'")}' },`).join('\n')}
+${PARTS.map((p) => `  { id: '${p.id}', title: ${quote(p.title)} },`).join('\n')}
 ];
 `,
 );
@@ -127,4 +162,6 @@ ${TOPICS.map((t) => `  ${camel(t.slug)}Topic,`).join('\n')}
 `,
 );
 
-console.log(`docs/SYLLABUS.md: ${TOPICS.length} topics, ${lessonCount} lessons · topic files in ${TOPICS_DIR}${skipped ? ` (${skipped} with finished lessons left alone)` : ''}`);
+console.log(
+  `docs/SYLLABUS.md: ${TOPICS.length} topics, ${lessonCount} lessons · topic files in ${TOPICS_DIR}${skipped ? ` (${skipped} with finished lessons left alone)` : ''}`,
+);

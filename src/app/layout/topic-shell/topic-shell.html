@@ -1,0 +1,129 @@
+<article class="topic">
+  <!-- TOPIC HEADER -->
+  <header class="topic-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a routerLink="/">Roadmap</a>
+      <ng-icon name="lucideChevronRight" aria-hidden="true" />
+      <span>{{ part().title }}</span>
+    </nav>
+
+    <h1 class="topic-title">
+      <span class="topic-no" aria-hidden="true">{{ number() }}</span>
+      <span>{{ topic().title }}</span>
+    </h1>
+
+    <nav #lessonNav class="lesson-links" aria-label="Lessons in this topic">
+      @for (item of topic().lessons; track item.slug; let i = $index) {
+        <a
+          class="lesson-link"
+          [routerLink]="item.slug"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >
+          <span class="lesson-index">{{ i + 1 }}</span>
+          {{ item.title }}
+          @if (progress.isDone(topic().slug, item.slug)) {
+            <ng-icon class="lesson-done" name="lucideCircleCheck" aria-label="Done" />
+          }
+        </a>
+      }
+    </nav>
+  </header>
+
+  <!-- LESSON INTRO -->
+  @if (lesson(); as current) {
+    <section class="lesson-intro" aria-labelledby="lesson-title">
+      <div class="lesson-title-row">
+        <h2 id="lesson-title">{{ current.title }}</h2>
+        <button
+          class="done-toggle"
+          type="button"
+          [class.is-done]="isDone()"
+          [attr.aria-pressed]="isDone()"
+          (click)="toggleDone()"
+        >
+          <ng-icon [name]="isDone() ? 'lucideCircleCheck' : 'lucideCheck'" aria-hidden="true" />
+          {{ isDone() ? 'Done' : 'Mark as done' }}
+        </button>
+      </div>
+
+      @if (current.es) {
+        <p class="lesson-badges">
+          <span class="badge">{{ esLabel(current.es) }}</span>
+        </p>
+      }
+
+      @if (notes.value(); as lessonNotes) {
+        <app-markdown class="definition" [content]="lessonNotes.definition" />
+      }
+    </section>
+  }
+
+  <!-- NOTES -->
+  <section class="lesson-panel" aria-label="Notes">
+    @for (section of notes.value()?.sections; track section.title) {
+      <section class="note" [id]="sectionId(section.title)">
+        <h3 class="note-title">
+          {{ section.title }}
+          <a
+            class="anchor"
+            [routerLink]="[]"
+            [fragment]="sectionId(section.title)"
+            [attr.aria-label]="'Link to ' + section.title"
+          >
+            #
+          </a>
+        </h3>
+        @for (block of section.blocks; track $index) {
+          @if (block.kind === 'code') {
+            <app-code-block [code]="block.code" [lang]="block.lang" [label]="block.label" />
+          } @else {
+            <app-markdown [content]="block.markdown" />
+          }
+        }
+      </section>
+    }
+
+    <!-- THE LESSON BODY: Practice and demos (Phase 1) -->
+    <router-outlet #outlet="outlet" (activate)="onLessonOpen(outlet.activatedRouteData)" />
+
+    @if (editUrl(); as url) {
+      <a class="icon-link is-quiet" [href]="url" target="_blank" rel="noopener">
+        <ng-icon name="lucideExternalLink" aria-hidden="true" />
+        Found a mistake? Edit these notes on GitHub
+      </a>
+    }
+  </section>
+
+  <!-- FINISH: where the reader actually finishes, not only at the top -->
+  @if (lesson() && !isDone()) {
+    <div class="finish">
+      <button type="button" class="btn-primary" (click)="finishLesson()">
+        <ng-icon name="lucideCheck" aria-hidden="true" />
+        {{ neighbours().next ? 'Mark as done and continue' : 'Mark as done' }}
+      </button>
+    </div>
+  }
+
+  <!-- PREVIOUS / NEXT -->
+  <nav class="pager" aria-label="Lesson navigation">
+    @if (neighbours().previous; as previous) {
+      <a class="pager-link" [routerLink]="previous.url" aria-keyshortcuts="ArrowLeft">
+        <ng-icon name="lucideArrowLeft" aria-hidden="true" />
+        <span>
+          <span class="pager-label">Previous</span>
+          <span class="pager-title">{{ previous.lesson.title }}</span>
+        </span>
+      </a>
+    }
+    @if (neighbours().next; as next) {
+      <a class="pager-link is-next" [routerLink]="next.url" aria-keyshortcuts="ArrowRight">
+        <span>
+          <span class="pager-label">Next</span>
+          <span class="pager-title">{{ next.lesson.title }}</span>
+        </span>
+        <ng-icon name="lucideArrowRight" aria-hidden="true" />
+      </a>
+    }
+  </nav>
+</article>

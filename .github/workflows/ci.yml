@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps
+
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run test:ci
+
+      # Every exercise proven in Chromium, Firefox and WebKit: solutions pass, starters fail
+      - run: npm run check:exercises -- --browser=all
+
+      - run: npm run build
+
+      # Every prerendered page in all three engines at 360px, with no console errors
+      - run: npm run e2e
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7

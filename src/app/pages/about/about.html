@@ -1,0 +1,70 @@
+<header class="intro">
+  <h1>About this project</h1>
+  <p class="lead">
+    JSProof is a free, open-source JavaScript course. It covers the language in 52 topics, every
+    example runs live in your browser, and every lesson ends with practice that checks your code.
+  </p>
+</header>
+
+<section class="block" aria-labelledby="how-title">
+  <h2 id="how-title">How it is built</h2>
+  <dl class="highlights">
+    @for (item of highlights; track item.title) {
+      <div class="highlight">
+        <dt>{{ item.title }}</dt>
+        <dd>{{ item.text }}</dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<section class="block" aria-labelledby="stack-title">
+  <h2 id="stack-title">Stack</h2>
+  <table class="data-table">
+    <tbody>
+      <tr>
+        <th scope="row">Framework</th>
+        <td>Angular 22 (standalone, signals, zoneless), prerendered to a static site</td>
+      </tr>
+      <tr>
+        <th scope="row">Language</th>
+        <td>TypeScript 6 in strict mode, strict templates</td>
+      </tr>
+      <tr>
+        <th scope="row">Styling</th>
+        <td>Our own design system in SCSS with CSS variables (dark, light, system)</td>
+      </tr>
+      <tr>
+        <th scope="row">Code</th>
+        <td>Shiki for highlighting, CodeMirror 6 for editing, Web Workers for running</td>
+      </tr>
+      <tr>
+        <th scope="row">Testing</th>
+        <td>Vitest through the Angular CLI, Playwright in Chromium, Firefox and WebKit</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="block" aria-labelledby="sibling-title">
+  <h2 id="sibling-title">Learning Angular too?</h2>
+  <p>
+    JSProof has a sibling:
+    <a [href]="links.ngMastery" target="_blank" rel="noopener">NgMastery</a>
+    , the same idea for Angular 22, with a live demo on every lesson.
+  </p>
+</section>
+
+<section class="block" aria-labelledby="author-title">
+  <h2 id="author-title">Author</h2>
+  <p>
+    Built by Vishnu Bandgar, a Software Developer. You can find the source on
+    <a [href]="links.repo" target="_blank" rel="noopener">GitHub</a>
+    , more work on
+    <a [href]="links.github" target="_blank" rel="noopener">his profile</a>
+    , and reach out on
+    <a [href]="links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    any time.
+  </p>
+  <a class="btn btn-primary" routerLink="/">Open the syllabus</a>
+</section>

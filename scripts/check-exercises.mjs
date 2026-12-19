@@ -16,7 +16,9 @@ import { chromium, firefox, webkit } from 'playwright';
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
 const filter = args.find((a) => !a.startsWith('--')) ?? '';
-const browserArg = (args.find((a) => a.startsWith('--browser=')) ?? '--browser=chromium').split('=')[1];
+const browserArg = (args.find((a) => a.startsWith('--browser=')) ?? '--browser=chromium').split(
+  '=',
+)[1];
 const ENGINES = { chromium, firefox, webkit };
 const browsers = browserArg === 'all' ? Object.keys(ENGINES) : [browserArg];
 // After setup the engine lives in src/app and public/; before setup in scaffold/.
@@ -35,7 +37,9 @@ function findExercises(dir, out = []) {
   }
   return out;
 }
-const files = findExercises(join(BASE, 'src/app/topics')).filter((f) => relative(ROOT, f).replace(/\\/g, '/').includes(filter));
+const files = findExercises(join(BASE, 'src/app/topics')).filter((f) =>
+  relative(ROOT, f).replace(/\\/g, '/').includes(filter),
+);
 if (!files.length) {
   console.log('No exercises.ts files match.');
   process.exit(0);
@@ -50,18 +54,40 @@ window.__files = [${files.map((f, i) => `[${JSON.stringify(relative(ROOT, f).rep
 window.__run = runCode;
 window.__checkPrediction = checkPrediction;
 `;
-const bundle = await build({ stdin: { contents: entry, resolveDir: ROOT, loader: 'ts' }, bundle: true, write: false, format: 'iife', target: 'es2022', logLevel: 'error' });
+const bundle = await build({
+  stdin: { contents: entry, resolveDir: ROOT, loader: 'ts' },
+  bundle: true,
+  write: false,
+  format: 'iife',
+  target: 'es2022',
+  logLevel: 'error',
+});
 const runtime = readFileSync(RUNTIME_PATH, 'utf8');
 
 // RUN IN THE BROWSER
 async function checkIn(name) {
-  const browser = await ENGINES[name].launch(process.env.CHROMIUM_PATH && name === 'chromium' ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const browser = await ENGINES[name].launch(
+    process.env.CHROMIUM_PATH && name === 'chromium'
+      ? { executablePath: process.env.CHROMIUM_PATH }
+      : {},
+  );
   const page = await browser.newPage();
   await page.setContent('<!doctype html><title>exercise check</title>');
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
   const problems = await page.evaluate(async (runtimeText) => {
-    const workerUrl = URL.createObjectURL(new Blob([runtimeText + "\nself.onmessage = (e) => { if (e.data && e.data.type === 'run') __jspStart(e.data); };"], { type: 'text/javascript' }));
-    const factory = { worker: () => new Worker(workerUrl), frame: () => Promise.reject(new Error('dom exercises: run them through the site e2e')) };
+    const workerUrl = URL.createObjectURL(
+      new Blob(
+        [
+          runtimeText +
+            "\nself.onmessage = (e) => { if (e.data && e.data.type === 'run') __jspStart(e.data); };",
+        ],
+        { type: 'text/javascript' },
+      ),
+    );
+    const factory = {
+      worker: () => new Worker(workerUrl),
+      frame: () => Promise.reject(new Error('dom exercises: run them through the site e2e')),
+    };
     const out = [];
     let count = 0;
     for (const [file, list] of window.__files) {
@@ -71,23 +97,38 @@ async function checkIn(name) {
         const where = `${file} › ${ex.id}`;
         if (ids.has(ex.id)) out.push(`${where}: duplicate id`);
         ids.add(ex.id);
-        if (!ex.hints?.length && ex.kind !== 'predict') out.push(`${where}: needs at least one hint`);
+        if (!ex.hints?.length && ex.kind !== 'predict')
+          out.push(`${where}: needs at least one hint`);
         if ((ex.hints?.length ?? 0) > 3) out.push(`${where}: at most 3 hints`);
         if (ex.env === 'dom') continue;
         const base = { mode: ex.mode ?? 'module', settleMs: 1500 };
         if (ex.kind === 'predict') {
-          if (!ex.output) { out.push(`${where}: predict needs output`); continue; }
+          if (!ex.output) {
+            out.push(`${where}: predict needs output`);
+            continue;
+          }
           const r = await window.__run(factory, { ...base, code: ex.starter });
-          const logged = r.logs.filter((l) => l.level === 'log' || l.level === 'info').map((l) => l.text);
-          if (JSON.stringify(logged) !== JSON.stringify(ex.output)) out.push(`${where}: output is ${JSON.stringify(logged)}, the exercise says ${JSON.stringify(ex.output)}`);
-          if (!window.__checkPrediction(ex.output.join('\n'), ex.output).correct) out.push(`${where}: typing the exact output is not accepted by checkPrediction`);
+          const logged = r.logs
+            .filter((l) => l.level === 'log' || l.level === 'info')
+            .map((l) => l.text);
+          if (JSON.stringify(logged) !== JSON.stringify(ex.output))
+            out.push(
+              `${where}: output is ${JSON.stringify(logged)}, the exercise says ${JSON.stringify(ex.output)}`,
+            );
+          if (!window.__checkPrediction(ex.output.join('\n'), ex.output).correct)
+            out.push(`${where}: typing the exact output is not accepted by checkPrediction`);
           continue;
         }
-        if (!ex.tests) { out.push(`${where}: ${ex.kind} needs tests`); continue; }
+        if (!ex.tests) {
+          out.push(`${where}: ${ex.kind} needs tests`);
+          continue;
+        }
         const good = await window.__run(factory, { ...base, code: ex.solution, tests: ex.tests });
         if (!good.ok) {
           const failed = good.tests.filter((t) => !t.pass).map((t) => `"${t.name}": ${t.message}`);
-          out.push(`${where}: the solution fails: ${good.error?.text ?? ''} ${failed.join('; ')}`.trim());
+          out.push(
+            `${where}: the solution fails: ${good.error?.text ?? ''} ${failed.join('; ')}`.trim(),
+          );
         }
         if (!good.tests.length) out.push(`${where}: no tests ran`);
         const bad = await window.__run(factory, { ...base, code: ex.starter, tests: ex.tests });

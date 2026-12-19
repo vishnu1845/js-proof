@@ -9,7 +9,7 @@
 | Exercises | 3 (sample, proven) | ~800 (1–3 per lesson) |
 | Glossary terms | 0 | — |
 
-**Phase 0 next.** Updated: 19 Dec 2026.
+**Phase 0 done** (not deployed yet). **Phase 1 next:** the Practice Lab. Updated: 19 Dec 2026.
 
 ## Target: 1 January 2027
 
@@ -21,14 +21,25 @@ If the launch set isn't ready, ship the Playground + Topic 11 only: one perfect 
 
 Follow `docs/SETUP.md`.
 
-- [ ] Copy NgMastery's shell into `js-proof` (no git history, no node_modules, no topics)
-- [ ] Rename to `js-proof` / JSProof everywhere; JS-yellow accent; new logo text; About page
-- [ ] Drop what's listed under "Drop" in `docs/ARCHITECTURE.md`
-- [ ] Move `scaffold/` into place (topic model, practice engine, sandbox files, 52 generated topics) and delete `scaffold/`
-- [ ] Static prerender (`outputMode: 'static'`), routes for empty topics hidden until they have lessons
-- [ ] Add `check:exercises` script; CI: lint, format, test, check:exercises (3 engines), build, e2e (Chromium, Firefox, WebKit)
-- [ ] Deploy to Cloudflare Pages (or GitHub Pages); live URL in README
-- **Gate:** the empty site builds, deploys, and passes e2e in three engines.
+- [x] Copy NgMastery's shell into `js-proof` (no git history, no node_modules, no topics)
+- [x] Rename to `js-proof` / JSProof everywhere; JS-yellow accent; new logo text; About page
+- [x] Drop what's listed under "Drop" in `docs/ARCHITECTURE.md` (also `@angular/forms`, the boot timeline, the Code tab)
+- [x] Move `scaffold/` into place (topic model, practice engine, sandbox files, 52 generated topics) and delete `scaffold/`
+- [x] Static prerender (`outputMode: 'static'`), routes for empty topics hidden until they have lessons; `404.html` for static hosts
+- [x] Add `check:exercises` script; CI: format, lint, test, check:exercises (3 engines), build, e2e (Chromium, Firefox, WebKit)
+- [ ] Deploy to Cloudflare Pages (or GitHub Pages); live URL in README. `app-links.ts`, `robots.txt` and the SEO test assume `https://js-proof.pages.dev`: change all three if the URL is different
+- **Gate:** the empty site builds, deploys, and passes e2e in three engines. Builds ✓, e2e in three engines ✓, deploy ✗.
+
+**Phase 0 check log (19 Dec 2026):** run in a Linux workspace (Chromium) and again on Vishnu's Windows PC (all three engines).
+
+| Check | Result |
+| --- | --- |
+| `npm start` | Shell runs; sidebar shows 10 parts and 52 topics, all "Soon"; no console errors |
+| `npm run format:check` · `npm run lint` | Clean |
+| `npm run test:ci` | 36 tests in 6 files pass (registry, notes parser, glossary, theme, page meta, app) |
+| `npm run check:exercises -- --browser=all` | `✓ chromium`, `✓ firefox`, `✓ webkit`: 3 exercises in 1 file(s) proven (the closures sample). The first Firefox and WebKit run of the engine |
+| `npm run build` | 4 pages prerendered (`/`, `/about`, `/glossary`, `/404`); initial bundle 371 kB (budget 600 kB) |
+| `npm run e2e` | 30/30 pass: 10 tests each in Chromium, Firefox and WebKit, every page at 360px with no console errors |
 
 ## Phase 1 · Practice Lab (2–3 sessions)
 

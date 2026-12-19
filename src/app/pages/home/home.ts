@@ -1,0 +1,39 @@
+import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { NgIcon } from '@ng-icons/core';
+import { ProgressStore } from '@core/progress/progress-store';
+import { Catalog, isLive, topicNumber } from '@topics/catalog';
+
+/** Home: a short pitch with a "predict the output" taste, and the full 52-topic map. */
+@Component({
+  imports: [RouterLink, NgIcon],
+  selector: 'app-home',
+  styleUrl: './home.scss',
+  templateUrl: './home.html',
+})
+export default class Home {
+  protected readonly catalog = inject(Catalog);
+  protected readonly progress = inject(ProgressStore);
+
+  protected readonly topicNumber = topicNumber;
+  protected readonly isLive = isLive;
+
+  private readonly firstLessonUrl = this.catalog.lessonPath[0]?.url;
+
+  protected readonly liveTopicCount = this.catalog.topics.filter(isLive).length;
+  /** The first topic that isn't fully built yet: what the site works on next. */
+  protected readonly nextTopicId = this.catalog.topics.find((topic) => !isLive(topic))?.id;
+
+  /** How much of a topic is built, for the thin bar under each row. */
+  protected builtShare(topic: { lessons: unknown[]; outline: unknown[] }): string {
+    return `${Math.round((topic.lessons.length / topic.outline.length) * 100)}%`;
+  }
+
+  /** No button until there is a lesson to open. */
+  protected readonly startUrl = computed(
+    () => this.progress.lastLessonUrl() ?? this.firstLessonUrl,
+  );
+  protected readonly startLabel = computed(() =>
+    this.progress.lastLessonUrl() ? 'Continue where you left off' : 'Start with topic 01',
+  );
+}
