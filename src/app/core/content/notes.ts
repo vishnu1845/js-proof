@@ -1,10 +1,26 @@
 import { Marked, Tokens } from 'marked';
+import type { RunEnv, RunMode } from '@practice/runner/run-code';
 import { CodeLang } from './code-highlighter';
 
-/** One piece of a notes section: prose (markdown) or a fenced code block. */
+/** Which engine an ```output block belongs to. 'default' is the plain ```output (V8, and every engine that agrees). */
+export type OutputEngine = 'default' | 'firefox' | 'webkit';
+
+/** A ```js run block and the ```output blocks right after it. */
+export interface RunExample {
+  code: string;
+  mode: RunMode;
+  env: RunEnv;
+  /** ```js run error: the example throws on purpose. */
+  throws: boolean;
+  /** What it prints, one entry per line, per engine. */
+  outputs: Partial<Record<OutputEngine, string[]>>;
+}
+
+/** One piece of a notes section: prose (markdown), static code, or a runnable example. */
 export type NoteBlock =
   | { kind: 'text'; markdown: string }
-  | { kind: 'code'; code: string; lang: CodeLang; label: string };
+  | { kind: 'code'; code: string; lang: CodeLang; label: string }
+  | { kind: 'run'; example: RunExample };
 
 export interface NoteSection {
   title: string;
@@ -19,7 +35,7 @@ export interface LessonNotes {
 }
 
 // Fence name in notes.md (```js) → Shiki grammar + the label shown on the block.
-// The rest of the fence line (```js run, ```output firefox) is read by the Practice Lab (Phase 1).
+// The words after it (```js run dom, ```output firefox) make runnable examples: see splitBlocks.
 const FENCES: Record<string, { lang: CodeLang; label: string }> = {
   js: { lang: 'javascript', label: 'JavaScript' },
   ts: { lang: 'typescript', label: 'TypeScript' },
@@ -31,7 +47,7 @@ const FENCES: Record<string, { lang: CodeLang; label: string }> = {
   text: { lang: 'text', label: 'Text' },
 };
 
-const CODE_FENCE = /^```(\w*)[^\n]*\n([\s\S]*?)^```[ \t]*$/gm;
+const CODE_FENCE = /^```(\w*)([^\n]*)\n([\s\S]*?)^```[ \t]*$/gm;
 
 /**
  * Splits a lesson's notes.md into sections by its "## " headings.
@@ -56,22 +72,56 @@ export function parseNotes(markdown: string): LessonNotes {
   return { definition, sections };
 }
 
-/** Pulls fenced code out of markdown, so code can be highlighted and prose stays markdown. */
+/**
+ * Pulls fenced code out of markdown, so code can be highlighted and prose stays markdown.
+ * ```js run [script] [dom] [error] becomes a runnable example; the ```output [firefox|webkit]
+ * blocks right after it (nothing but blank lines between) become its expected output.
+ */
 export function splitBlocks(markdown: string): NoteBlock[] {
   const blocks: NoteBlock[] = [];
   let textStart = 0;
 
   for (const match of markdown.matchAll(CODE_FENCE)) {
     const start = match.index ?? 0;
-    addText(blocks, markdown.slice(textStart, start));
-
-    const fence = FENCES[match[1] || 'js'] ?? FENCES['js'];
-    blocks.push({ kind: 'code', code: match[2].trimEnd(), ...fence });
+    const between = markdown.slice(textStart, start);
+    const name = match[1] || 'js';
+    const words = match[2].trim().split(/\s+/).filter(Boolean);
+    const code = match[3].trimEnd();
+    const previous = blocks.at(-1);
     textStart = start + match[0].length;
+
+    // ```output right after a ```js run: the example's expected output
+    if (name === 'output' && previous?.kind === 'run' && !between.trim()) {
+      const engine = outputEngine(words[0]);
+      previous.example.outputs[engine] = code === '' ? [] : code.split('\n');
+      continue;
+    }
+
+    addText(blocks, between);
+    if (name === 'js' && words[0] === 'run') {
+      blocks.push({ kind: 'run', example: runExample(code, words.slice(1)) });
+    } else {
+      const fence = FENCES[name] ?? FENCES['js'];
+      blocks.push({ kind: 'code', code, ...fence });
+    }
   }
 
   addText(blocks, markdown.slice(textStart));
   return blocks;
+}
+
+function runExample(code: string, flags: string[]): RunExample {
+  return {
+    code,
+    mode: flags.includes('script') ? 'script' : 'module',
+    env: flags.includes('dom') ? 'dom' : 'worker',
+    throws: flags.includes('error'),
+    outputs: {},
+  };
+}
+
+function outputEngine(word: string | undefined): OutputEngine {
+  return word === 'firefox' || word === 'webkit' ? word : 'default';
 }
 
 function addText(blocks: NoteBlock[], markdown: string): void {

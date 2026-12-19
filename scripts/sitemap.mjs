@@ -8,7 +8,7 @@ const site = /site: '([^']+)'/.exec(readFileSync('src/app/core/app-links.ts', 'u
 if (!site) throw new Error('No site URL in src/app/core/app-links.ts');
 
 const { routes } = JSON.parse(readFileSync(`${DIST}/prerendered-routes.json`, 'utf8'));
-const TOP_PAGES = ['/', '/about', '/glossary'];
+const TOP_PAGES = ['/', '/about', '/glossary', '/playground'];
 
 const urls = Object.keys(routes)
   .filter((path) => TOP_PAGES.includes(path) || path.split('/').length === 3)

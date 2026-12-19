@@ -6,7 +6,7 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 
 ## Status
 
-**Phase 0: done (19 Dec 2026), not deployed yet.** The Angular 22 app runs on NgMastery's shell: 10 parts and 52 topics in the sidebar as "Soon", no lessons yet, static prerender, CI for three engines. The engine from `scaffold/` now lives in `src/app/practice/` and `public/sandbox/`. **Next: Phase 1, the Practice Lab** (`docs/ROADMAP.md`).
+**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. The first lesson, `/closures/what-is-a-closure`, is the reference for every lesson that follows (notes, exercises, glossary terms). **Next: Phase 2, content** (`docs/ROADMAP.md` → "Build order").
 
 ## Working with Vishnu
 
@@ -67,3 +67,8 @@ Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p
 - **Generated files must already be Prettier-clean.** `gen-syllabus.mjs` writes `topic.ts` with one space before `//` and double quotes around titles with an apostrophe, so regenerating never breaks `format:check`.
 - **Unit tests can't use `node:fs`**: the Angular Vitest runner bundles specs for a browser-like environment. To check files by name, use a dynamic import with a template literal (`import(\`./${folder}/topic.ts\`)`): esbuild bundles every match, and a wrong name fails the test.
 - **Static hosts need a top-level `404.html`.** Without one, Cloudflare Pages treats the site as a single-page app and answers every unknown URL with the home page. `postbuild` copies the prerendered `/404` page there; `scripts/serve-static.mjs` serves the build the same way for e2e.
+- **e2e: assert results, not "done" labels.** A run's "· 4 ms" label from the previous run can still be on screen for a moment after the next Run is pressed. Clear the old result when a run starts, and in tests wait for the exact output with an auto-retrying `expect(...).toHaveText([...])`.
+- **Error messages differ by engine, line numbers don't.** For ` ```js run error ` blocks write the V8 text in ` ```output ` and add ` ```output webkit ` (Safari says `Can't find variable: x` where V8 and Firefox say `x is not defined`). The runtime maps the line to the reader's code in all three engines.
+- **Don't run Prettier on `angular.json`**: `format:check` doesn't cover it, and Prettier rewrites the whole file. Edit it by hand.
+- **WebKit fires a frame's `error` event again** for an error the sandbox loader already reported. `runtime.js` skips that one repeat, so the error prints once in every engine.
+- **Don't build while e2e runs.** `npm run build` rewrites `dist/`, which the e2e server is serving.

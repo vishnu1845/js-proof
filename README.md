@@ -8,7 +8,7 @@ A free, open-source JavaScript course where every example runs live in your brow
 ![Angular](https://img.shields.io/badge/Built%20with-Angular%2022-dd0031?logo=angular&logoColor=white)
 ![Status](https://img.shields.io/badge/status-in%20build-ffb547)
 
-> **Status:** Phase 0 done: the Angular app runs, with the full syllabus listed and no lessons yet. Next is the Practice Lab (Phase 1). See [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status:** the Practice Lab works: runnable examples, exercises with tests, hints and solutions, and a Playground with share links. The first lesson (closures) is live; the rest of the syllabus comes next. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## What makes it different
 

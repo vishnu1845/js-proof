@@ -6,7 +6,16 @@ const { routes } = JSON.parse(readFileSync('dist/js-proof/prerendered-routes.jso
 const urls = Object.keys(routes as Record<string, unknown>);
 
 test('the build prerendered the site pages', () => {
-  expect(urls).toEqual(expect.arrayContaining(['/', '/about', '/glossary', '/404']));
+  expect(urls).toEqual(
+    expect.arrayContaining([
+      '/',
+      '/about',
+      '/glossary',
+      '/playground',
+      '/404',
+      '/closures/what-is-a-closure',
+    ]),
+  );
 });
 
 for (const url of urls) {
@@ -35,13 +44,21 @@ test('the sidebar lists all 10 parts and 52 topics, unbuilt ones as "Soon"', asy
   const sidebar = page.locator('app-sidebar');
   await expect(sidebar.locator('.part')).toHaveCount(10);
   await expect(sidebar.locator('.topic-link')).toHaveCount(52);
-  // No topic has lessons yet, so none is a link
-  await expect(sidebar.locator('a.topic-link')).toHaveCount(0);
+  // Only topics with finished lessons are links
+  await expect(sidebar.locator('a.topic-link')).toHaveCount(1);
+  await expect(sidebar.locator('a.topic-link')).toContainText('Scope Chain & Closures');
+  await expect(sidebar.locator('.topic-link.is-soon')).toHaveCount(51);
   await expect(sidebar.locator('.topic-link.is-soon').first()).toContainText('Soon');
 });
 
+test('a topic URL opens its first lesson', async ({ page }) => {
+  await page.goto('/closures');
+  await expect(page).toHaveURL(/\/closures\/what-is-a-closure$/);
+  await expect(page.getByRole('heading', { level: 2, name: 'What a closure is' })).toBeVisible();
+});
+
 test('a topic with no lessons has no page', async ({ page }) => {
-  const response = await page.goto('/closures');
+  const response = await page.goto('/recursion');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: "This page doesn't exist" })).toBeVisible();
 });

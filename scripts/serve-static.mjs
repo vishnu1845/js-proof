@@ -40,8 +40,15 @@ createServer(async (request, response) => {
   const urlPath = new URL(request.url ?? '/', 'http://localhost').pathname;
   const found = await findFile(urlPath);
   const file = found ?? join(ROOT, '404.html');
-  response.writeHead(found ? 200 : 404, {
-    'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
-  });
-  response.end(await readFile(file));
+  try {
+    const body = await readFile(file);
+    response.writeHead(found ? 200 : 404, {
+      'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
+    });
+    response.end(body);
+  } catch {
+    // The build is being rewritten (a new `npm run build`): answer, don't crash the server
+    response.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
+    response.end('The build is changing. Try again in a moment.');
+  }
 }).listen(PORT, () => console.log(`Static build on http://localhost:${PORT}`));

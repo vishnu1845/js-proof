@@ -29,6 +29,23 @@ test('every page carries its own title, description and canonical URL', async ({
 
   const glossary = await head(request, '/glossary');
   expect(glossary.description).toMatch(/^Every JavaScript word the lessons use/);
+
+  const playground = await head(request, '/playground');
+  expect(playground.title).toBe('JavaScript Playground | JSProof');
+  expect(playground.description).toMatch(/^Write and run JavaScript in a sandbox/);
+
+  const lesson = await head(request, '/closures/what-is-a-closure');
+  expect(lesson.title).toBe('What a closure is | Scope Chain &amp; Closures | JSProof'); // raw HTML
+  expect(lesson.canonical).toBe(`${SITE}/closures/what-is-a-closure`);
+});
+
+test('a lesson is readable without JavaScript: notes, code and recorded output', async ({
+  request,
+}) => {
+  const html = await (await request.get('/closures/what-is-a-closure')).text();
+  expect(html).toContain('A <strong>closure</strong> is a function');
+  expect(html).toContain('makeGreeter');
+  expect(html).toContain('Hello, Naruto!'); // the ```output block, prerendered as "Expected output"
 });
 
 test('the tags follow in-app navigation', async ({ page }) => {
@@ -45,6 +62,14 @@ test('robots.txt and the sitemap list the pages', async ({ request }) => {
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  expect(urls).toEqual(expect.arrayContaining([`${SITE}/`, `${SITE}/about`, `${SITE}/glossary`]));
+  expect(urls).toEqual(
+    expect.arrayContaining([
+      `${SITE}/`,
+      `${SITE}/about`,
+      `${SITE}/glossary`,
+      `${SITE}/playground`,
+      `${SITE}/closures/what-is-a-closure`,
+    ]),
+  );
   expect(urls).not.toContain(`${SITE}/404`);
 });

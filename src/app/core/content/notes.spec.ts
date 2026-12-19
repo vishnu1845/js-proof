@@ -43,13 +43,62 @@ describe('splitBlocks', () => {
     expect(block).toMatchObject({ kind: 'code', lang: 'json', label: 'JSON' });
   });
 
-  it('reads the language from a fence with more words (```js run, ```output firefox)', () => {
-    const blocks = splitBlocks('```js run\nconsole.log(1);\n```\n\n```output firefox\n1\n```');
+  it('turns ```js run and the ```output blocks after it into one runnable example', () => {
+    const blocks = splitBlocks(
+      [
+        '```js run',
+        "console.log('Naruto');",
+        'console.log(1);',
+        '```',
+        '',
+        '```output',
+        'Naruto',
+        '1',
+        '```',
+        '',
+        '```output firefox',
+        'Naruto',
+        '1.0',
+        '```',
+        '',
+        'After',
+      ].join('\n'),
+    );
 
     expect(blocks).toEqual([
-      { kind: 'code', code: 'console.log(1);', lang: 'javascript', label: 'JavaScript' },
-      { kind: 'code', code: '1', lang: 'text', label: 'Output' },
+      {
+        kind: 'run',
+        example: {
+          code: "console.log('Naruto');\nconsole.log(1);",
+          mode: 'module',
+          env: 'worker',
+          throws: false,
+          outputs: { default: ['Naruto', '1'], firefox: ['Naruto', '1.0'] },
+        },
+      },
+      { kind: 'text', markdown: 'After' },
     ]);
+  });
+
+  it('reads the run flags (script, dom, error)', () => {
+    const [block] = splitBlocks('```js run script dom error\nnull.x;\n```');
+
+    expect(block).toMatchObject({
+      kind: 'run',
+      example: { mode: 'script', env: 'dom', throws: true, outputs: {} },
+    });
+  });
+
+  it('keeps an ```output that is not right after a run block as static text', () => {
+    const blocks = splitBlocks('```js\nlet a;\n```\n\n```output\n1\n```');
+
+    expect(blocks[1]).toEqual({ kind: 'code', code: '1', lang: 'text', label: 'Output' });
+  });
+
+  it('keeps an ```output separated from its run block by prose as static text', () => {
+    const blocks = splitBlocks('```js run\nconsole.log(1);\n```\n\nText\n\n```output\n1\n```');
+
+    expect(blocks.map((block) => block.kind)).toEqual(['run', 'text', 'code']);
   });
 
   it('keeps folder trees as plain text', () => {

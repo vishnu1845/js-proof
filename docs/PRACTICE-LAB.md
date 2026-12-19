@@ -3,8 +3,8 @@
 The hero feature. Readers don't only read code: they **run every example, edit it, and solve exercises** with tests, hints and a solution they can show and hide, on the same page as the lesson.
 
 - **Try it:** `prototype/dist/practice-lab.html` (one file, open it in a browser). Built from `prototype/src` with the real engine.
-- **Engine source:** `scaffold/src/app/practice/` (moves to `src/app/practice/` in setup) and `scaffold/public/sandbox/`.
-- **Status:** the engine and checker are built and tested in Chromium (both sandbox paths, plus the static-file setup the site will use). The Angular components are Phase 1.
+- **Engine source:** `src/app/practice/` and `public/sandbox/`.
+- **Status:** built (Phase 1). The Angular components below are live on `/closures/what-is-a-closure` and `/playground`, proven in Chromium, Firefox and WebKit by `e2e/examples.spec.ts`, `e2e/practice.spec.ts` and `e2e/sandbox.spec.ts`.
 
 ## What the reader gets
 
@@ -15,7 +15,7 @@ The hero feature. Readers don't only read code: they **run every example, edit i
 | **▶ Run** (Ctrl/⌘ + Enter) | Runs the code in the sandbox; console output appears under it, formatted like DevTools |
 | **✎ Edit** | The read-only block becomes an editor. Change anything, run again |
 | **↺ Reset** | Back to the original code |
-| **Open in Playground** | The full-page editor with this code (Phase 1) |
+| **Open in Playground** | The full-page editor with this code |
 | Footer | "Ran in Chrome 158 · V8 · 4 ms", so the reader knows which engine answered |
 
 Before the first run, the block shows the ` ```output ` the author recorded (proven in CI), labelled "Expected output". After a run it shows what *this* browser printed.
@@ -40,7 +40,7 @@ Every exercise card has:
 - **Autosave**: the reader's code and progress are saved in `localStorage` as they type.
 - After a predict reveal, the code becomes editable ("change `var` to `let` and run it again").
 
-### 3. Playground (`/playground`, Phase 1)
+### 3. Playground (`/playground`)
 
 A full-page editor with console, any example opens there, and the code is shared by URL (compressed into the `#hash` with lz-string, so nothing is stored on a server).
 
@@ -113,17 +113,17 @@ logs()                       // console lines printed so far: expect(logs()).toE
 
 Tested in the planning workspace: the sample passes, and a deliberately broken copy (wrong predicted output, broken solution) is caught with clear messages. Add it to `package.json` as `"check:exercises": "node scripts/check-exercises.mjs"` and to CI with `--browser=all`.
 
-## Angular components to build (Phase 1)
+## Angular components
 
-| Component | Job |
-| --- | --- |
-| `<app-code-editor>` | CodeMirror 6 wrapper: `value` model, `readonly` input, `runRequested` output (Ctrl/⌘ + Enter), JS language, the site theme. Lazy: imported only inside `@defer` blocks |
-| `<app-run-example>` | Renders a ` ```js run ` block: prerendered `<pre>` (SEO, no layout shift) → on first interaction `@defer (on interaction; prefetch on viewport)` swaps in the editor. Run / Edit / Reset / Open in Playground, console, engine label |
-| `<app-code-lab>` | One exercise card: everything in "Exercises" above |
-| `<app-practice-section>` | Loads a lesson's `exercises.ts` `@defer (on viewport)` and lists the cards |
-| `ConsoleView` | Renders log lines (levels, indent, `console.table` as a real table) |
-| `PracticeStore` | `localStorage` progress per `topic/lesson/exercise`, SSR-safe (reuse NgMastery's `browser-storage.ts`), exposes signals for the sidebar badges and topic progress |
-| `RunnerService` | Wraps `runCode` + `siteSandbox()`; one place to change limits |
-| `/playground` page | Full-page editor, URL hash sharing |
+| Component | File | Job |
+| --- | --- | --- |
+| `<app-code-editor>` | `practice/editor/code-editor.ts` | CodeMirror 6 wrapper: `value` model, `readonly`, `errorLine` (red line where the code threw), `compareWith` (unified diff), `runRequested` (Ctrl/⌘ + Enter). Colors from CSS variables (`editor-theme.ts`). Only used inside `@defer`, so CodeMirror loads when an editor opens |
+| `<app-run-example>` | `practice/run-example/` | A ` ```js run ` block: Shiki-highlighted code and the recorded output prerendered; Run needs no editor; Edit swaps in the editor. Compares this browser's output with the engine's ` ```output ` block ("Same as expected") |
+| `<app-code-lab>` | `practice/code-lab/` | One exercise card: everything in "Exercises" above |
+| `<app-practice-section>` | `practice/practice-section/` | Loads a lesson's `exercises.ts` and lists the cards. `LessonBody` wraps it in `@defer (on viewport)` |
+| `<app-console-view>` | `practice/console-view/` | Log lines: levels, group indent, `console.table` as aligned text |
+| `PracticeStore` | `practice/practice-store.ts` | `localStorage` progress per `topic/lesson/exercise` (`jsp-practice:` keys) |
+| `RunnerService` | `practice/runner/runner-service.ts` | Wraps `runCode` + `siteSandbox()`, lazy-loads both on the first run |
+| `/playground` | `pages/playground/` | Full-page editor and console, Module/Script and Worker/DOM switches, Share (`practice/share.ts`, lz-string in the `#hash`) |
 
-Port the prototype's UI (it's plain DOM in `prototype/src/main.ts`) into these components; keep the behaviour and the CSS variables.
+Shared helpers: `engine-label.ts` ("Chrome 158 · V8"), `printed-output.ts` (log lines → the text an ` ```output ` block holds; the same rule in the page and in e2e).

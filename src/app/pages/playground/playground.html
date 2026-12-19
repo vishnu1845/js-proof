@@ -1,0 +1,101 @@
+<header class="page-head">
+  <h1>Playground</h1>
+  <p class="lead">
+    Write any JavaScript and run it in a sandbox in your browser. Share puts your code in the link,
+    so nothing is saved on a server.
+  </p>
+</header>
+
+<div class="toolbar">
+  <button class="btn-run" type="button" [disabled]="running()" (click)="run()">
+    ▶ Run
+    <kbd>Ctrl ↵</kbd>
+  </button>
+
+  <div class="segmented" role="radiogroup" aria-label="How the code runs">
+    <button
+      type="button"
+      role="radio"
+      [attr.aria-checked]="mode() === 'module'"
+      title="Strict mode, top-level await, import()"
+      (click)="mode.set('module')"
+    >
+      Module
+    </button>
+    <button
+      type="button"
+      role="radio"
+      [attr.aria-checked]="mode() === 'script'"
+      title="Classic script: sloppy mode, var on the global object"
+      (click)="mode.set('script')"
+    >
+      Script
+    </button>
+  </div>
+
+  <div class="segmented" role="radiogroup" aria-label="Sandbox">
+    <button
+      type="button"
+      role="radio"
+      [attr.aria-checked]="env() === 'worker'"
+      title="A Web Worker: fast, no document"
+      (click)="env.set('worker')"
+    >
+      Worker
+    </button>
+    <button
+      type="button"
+      role="radio"
+      [attr.aria-checked]="env() === 'dom'"
+      title="A sandboxed page with a real document"
+      (click)="env.set('dom')"
+    >
+      DOM
+    </button>
+  </div>
+
+  <span class="spacer"></span>
+  <button class="btn-ghost" type="button" (click)="clear()">Clear</button>
+  <button type="button" (click)="share()">
+    {{
+      shared() === 'copied'
+        ? '✓ Link copied'
+        : shared() === 'failed'
+          ? 'Link is in the address bar'
+          : 'Share'
+    }}
+  </button>
+</div>
+
+<div class="workspace">
+  @defer (on immediate) {
+    <app-code-editor
+      class="editor"
+      [value]="code()"
+      (valueChange)="onCodeChange($event)"
+      label="Playground code"
+      maxHeight="none"
+      [errorLine]="result()?.error?.line ?? null"
+      (runRequested)="run()"
+    />
+  } @placeholder {
+    <div class="code-surface editor">
+      <pre><code>{{ code() }}</code></pre>
+    </div>
+  }
+
+  <section class="console" aria-label="Console">
+    <p class="console-head">
+      <span>Console</span>
+      @if (running()) {
+        <span>Running…</span>
+      } @else if (result(); as ran) {
+        <span>{{ engine()?.label ?? 'your browser' }} · {{ ran.ms }} ms</span>
+      }
+    </p>
+    <app-console-view
+      [lines]="logs()"
+      [empty]="result() ? 'No output.' : running() ? '' : 'Press Run to see the output here.'"
+    />
+  </section>
+</div>

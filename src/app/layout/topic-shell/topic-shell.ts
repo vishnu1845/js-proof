@@ -20,6 +20,7 @@ import { EsTag, Lesson, Topic } from '@core/models/topic.model';
 import { ProgressStore } from '@core/progress/progress-store';
 import { CodeBlock } from '@shared/ui/code-block/code-block';
 import { Markdown } from '@shared/ui/markdown/markdown';
+import { RunExample } from '@practice/run-example/run-example';
 import { APP_LINKS } from '@core/app-links';
 import { termSlug } from '@core/content/notes';
 import { Catalog, lessonUrl, topicFolder, topicNumber } from '@topics/catalog';
@@ -30,7 +31,7 @@ import { Catalog, lessonUrl, topicFolder, topicNumber } from '@topics/catalog';
  * The practice section and demos are the routed child, rendered in the <router-outlet>.
  */
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, NgIcon, Markdown, CodeBlock],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, NgIcon, Markdown, CodeBlock, RunExample],
   selector: 'app-topic-shell',
   host: { '(document:keydown)': 'onKeydown($event)' },
   styleUrl: './topic-shell.scss',

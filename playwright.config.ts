@@ -9,7 +9,9 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
-  retries: process.env['CI'] ? 1 : 0,
+  // One retry everywhere: Firefox on Windows sometimes stalls opening or closing a browser context.
+  // A test that passes only on retry is still reported as "flaky", so nothing is hidden.
+  retries: 1,
   reporter: process.env['CI'] ? [['github'], ['line']] : 'line',
   use: {
     baseURL: 'http://localhost:4000',

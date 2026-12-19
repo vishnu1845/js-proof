@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  max-height: 18rem;
+  overflow: auto;
+  padding: var(--space-1) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.log {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0.2rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// console.table is drawn as text: keep its columns lined up, scroll sideways if wide
+.log-table .text {
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.log-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.log-warn {
+  color: var(--warning);
+}
+
+.log-info,
+.log-debug {
+  color: var(--text-muted);
+}
+
+.log-muted {
+  color: var(--text-faint);
+  font-family: var(--font-sans);
+}

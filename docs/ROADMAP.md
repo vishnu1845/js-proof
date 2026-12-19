@@ -4,12 +4,12 @@
 
 | | Done | Planned |
 | --- | --- | --- |
-| Topics | 0 | 52 |
-| Lessons | 0 | 394 |
-| Exercises | 3 (sample, proven) | ~800 (1–3 per lesson) |
-| Glossary terms | 0 | — |
+| Topics | 0 complete (11 Closures: 1 of 8 lessons live) | 52 |
+| Lessons | 1 | 394 |
+| Exercises | 3 (proven) | ~800 (1–3 per lesson) |
+| Glossary terms | 3 | — |
 
-**Phase 0 done** (not deployed yet). **Phase 1 next:** the Practice Lab. Updated: 19 Dec 2026.
+**Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab, the Playground and the first live lesson. **Phase 2 next:** content, starting with the launch set. Updated: 19 Dec 2026.
 
 ## Target: 1 January 2027
 
@@ -45,14 +45,26 @@ Follow `docs/SETUP.md`.
 
 Port `prototype/` into Angular components (list in `docs/PRACTICE-LAB.md`).
 
-- [ ] `<app-code-editor>` (CodeMirror 6, lazy) with the site theme
-- [ ] `RunnerService` + `siteSandbox()`; Vitest for `check-prediction` and the runtime's formatter
-- [ ] Notes parser: ` ```js run [script|dom|error] ` → `<app-run-example>`; ` ```output [engine] ` pairs
-- [ ] `<app-run-example>`: prerendered code, Run / Edit / Reset / Open in Playground, console, engine label, expected vs actual
-- [ ] `<app-code-lab>` + `<app-practice-section>` + `PracticeStore` (autosave, status, peeked, hints used)
-- [ ] `/playground` with URL-hash sharing
-- [ ] e2e: every ` ```js run ` block prints its ` ```output ` in each engine; lab flows (run, hint, show/hide solution, compare, reload keeps progress)
-- **Gate:** Topic 11 lesson "what-is-a-closure" works end to end on a 360px phone in all three engines.
+- [x] `<app-code-editor>` (CodeMirror 6, lazy) with the site theme
+- [x] `RunnerService` + `siteSandbox()`; Vitest for `check-prediction`, the engine label, printed-output matching, share links and `PracticeStore`. The runtime's formatter is proven in the browsers instead (`e2e/sandbox.spec.ts`), where it really runs
+- [x] Notes parser: ` ```js run [script|dom|error] ` → `<app-run-example>`; ` ```output [engine] ` pairs
+- [x] `<app-run-example>`: prerendered code, Run / Edit / Reset / Open in Playground, console, engine label, expected vs actual
+- [x] `<app-code-lab>` + `<app-practice-section>` + `PracticeStore` (autosave, status, peeked, hints used)
+- [x] `/playground` with URL-hash sharing
+- [x] e2e: every ` ```js run ` block prints its ` ```output ` in each engine; lab flows (run, hint, show/hide solution, compare, reload keeps progress)
+- **Gate:** Topic 11 lesson "what-is-a-closure" works end to end on a 360px phone in all three engines. ✓
+
+**Phase 1 check log (19 Dec 2026):** Linux workspace (Chromium), then Vishnu's Windows PC (all three engines).
+
+| Check | Result |
+| --- | --- |
+| `npm run format:check` · `npm run lint` | Clean |
+| `npm run test:ci` | 63 tests in 11 files pass (adds notes `js run` parsing, prediction check, engine label, printed output, share links, practice store) |
+| `npm run check:exercises -- --browser=all` | `✓ chromium`, `✓ firefox`, `✓ webkit`: 3 exercises in 1 file(s) proven |
+| `npm run build` | 10 pages prerendered (adds `/playground`, `/closures/what-is-a-closure`, 3 glossary terms, the `/closures` redirect); initial bundle 379 kB (budget 600 kB). CodeMirror (~137 kB gzip) loads only when an editor opens |
+| `npm run e2e` | 90/90 pass (2.2 min): 30 tests each in Chromium, Firefox and WebKit. Every example prints its recorded output, every lab flow works, the sandbox is isolated, at 360px |
+
+What the runs showed: the error example needs its own ` ```output webkit ` block (Safari says `Can't find variable: count`, V8 and Firefox say `count is not defined`); the sandbox maps the error to line 8 in every engine. WebKit also reported an error thrown in the DOM sandbox twice (fixed in `runtime.js`). Firefox on Windows sometimes stalls opening or closing a browser in tests, so e2e retries once; a retried pass is reported as "flaky".
 
 ## Phase 2 · Content
 

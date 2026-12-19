@@ -29,6 +29,15 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/glossary/glossary-term'),
       },
       {
+        path: 'playground',
+        title: 'JavaScript Playground',
+        data: {
+          description:
+            'Write and run JavaScript in a sandbox in your browser, with a DevTools-style console. Share your code with a link: nothing is stored on a server.',
+        },
+        loadComponent: () => import('./pages/playground/playground'),
+      },
+      {
         path: 'about',
         title: 'About this project',
         data: {

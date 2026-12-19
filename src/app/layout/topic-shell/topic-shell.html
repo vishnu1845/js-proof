@@ -77,6 +77,8 @@
         @for (block of section.blocks; track $index) {
           @if (block.kind === 'code') {
             <app-code-block [code]="block.code" [lang]="block.lang" [label]="block.label" />
+          } @else if (block.kind === 'run') {
+            <app-run-example [example]="block.example" />
           } @else {
             <app-markdown [content]="block.markdown" />
           }
@@ -84,7 +86,7 @@
       </section>
     }
 
-    <!-- THE LESSON BODY: Practice and demos (Phase 1) -->
+    <!-- THE LESSON BODY: Practice (exercises.ts) and demos -->
     <router-outlet #outlet="outlet" (activate)="onLessonOpen(outlet.activatedRouteData)" />
 
     @if (editUrl(); as url) {

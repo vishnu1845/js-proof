@@ -77,6 +77,7 @@ export class Catalog {
 
 // SITE PAGES: found by search too, so "terms" or "github" leads somewhere
 const SITE_PAGES = [
+  { label: 'Playground', url: '/playground', keywords: 'editor run code console repl sandbox' },
   { label: 'Glossary', url: '/glossary', keywords: 'terms dictionary' },
   { label: 'About this project', url: '/about', keywords: 'github author' },
 ];

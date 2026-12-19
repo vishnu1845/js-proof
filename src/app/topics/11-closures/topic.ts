@@ -17,7 +17,7 @@ export const closuresTopic: Topic = {
     'closure-use-cases', // Real uses: once, memoize, counters, config
     'closures-and-memory', // Closures and memory
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [{ slug: 'what-is-a-closure', title: 'What a closure is', es: 'es2015' }],
+  content: () => import('./lessons'),
 };

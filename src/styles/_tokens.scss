@@ -53,6 +53,9 @@
   // Text on the yellow gradient (buttons, the logo): dark, because white on yellow is unreadable
   --on-gradient: #1a1a19;
   --gradient: linear-gradient(118deg, var(--g1), var(--g2) 52%, var(--g3));
+  // Follow the accent preset (JS yellow, ocean, lime) and the theme
+  --accent-soft: color-mix(in oklab, var(--accent) 30%, transparent);
+  --editor-selection: color-mix(in oklab, var(--accent) 22%, transparent);
 }
 
 // ACCENT PRESET: OCEAN
@@ -99,6 +102,20 @@
   --danger: #fb7185;
   --code-bg: #141414;
   --shadow-lg: 0 24px 64px -24px rgb(0 0 0 / 0.75);
+  // Soft fills behind a status (a passing test, a failing line, a hint)
+  --success-soft: rgb(74 222 128 / 0.12);
+  --danger-soft: rgb(251 113 133 / 0.13);
+  --info: #8cc8ff;
+  // CODE EDITOR SYNTAX (CodeMirror; the read-only blocks use Shiki's own colors)
+  --syn-keyword: #ff9d6c;
+  --syn-string: #a8dba0;
+  --syn-number: #f5c451;
+  --syn-comment: #8f8d87;
+  --syn-fn: #8cc8ff;
+  --syn-prop: #d6c8ff;
+  --syn-type: #ffd479;
+  --syn-punct: #a7a59c;
+  --editor-active-line: rgb(255 255 255 / 0.035);
 }
 
 // LIGHT THEME
@@ -122,4 +139,16 @@
   --danger: #be123c;
   --code-bg: #f5f4ed;
   --shadow-lg: 0 24px 64px -28px rgb(20 20 19 / 0.25);
+  --success-soft: rgb(21 128 61 / 0.1);
+  --danger-soft: rgb(190 18 60 / 0.08);
+  --info: #0b62b5;
+  --syn-keyword: #b3420b;
+  --syn-string: #2f6d1f;
+  --syn-number: #8a5a00;
+  --syn-comment: #7a786f;
+  --syn-fn: #0b62b5;
+  --syn-prop: #6b3fb3;
+  --syn-type: #8a5a00;
+  --syn-punct: #55544f;
+  --editor-active-line: rgb(20 20 19 / 0.04);
 }

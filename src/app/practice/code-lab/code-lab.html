@@ -1,0 +1,241 @@
+<header class="head">
+  <span [class]="'kind kind-' + exercise().kind">{{ kindLabel() }}</span>
+  <span class="badge">{{ exercise().level }}</span>
+  @if (exercise().interview) {
+    <span class="badge">interview</span>
+  }
+  <span [class]="'status status-' + status()">{{ statusLabel() }}</span>
+</header>
+
+<h4 class="title" [id]="titleId()">{{ index() + 1 }}. {{ exercise().title }}</h4>
+<app-markdown class="prompt" [content]="exercise().prompt" />
+
+<app-code-editor
+  [value]="code()"
+  (valueChange)="onCodeChange($event)"
+  [readonly]="locked()"
+  [label]="exercise().title + ' code'"
+  [errorLine]="result()?.error?.inTests ? null : (result()?.error?.line ?? null)"
+  (runRequested)="run()"
+/>
+
+@if (isPredict()) {
+  <label class="guess-label">
+    Your prediction
+    <textarea
+      class="guess"
+      spellcheck="false"
+      autocapitalize="off"
+      [rows]="exercise().output?.length ?? 2"
+      [placeholder]="'One value per line, e.g.\n0\n1'"
+      [value]="guess()"
+      (input)="guess.set($any($event.target).value)"
+    ></textarea>
+  </label>
+}
+
+<div class="toolbar">
+  <button class="btn-run" type="button" [disabled]="running()" (click)="run()">
+    {{ isPredict() ? '▶ Run to check' : '▶ Run' }}
+    <kbd>Ctrl ↵</kbd>
+  </button>
+  @if (exercise().hints.length) {
+    <button
+      class="btn-ghost"
+      type="button"
+      [disabled]="progress().hintsUsed >= exercise().hints.length"
+      (click)="nextHint()"
+    >
+      💡
+      {{
+        progress().hintsUsed >= exercise().hints.length
+          ? 'No more hints'
+          : 'Hint (' + progress().hintsUsed + '/' + exercise().hints.length + ')'
+      }}
+    </button>
+  }
+  <button
+    class="btn-ghost"
+    type="button"
+    [attr.aria-expanded]="solutionOpen()"
+    (click)="toggleSolution()"
+  >
+    {{ solutionOpen() ? '🙈 Hide solution' : '👁 Show solution' }}
+  </button>
+  @if (!isPredict()) {
+    <button class="btn-ghost" type="button" (click)="reset()">↺ Reset</button>
+  }
+  <span class="meta">
+    @if (running()) {
+      Running…
+    } @else if (result(); as ran) {
+      Ran in {{ engine()?.label ?? 'your browser' }} · {{ ran.ms }} ms
+    }
+  </span>
+</div>
+
+<!-- HINTS: one at a time, from a nudge to almost the answer -->
+@if (hintsShown().length) {
+  <ol class="hints" aria-label="Hints">
+    @for (hint of hintsShown(); track $index) {
+      <li><app-markdown [content]="hint" /></li>
+    }
+  </ol>
+}
+
+<!-- PREDICT: the verdict -->
+<div class="verdict-box" role="status" aria-live="polite">
+  @if (check() === 'no-guess') {
+    <p class="verdict">
+      Type your prediction first, then run. (You can still read the output below.)
+    </p>
+  } @else if (verdict(); as result) {
+    <div class="verdict" [class.is-pass]="result.correct" [class.is-fail]="!result.correct">
+      <p>
+        <strong>{{ result.correct ? '✓ Correct!' : '✗ Not quite.' }}</strong>
+        {{ result.correct ? 'You read the engine right.' : 'Your answer next to what really ran:' }}
+      </p>
+      @if (!result.correct) {
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Match</span></th>
+              <th scope="col">You</th>
+              <th scope="col">Ran</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (line of result.lines; track $index) {
+              <tr [class.ok]="line.ok" [class.bad]="!line.ok">
+                <td>{{ line.ok ? '✓' : '✗' }}</td>
+                <td>{{ line.guess ?? '—' }}</td>
+                <td>{{ line.expected }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+      @if (exercise().explanation; as explanation) {
+        <app-markdown class="explain" [content]="explanation" />
+      }
+      <p class="next-step">The code is editable now: change it and run it again.</p>
+    </div>
+  }
+</div>
+
+<!-- RESULTS: console + tests -->
+@if (result() || running()) {
+  <div class="results">
+    @if (exercise().tests) {
+      <div class="tabs" role="tablist" aria-label="Results">
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          [attr.aria-selected]="tab() === 'console'"
+          (click)="tab.set('console')"
+        >
+          Console
+        </button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          [attr.aria-selected]="tab() === 'tests'"
+          (click)="tab.set('tests')"
+        >
+          Tests
+          @if (result()?.tests?.length) {
+            {{ passed() }}/{{ result()?.tests?.length }}
+          }
+        </button>
+      </div>
+    }
+
+    @if (tab() === 'console' || !exercise().tests) {
+      <app-console-view
+        role="tabpanel"
+        [lines]="logs()"
+        [empty]="
+          running() ? '' : exercise().tests ? 'No console output. See the Tests tab.' : 'No output.'
+        "
+      />
+    } @else if (result(); as ran) {
+      <div class="tests" role="tabpanel">
+        @if (allPass()) {
+          <p class="summary is-pass">✓ All {{ ran.tests.length }} tests pass. Nice work!</p>
+        } @else {
+          <p class="summary is-fail">{{ passed() }} of {{ ran.tests.length }} tests pass</p>
+        }
+        <ul class="test-list">
+          @for (test of ran.tests; track $index) {
+            <li class="test" [class.pass]="test.pass" [class.fail]="!test.pass">
+              <span class="test-name">
+                <span class="test-icon" aria-hidden="true">{{ test.pass ? '✓' : '✕' }}</span>
+                <span class="visually-hidden">{{ test.pass ? 'Passed:' : 'Failed:' }}</span>
+                {{ test.name }}
+              </span>
+              @if (!test.pass && test.message) {
+                <div class="test-detail">
+                  @if (test.expected !== undefined) {
+                    <div>
+                      <span class="lbl">Expected</span>
+                      {{ test.expected }}
+                    </div>
+                  }
+                  @if (test.received !== undefined) {
+                    <div>
+                      <span class="lbl">Received</span>
+                      {{ test.received }}
+                    </div>
+                  }
+                  @if (test.expected === undefined) {
+                    <div>{{ test.message }}</div>
+                  }
+                </div>
+              }
+            </li>
+          }
+        </ul>
+        @if (allPass() && exercise().explanation; as explanation) {
+          <app-markdown class="explain" [content]="explanation" />
+        }
+      </div>
+    }
+  </div>
+}
+
+<!-- SOLUTION: hidden until asked, can be hidden again -->
+@if (solutionOpen()) {
+  <div class="solution">
+    <div class="solution-bar">
+      <strong>Solution</strong>
+      @if (!isPredict()) {
+        <button
+          class="btn-ghost"
+          type="button"
+          [attr.aria-pressed]="comparing()"
+          (click)="comparing.set(!comparing())"
+        >
+          {{ comparing() ? '⇄ Solution only' : '⇄ Compare with mine' }}
+        </button>
+      }
+    </div>
+    @if (comparing()) {
+      <p class="compare-help">
+        Your code is the base: green lines are the solution's, red lines are yours.
+      </p>
+      <app-code-editor
+        [value]="exercise().solution"
+        [compareWith]="code()"
+        [readonly]="true"
+        label="Your code compared with the solution"
+      />
+    } @else {
+      <app-code-editor [value]="exercise().solution" [readonly]="true" label="Solution code" />
+    }
+    @if (exercise().explanation; as explanation) {
+      <app-markdown class="explain" [content]="explanation" />
+    }
+  </div>
+}

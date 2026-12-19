@@ -239,9 +239,27 @@
     uncaught.push(d);
     emit('error', (where === 'promise' ? 'Uncaught (in promise) ' : 'Uncaught ') + d.text + (d.line ? '  (line ' + d.line + ')' : ''));
   }
-  // while the program loads, load() reports its error itself (once)
+  // while the program loads, load() reports its error itself (once). WebKit can fire the frame's
+  // 'error' event for that same error again after load() has finished: skip it, so it prints once.
   let loading = false;
-  G.addEventListener('error', (e) => { e.preventDefault(); if (!loading) reportUncaught(e.error ?? e.message, 'error'); });
+  let loadError = null;
+  const sameError = (err) => {
+    if (!loadError) return false;
+    if (err === loadError) return true;
+    const a = describe(err, 'error');
+    const b = describe(loadError, 'run');
+    return a.text === b.text && a.line === b.line;
+  };
+  G.addEventListener('error', (e) => {
+    e.preventDefault();
+    const err = e.error ?? e.message;
+    if (loading) return;
+    if (sameError(err)) {
+      loadError = null; // skip the repeat once; a later, real error still prints
+      return;
+    }
+    reportUncaught(err, 'error');
+  });
   G.addEventListener('unhandledrejection', (e) => { e.preventDefault(); reportUncaught(e.reason, 'promise'); });
 
   // TESTS
@@ -392,6 +410,7 @@
       loading = true;
       await load(program, mode);
     } catch (e) {
+      loadError = e;
       const d = describe(e, 'run');
       error = d;
       emit('error', 'Uncaught ' + d.text + (d.line ? '  (line ' + d.line + ')' : ''));

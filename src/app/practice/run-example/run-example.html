@@ -1,0 +1,89 @@
+<div class="bar">
+  <span class="label">
+    JavaScript
+    @if (example().mode === 'script') {
+      <span class="badge" title="Classic script: sloppy mode, var on the global object">
+        script
+      </span>
+    }
+    @if (example().env === 'dom') {
+      <span class="badge" title="Runs in a sandboxed page with a real document">DOM</span>
+    }
+    @if (example().throws) {
+      <span class="badge" title="This example throws on purpose">throws</span>
+    }
+  </span>
+
+  <span class="actions">
+    <button class="btn-ghost" type="button" (click)="copy()">
+      {{ copied() ? 'Copied' : 'Copy' }}
+    </button>
+    @if (changed()) {
+      <button class="btn-ghost" type="button" (click)="reset()">↺ Reset</button>
+    }
+    <button class="btn-ghost" type="button" [attr.aria-pressed]="editing()" (click)="toggleEdit()">
+      {{ editing() ? '✓ Done' : '✎ Edit' }}
+    </button>
+    <button class="btn-run" type="button" [disabled]="running()" (click)="run()">
+      ▶ Run
+      @if (editing()) {
+        <kbd>Ctrl ↵</kbd>
+      }
+    </button>
+  </span>
+</div>
+
+@if (editing()) {
+  @defer (on immediate) {
+    <app-code-editor
+      class="editor"
+      [(value)]="code"
+      label="Example code"
+      [errorLine]="changed() ? (result()?.error?.line ?? null) : null"
+      (runRequested)="run()"
+    />
+  } @placeholder {
+    <div class="code-surface">
+      <pre><code>{{ code() }}</code></pre>
+    </div>
+  }
+} @else {
+  <div class="code-surface">
+    @if (highlighted.value(); as html) {
+      <div [innerHTML]="html"></div>
+    } @else {
+      <pre><code>{{ code() }}</code></pre>
+    }
+  </div>
+}
+
+<div class="output">
+  @if (result() || running()) {
+    <p class="output-head">
+      <span>
+        {{ running() ? 'Running…' : changed() ? 'Your version printed' : 'Your browser printed' }}
+      </span>
+      @if (matches() === true) {
+        <span class="verdict is-pass">✓ Same as expected</span>
+      } @else if (matches() === false) {
+        <span class="verdict is-fail">≠ Different from the recorded output</span>
+      }
+    </p>
+    <app-console-view
+      [lines]="logs()"
+      [empty]="running() ? '' : 'No output. Add a console.log() to see values.'"
+    />
+  } @else if (expected(); as lines) {
+    <p class="output-head"><span>Expected output</span></p>
+    <pre class="expected">{{ lines.join('\n') }}</pre>
+  }
+</div>
+
+<p class="foot">
+  @if (result(); as ran) {
+    <span>Ran in {{ engine()?.label ?? 'your browser' }} · {{ ran.ms }} ms</span>
+  } @else {
+    <span>Runs in a sandbox in your browser</span>
+  }
+  <button class="link-btn" type="button" (click)="openInPlayground()">Open in Playground ↗</button>
+</p>

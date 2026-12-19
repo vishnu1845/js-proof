@@ -38,6 +38,6 @@ function lessonRoute(topic: Topic, lesson: Lesson): Route {
     path: lesson.slug,
     title: `${lesson.title} | ${topic.title}`,
     loadComponent: () => import('./lesson-body'),
-    data: { lesson },
+    data: { lesson, topicSlug: topic.slug },
   };
 }
