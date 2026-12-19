@@ -207,8 +207,25 @@ async function runInFrame(
   onEvent?: (e: RunEvent) => void,
 ): Promise<RunResult> {
   const started = performance.now();
-  const frame = await factory.frame();
   const out = collector(onEvent);
+  let frame: HTMLIFrameElement;
+  try {
+    frame = await factory.frame();
+  } catch (error) {
+    // The sandbox never started: say so, instead of a Run button that waits forever
+    const text = error instanceof Error ? error.message : 'The sandbox did not start.';
+    const line: LogLine = { level: 'error', text, indent: 0 };
+    onEvent?.({ type: 'log', line });
+    return {
+      ok: false,
+      logs: [line],
+      tests: [],
+      error: { text, line: null, inTests: false },
+      stopped: null,
+      timersLeft: 0,
+      ms: Math.round(performance.now() - started),
+    };
+  }
   // the frame shares the page's thread in some browsers: loops must stop themselves
   const code = factory.protectLoops ? factory.protectLoops(o.code, o.syncLimitMs) : o.code;
   const totalLimit = o.syncLimitMs + o.settleMs + o.testTimeoutMs * 4 + 1000;
@@ -232,7 +249,7 @@ async function runInFrame(
           timersLeft: done.timersLeft,
           ms: done.ms,
         });
-      } else if (msg.type !== 'phase') {
+      } else if (msg.type !== 'phase' && msg.type !== 'ready') {
         out.handle(msg);
       }
     }

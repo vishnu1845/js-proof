@@ -12,6 +12,8 @@
       window.addEventListener('message', (e) => {
         if (e.source === window.parent && e.data && e.data.type === 'run') __jspStart(e.data);
       });
+      // Tell the site we're listening: it waits for this before posting the code
+      window.parent.postMessage({ __jsp: true, type: 'ready' }, '*');
     </script>
   </body>
 </html>

@@ -6,7 +6,7 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 
 ## Status
 
-**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. The first lesson, `/closures/what-is-a-closure`, is the reference for every lesson that follows (notes, exercises, glossary terms). **Next: Phase 2, content** (`docs/ROADMAP.md` → "Build order").
+**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **Topic 11 (Scope Chain & Closures) is complete:** 8 lessons, 20 exercises, 9 glossary terms; it is the reference for every topic that follows. **Next: the rest of the launch set, starting with 01 How JavaScript Runs** (`docs/ROADMAP.md` → "Build order").
 
 ## Working with Vishnu
 
@@ -72,3 +72,5 @@ Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p
 - **Don't run Prettier on `angular.json`**: `format:check` doesn't cover it, and Prettier rewrites the whole file. Edit it by hand.
 - **WebKit fires a frame's `error` event again** for an error the sandbox loader already reported. `runtime.js` skips that one repeat, so the error prints once in every engine.
 - **Don't build while e2e runs.** `npm run build` rewrites `dist/`, which the e2e server is serving.
+- **A DOM sandbox frame can fail to start** (seen once in Firefox: the frame never loaded its runtime). The frame now posts `ready`, the site waits for it with a 5 s limit and one fresh retry, and every failure ends as a console message. A Run button must never wait forever.
+- **When Firefox fails only in the full e2e run, test it alone before blaming the app.** `D:\dark\jsp-diag.mjs` runs every example of a lesson in Firefox, one browser at a time, and logs the time of each run. For Topic 11 that was about 250 runs, all correct, so the failures were Firefox stalling under parallel test load. Example pages now get 30 s per example.

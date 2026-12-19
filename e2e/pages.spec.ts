@@ -53,8 +53,10 @@ test('the sidebar lists all 10 parts and 52 topics, unbuilt ones as "Soon"', asy
 
 test('a topic URL opens its first lesson', async ({ page }) => {
   await page.goto('/closures');
-  await expect(page).toHaveURL(/\/closures\/what-is-a-closure$/);
-  await expect(page.getByRole('heading', { level: 2, name: 'What a closure is' })).toBeVisible();
+  await expect(page).toHaveURL(/\/closures\/lexical-scope$/);
+  await expect(page.getByRole('heading', { level: 2, name: 'Lexical scope' })).toBeVisible();
+  // all 8 lessons of the topic are listed
+  await expect(page.locator('.lesson-link')).toHaveCount(8);
 });
 
 test('a topic with no lessons has no page', async ({ page }) => {

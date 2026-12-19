@@ -13,7 +13,15 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
-    # ('closure', '11-closures/what-is-a-closure', [r'\*\*closures?\*\*', r'\bclosures?\b']),
+    ('garbage-collection', None, [r'\bgarbage collect(?:ion|or)\b']),
+    ('lexical-scope', '11-closures/lexical-scope', [r'\*\*lexical scope\*\*', r'\blexical scope\b']),
+    ('scope-chain', '11-closures/scope-chain', [r'\*\*scope chain\*\*', r'\bscope chain\b']),
+    ('block-scope', None, [r'\bblock scope\b']),
+    ('memoization', '11-closures/closure-use-cases', [r'\bmemoi[sz]ation\b']),
+    ('closure', '11-closures/what-is-a-closure', [r'\*\*closures?\*\*', r'\bclosures?\b']),
+    ('shadowing', '11-closures/scope-chain', [r'\bshadow(?:s|ing|ed)?\b']),
+    ('iife', '11-closures/module-pattern', [r'\bIIFE\b']),
+    ('scope', None, [r'\bscopes?\b']),
 ]
 
 # Pieces of a line we must never touch: inline code, existing [[links]], markdown links, HTML tags

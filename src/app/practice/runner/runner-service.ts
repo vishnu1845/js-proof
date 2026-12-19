@@ -18,17 +18,33 @@ export interface RunRequest {
 export class RunnerService {
   async run(request: RunRequest, onLog?: (line: LogLine) => void): Promise<RunResult> {
     const env = request.env ?? 'worker';
-    const [{ runCode }, { siteSandbox }] = await Promise.all([
-      import('./run-code'),
-      import('./site-sandbox'),
-    ]);
-    const factory = await siteSandbox(env);
-    return runCode(
-      factory,
-      { code: request.code, tests: request.tests, mode: request.mode ?? 'module', env },
-      (event) => {
-        if (event.type === 'log') onLog?.(event.line);
-      },
-    );
+    try {
+      const [{ runCode }, { siteSandbox }] = await Promise.all([
+        import('./run-code'),
+        import('./site-sandbox'),
+      ]);
+      const factory = await siteSandbox(env);
+      return await runCode(
+        factory,
+        { code: request.code, tests: request.tests, mode: request.mode ?? 'module', env },
+        (event) => {
+          if (event.type === 'log') onLog?.(event.line);
+        },
+      );
+    } catch {
+      // The engine itself failed to load (offline, a blocked worker): never leave Run spinning
+      const text = "The sandbox couldn't start. Check your connection and press Run again.";
+      const line: LogLine = { level: 'error', text, indent: 0 };
+      onLog?.(line);
+      return {
+        ok: false,
+        logs: [line],
+        tests: [],
+        error: { text, line: null, inTests: false },
+        stopped: null,
+        timersLeft: 0,
+        ms: 0,
+      };
+    }
   }
 }

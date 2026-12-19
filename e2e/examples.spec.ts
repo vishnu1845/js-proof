@@ -21,13 +21,16 @@ for (const url of lessonUrls) {
     const examples = page.locator('app-run-example');
     const count = await examples.count();
     expect(count, 'runnable examples on the page').toBeGreaterThan(0);
+    // Each run takes well under a second on its own, but with three browsers testing in parallel,
+    // Firefox on Windows sometimes stalls for 15 s or more. Give every example its own budget.
+    test.setTimeout(30_000 + count * 30_000);
 
     const problems: string[] = [];
     for (let i = 0; i < count; i++) {
       const example = examples.nth(i);
       const expected = await example.locator('.expected').innerText();
       await example.locator('.btn-run').click();
-      await expect(example.locator('.foot')).toContainText('Ran in', { timeout: 15_000 });
+      await expect(example.locator('.foot')).toContainText('Ran in', { timeout: 30_000 });
 
       const verdict = await example.locator('.verdict').innerText();
       if (!verdict.includes('Same as expected')) {
