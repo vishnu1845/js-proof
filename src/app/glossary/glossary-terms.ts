@@ -19,6 +19,15 @@ export interface GlossaryTerm {
 // (CLAUDE.md, "next" step 4), so every entry links to a lesson that exists.
 export const GLOSSARY: GlossaryTerm[] = [
   {
+    slug: 'baseline',
+    term: 'Baseline',
+    short:
+      'A label for web features that work in all the core browsers: Chrome, Edge, Firefox and Safari, on desktop and mobile.',
+    body: '"Newly available" means every core browser supports the feature; "Widely available" means that was at least 30 months ago. Before that, a feature has "Limited availability". MDN shows a Baseline badge on every feature page.',
+    related: ['polyfill', 'transpiler', 'ecmascript'],
+    lessons: ['/how-javascript-runs/baseline-and-support', '/how-javascript-runs/es-versions'],
+  },
+  {
     slug: 'block-scope',
     term: 'Block scope',
     short:
@@ -63,6 +72,46 @@ next(); // 2`,
     ],
   },
   {
+    slug: 'ecmascript',
+    term: 'ECMAScript',
+    short:
+      'The official standard that defines the JavaScript language (ECMA-262), with a new edition every year: ES2015, ES2016, … ES2026.',
+    body: 'Written by the [[tc39]] committee at Ecma International. ES2015 (also called ES6) was the big modern update; since then each yearly edition adds the proposals that reached Stage 4.',
+    related: ['tc39', 'baseline', 'javascript-engine'],
+    lessons: [
+      '/how-javascript-runs/ecmascript-and-tc39',
+      '/how-javascript-runs/es-versions',
+      '/how-javascript-runs/what-is-javascript',
+    ],
+  },
+  {
+    slug: 'es-module',
+    term: 'ES module',
+    short:
+      'A JavaScript file with its own scope that shares code with `export` and loads code with `import` (ES2015).',
+    body: 'Modules are always in [[strict mode|strict mode]], can use top-level `await`, and run only once however often they are imported. In HTML, load one with `<script type="module">`.',
+    example: {
+      code: `// math.js
+export const double = (n) => n * 2;
+
+// main.js
+import { double } from './math.js';
+double(21); // 42`,
+      lang: 'javascript',
+    },
+    related: ['strict-mode', 'scope', 'iife'],
+    lessons: ['/how-javascript-runs/script-vs-module'],
+  },
+  {
+    slug: 'event-loop',
+    term: 'Event loop',
+    short:
+      'The part of the runtime that runs waiting work (timers, events, network replies) one piece at a time, after the current code has finished.',
+    body: 'JavaScript runs one piece of code at a time. Callbacks wait in queues, and the event loop takes the next one whenever the call stack is empty. That is why a `setTimeout(fn, 0)` callback still runs after the rest of the current script.',
+    related: ['runtime'],
+    lessons: ['/how-javascript-runs/what-is-javascript'],
+  },
+  {
     slug: 'garbage-collection',
     term: 'Garbage collection',
     short:
@@ -90,6 +139,15 @@ counter.increment(); // 1`,
     lessons: ['/closures/module-pattern', '/closures/closures-in-loops'],
   },
   {
+    slug: 'javascript-engine',
+    term: 'JavaScript engine',
+    short:
+      'The program that reads and runs JavaScript: V8 (Chrome, Edge, Node.js), SpiderMonkey (Firefox), JavaScriptCore (Safari).',
+    body: 'An engine implements the [[ecmascript]] standard: values, functions, objects, `Promise`, `JSON`. Everything else, like the DOM or timers, comes from the [[runtime]] around it.',
+    related: ['runtime', 'ecmascript'],
+    lessons: ['/how-javascript-runs/engines-and-runtimes'],
+  },
+  {
     slug: 'lexical-scope',
     term: 'Lexical scope',
     short:
@@ -106,6 +164,23 @@ counter.increment(); // 1`,
     body: 'A memoized function keeps a cache (usually a `Map`) in its [[closure]]. Only memoize pure functions, and check the cache with `has()` so results like `0` or `false` are cached too.',
     related: ['closure'],
     lessons: ['/closures/closure-use-cases'],
+  },
+  {
+    slug: 'polyfill',
+    term: 'Polyfill',
+    short:
+      'Code that adds a missing built-in function or object, so newer code also works in older browsers.',
+    body: 'A polyfill checks whether the feature exists and defines it only if it doesn\u2019t. It can add functions like `Array.prototype.at`, but not new syntax: that needs a [[transpiler]].',
+    related: ['transpiler', 'baseline'],
+    lessons: ['/how-javascript-runs/baseline-and-support'],
+  },
+  {
+    slug: 'runtime',
+    term: 'Runtime',
+    short:
+      'Where JavaScript runs: an engine plus the extra APIs that place provides, like a browser (DOM, `fetch`, timers) or Node.js (files, `process`).',
+    related: ['javascript-engine', 'event-loop'],
+    lessons: ['/how-javascript-runs/engines-and-runtimes'],
   },
   {
     slug: 'scope',
@@ -152,6 +227,33 @@ function goSuper() {
     },
     related: ['scope-chain', 'scope'],
     lessons: ['/closures/scope-chain'],
+  },
+  {
+    slug: 'strict-mode',
+    term: 'Strict mode',
+    short:
+      'A stricter way to run JavaScript (ES5): silent mistakes become errors, and a plain function call gets `this === undefined`.',
+    body: "Turn it on with `'use strict';` at the top of a script or function. Modules and classes are always strict.",
+    related: ['es-module', 'scope-chain'],
+    lessons: ['/how-javascript-runs/strict-mode', '/how-javascript-runs/script-vs-module'],
+  },
+  {
+    slug: 'tc39',
+    term: 'TC39',
+    short:
+      'The committee at Ecma International that develops the JavaScript standard, [[ecmascript]].',
+    body: 'Browser makers, companies and invited experts move each proposal through stages 0, 1, 2, 2.7, 3 and 4. A Stage 4 proposal joins the next yearly edition.',
+    related: ['ecmascript'],
+    lessons: ['/how-javascript-runs/ecmascript-and-tc39'],
+  },
+  {
+    slug: 'transpiler',
+    term: 'Transpiler',
+    short:
+      'A tool that rewrites code into another form of JavaScript, for example new syntax into code older browsers can run.',
+    body: 'TypeScript, Babel and esbuild are transpilers. They handle syntax like `?.` that a [[polyfill]] can\u2019t add.',
+    related: ['polyfill', 'baseline'],
+    lessons: ['/how-javascript-runs/baseline-and-support'],
   },
 ];
 

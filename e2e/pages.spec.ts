@@ -44,10 +44,15 @@ test('the sidebar lists all 10 parts and 52 topics, unbuilt ones as "Soon"', asy
   const sidebar = page.locator('app-sidebar');
   await expect(sidebar.locator('.part')).toHaveCount(10);
   await expect(sidebar.locator('.topic-link')).toHaveCount(52);
-  // Only topics with finished lessons are links
-  await expect(sidebar.locator('a.topic-link')).toHaveCount(1);
-  await expect(sidebar.locator('a.topic-link')).toContainText('Scope Chain & Closures');
-  await expect(sidebar.locator('.topic-link.is-soon')).toHaveCount(51);
+  // Only topics with finished lessons are links: one per topic folder in the prerendered lesson URLs
+  const liveTopics = new Set(
+    urls
+      .filter((url) => url.split('/').length === 3 && !url.startsWith('/glossary/'))
+      .map((url) => url.split('/')[1]),
+  );
+  expect(liveTopics.size, 'live topics').toBeGreaterThan(0);
+  await expect(sidebar.locator('a.topic-link')).toHaveCount(liveTopics.size);
+  await expect(sidebar.locator('.topic-link.is-soon')).toHaveCount(52 - liveTopics.size);
   await expect(sidebar.locator('.topic-link.is-soon').first()).toContainText('Soon');
 });
 

@@ -13,6 +13,15 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('es-module', '01-how-javascript-runs/script-vs-module', [r'\bES modules?\b']),
+    ('javascript-engine', '01-how-javascript-runs/engines-and-runtimes', [r'\bJavaScript engines?\b']),
+    ('strict-mode', '01-how-javascript-runs/strict-mode', [r'\bstrict mode\b']),
+    ('event-loop', None, [r'\bevent loop\b']),
+    ('ecmascript', '01-how-javascript-runs/ecmascript-and-tc39', [r'\bECMAScript\b']),
+    ('tc39', '01-how-javascript-runs/ecmascript-and-tc39', [r'\bTC39\b']),
+    ('baseline', '01-how-javascript-runs/baseline-and-support', [r'\bBaseline\b']),
+    ('polyfill', '01-how-javascript-runs/baseline-and-support', [r'\bpolyfills?\b']),
+    ('transpiler', '01-how-javascript-runs/baseline-and-support', [r'\btranspil(?:er|ers|e|ed|ing)\b']),
     ('garbage-collection', None, [r'\bgarbage collect(?:ion|or)\b']),
     ('lexical-scope', '11-closures/lexical-scope', [r'\*\*lexical scope\*\*', r'\blexical scope\b']),
     ('scope-chain', '11-closures/scope-chain', [r'\*\*scope chain\*\*', r'\bscope chain\b']),

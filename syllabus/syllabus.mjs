@@ -29,7 +29,7 @@ export const TOPICS = [
     lessons: [
       ['what-is-javascript', 'What JavaScript is (and is not)'],
       ['engines-and-runtimes', 'Engines (V8, SpiderMonkey, JSC) & runtimes (browser, Node)'],
-      ['ecmascript-and-tc39', 'ECMAScript, TC39 & the 5 proposal stages'],
+      ['ecmascript-and-tc39', 'ECMAScript, TC39 & the proposal stages'],
       ['es-versions', 'ES5 → ES2027: how editions work'],
       ['running-code', 'Where code runs: console, Node, this site'],
       ['script-vs-module', 'Classic script vs module'],

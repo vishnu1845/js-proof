@@ -42,7 +42,7 @@
 | --- | --- | --- | --- |
 | 1 | What JavaScript is (and is not) | `what-is-javascript` |  |
 | 2 | Engines (V8, SpiderMonkey, JSC) & runtimes (browser, Node) | `engines-and-runtimes` |  |
-| 3 | ECMAScript, TC39 & the 5 proposal stages | `ecmascript-and-tc39` |  |
+| 3 | ECMAScript, TC39 & the proposal stages | `ecmascript-and-tc39` |  |
 | 4 | ES5 → ES2027: how editions work | `es-versions` |  |
 | 5 | Where code runs: console, Node, this site | `running-code` |  |
 | 6 | Classic script vs module | `script-vs-module` |  |

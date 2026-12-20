@@ -6,7 +6,7 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 
 ## Status
 
-**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **Topic 11 (Scope Chain & Closures) is complete:** 8 lessons, 20 exercises, 9 glossary terms; it is the reference for every topic that follows. **Next: the rest of the launch set, starting with 01 How JavaScript Runs** (`docs/ROADMAP.md` → "Build order").
+**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **Done topics:** 11 Scope Chain & Closures (the reference topic) and 01 How JavaScript Runs: 16 lessons, 37 exercises, 19 glossary terms. **Next: 02 Values & Types**, then 03 (`docs/ROADMAP.md` → "Build order").
 
 ## Working with Vishnu
 

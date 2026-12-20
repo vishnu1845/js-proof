@@ -4,12 +4,12 @@
 
 | | Done | Planned |
 | --- | --- | --- |
-| Topics | 1 (11 ⭐ Scope Chain & Closures) | 52 |
-| Lessons | 8 | 394 |
-| Exercises | 20 (proven) | ~800 (1–3 per lesson) |
-| Glossary terms | 9 | — |
+| Topics | 2 (01 How JavaScript Runs, 11 ⭐ Scope Chain & Closures) | 52 |
+| Lessons | 16 | 394 |
+| Exercises | 37 (proven) | ~800 (1–3 per lesson) |
+| Glossary terms | 19 | — |
 
-**Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab and the Playground. **Phase 2 in progress:** Topic 11 done (19 Dec 2026). Launch set left: 01, 02, 03. Updated: 19 Dec 2026.
+**Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab and the Playground. **Phase 2 in progress:** Topics 11 and 01 done (19 Dec 2026). Launch set left: 02, 03. Updated: 19 Dec 2026.
 
 ## Target: 1 January 2027
 
@@ -70,7 +70,7 @@ What the runs showed: the error example needs its own ` ```output webkit ` block
 
 Build order (from `docs/SYLLABUS.md`):
 
-1. **Launch set:** 01 How JavaScript Runs · 02 Values & Types · 03 Variables & Scope · ~~11 ⭐ Scope Chain & Closures~~ ✓
+1. **Launch set:** ~~01 How JavaScript Runs~~ ✓ · 02 Values & Types · 03 Variables & Scope · ~~11 ⭐ Scope Chain & Closures~~ ✓
 2. **Heroes:** 05 ⭐ Coercion & Equality · 10 ⭐ Execution Context · 12 ⭐ `this` · 20 ⭐ Prototypes · 32 ⭐ Event Loop · 34 ⭐ Promises
 3. **Then in order:** 04, 06, 07, 08, 09, 13–19, 21–31, 33, 35–52
 
