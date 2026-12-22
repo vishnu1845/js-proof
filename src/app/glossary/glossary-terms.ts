@@ -616,6 +616,15 @@ a; // still 'Goku'`,
     lessons: ['/prototypes/native-prototypes'],
   },
   {
+    slug: 'proxy',
+    term: 'Proxy',
+    short:
+      'An object that wraps a target and intercepts operations on it (reading, writing, `in`, `delete`, calls) through handler functions called traps (ES2015).',
+    body: '`new Proxy(target, handler)`. Missing traps pass through to the target. `set` must return `true`, invariants stop traps lying about locked properties, and objects with internal slots or `#private` fields need care. Used for validation, defaults, logging and reactivity.',
+    related: ['reflect', 'reactivity'],
+    lessons: ['/symbols-and-metaprogramming/proxy', '/symbols-and-metaprogramming/proxy-use-cases'],
+  },
+  {
     slug: 'pure-function',
     term: 'Pure function',
     short:
@@ -623,6 +632,15 @@ a; // still 'Goku'`,
     body: 'Easy to test, cache and reason about. Real programs keep a pure core and do I/O at the edges.',
     related: ['side-effect', 'memoization'],
     lessons: ['/functional-patterns/pure-functions'],
+  },
+  {
+    slug: 'reactivity',
+    term: 'Reactivity',
+    short:
+      'A system where code that depends on some data re-runs automatically when that data changes.',
+    body: 'Proxy-based libraries (Vue 3, MobX) track which effect read which property in the `get` trap and re-run those effects from the `set` trap. Angular signals and Solid track reads of signal functions instead.',
+    related: ['proxy', 'closure'],
+    lessons: ['/symbols-and-metaprogramming/reactivity-with-proxy'],
   },
   {
     slug: 'recursion',
@@ -648,6 +666,15 @@ a; // still 'Goku'`,
       '/references-and-copying/value-vs-reference',
       '/references-and-copying/comparing-objects',
     ],
+  },
+  {
+    slug: 'reflect',
+    term: 'Reflect',
+    short:
+      'A built-in object with one function per Proxy trap (`Reflect.get`, `Reflect.set`, `Reflect.ownKeys`…) that performs the default behaviour of that operation (ES2015).',
+    body: 'Use it to forward from traps, passing the `receiver` so getters see the right `this`. Unlike the classic operations, `Reflect.set`, `defineProperty` and `deleteProperty` return `false` instead of throwing.',
+    related: ['proxy'],
+    lessons: ['/symbols-and-metaprogramming/reflect'],
   },
   {
     slug: 'rest-parameter',
@@ -812,7 +839,7 @@ function goSuper() {
       'A unique primitive value (ES2015), mostly used as an object key that can never clash with another key.',
     body: "`Symbol('id') !== Symbol('id')`: every call creates a new one. Symbol keys are skipped by `Object.keys`, `for...in` and `JSON.stringify`. `Symbol.for(key)` returns one shared symbol per key.",
     related: ['primitive'],
-    lessons: ['/values-and-types/symbol-basics'],
+    lessons: ['/values-and-types/symbol-basics', '/symbols-and-metaprogramming/symbols-in-depth'],
   },
   {
     slug: 'tail-call',
@@ -921,6 +948,15 @@ function goSuper() {
     body: 'The way to run heavy work without freezing the page. Workers have no DOM; dedicated workers belong to one page, shared workers to several.',
     related: ['event-loop'],
     lessons: ['/event-loop/single-thread', '/event-loop/starvation'],
+  },
+  {
+    slug: 'well-known-symbol',
+    term: 'Well-known symbol',
+    short:
+      'A built-in symbol such as `Symbol.iterator` or `Symbol.toPrimitive` that the language looks up on your objects to customise built-in behaviour.',
+    body: 'Define a method under one of these keys and `for...of`, conversions, `instanceof`, `Object.prototype.toString` or array methods start using it. Symbols let the language add these hooks without clashing with existing string keys.',
+    related: ['symbol'],
+    lessons: ['/symbols-and-metaprogramming/well-known-symbols'],
   },
   {
     slug: 'wrapper-object',

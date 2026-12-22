@@ -13,6 +13,10 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('proxy', '22-symbols-and-metaprogramming/proxy', [r'\bProxy\b', r'\bproxies\b', r'\bproxy\b']),
+    ('reflect', '22-symbols-and-metaprogramming/reflect', [r'\bReflect\b']),
+    ('well-known-symbol', '22-symbols-and-metaprogramming/well-known-symbols', [r'\bwell-known symbols?\b']),
+    ('reactivity', '22-symbols-and-metaprogramming/reactivity-with-proxy', [r'\breactivity\b']),
     ('class', '21-classes/class-syntax', [r'\bclasses\b', r'\bclass\b']),
     ('class-field', '21-classes/class-fields', [r'\bclass fields?\b']),
     ('private-field', '21-classes/private-fields', [r'\bprivate fields?\b']),

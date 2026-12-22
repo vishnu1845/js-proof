@@ -14,7 +14,18 @@ export const symbolsAndMetaprogrammingTopic: Topic = {
     'proxy-use-cases', // Validation, defaults, negative indexes, logging
     'reactivity-with-proxy', // Build tiny reactivity with Proxy
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'symbols-in-depth', title: 'Symbols in depth', es: 'es2015' },
+    { slug: 'well-known-symbols', title: 'Well-known symbols', es: 'es2015' },
+    { slug: 'proxy', title: 'Proxy and traps', es: 'es2015' },
+    { slug: 'reflect', title: 'Reflect', es: 'es2015' },
+    {
+      slug: 'proxy-use-cases',
+      title: 'Validation, defaults, negative indexes, logging',
+      es: 'es2015',
+    },
+    { slug: 'reactivity-with-proxy', title: 'Build tiny reactivity with Proxy', es: 'es2015' },
+  ],
+  content: () => import('./lessons'),
 };
