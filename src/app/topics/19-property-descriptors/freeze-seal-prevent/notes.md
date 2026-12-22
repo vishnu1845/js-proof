@@ -1,6 +1,8 @@
 ## Definition
 
-Three ES5 functions lock a whole object, each stronger than the last. **`Object.preventExtensions(obj)`** stops **new** properties. **`Object.seal(obj)`** also makes every property non-configurable: no adding, no deleting, but values can still change. **`Object.freeze(obj)`** also makes every data property non-writable: nothing can be added, deleted or changed. Check with `Object.isExtensible`, `Object.isSealed` and `Object.isFrozen`. All three are **shallow** and **permanent**.
+**`preventExtensions`** stops adding. **`seal`** also stops deleting. **`freeze`** also stops changing.
+
+They are functions of `Object`, for example `Object.freeze(obj)`. All three are **shallow** and permanent.
 
 ## Example
 

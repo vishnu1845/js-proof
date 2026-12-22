@@ -1,6 +1,8 @@
 ## Definition
 
-`0.1 + 0.2` gives `0.30000000000000004` because `0.1` and `0.2` can't be stored exactly in binary, just as `1/3` can't be written exactly in decimal. Each is rounded to the nearest double, and the tiny errors show up in the result. Never compare decimal results with `===`: compare with a **tolerance**, such as `Number.EPSILON` (ES2015), or avoid decimals by working in whole units.
+`0.1 + 0.2` is not exactly `0.3`, because these decimals can't be stored **exactly in binary**.
+
+Each is rounded to the nearest double, and the tiny errors show up in the result. Never compare decimal results with `===`: compare with a **tolerance**, such as `Number.EPSILON` (ES2015), or avoid decimals by working in whole units.
 
 ## Example
 

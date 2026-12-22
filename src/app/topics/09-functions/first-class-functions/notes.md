@@ -1,6 +1,8 @@
 ## Definition
 
-In JavaScript, functions are **first-class values**: you can store them in variables, arrays and objects, pass them as **arguments**, and **return** them from other functions, like any other value. A function passed to another function is a **callback**; a function that takes or returns functions is a **higher-order function**.
+Functions are **first-class**: you can store them, pass them and return them like any other value.
+
+A function passed to another function is a **callback**; a function that takes or returns functions is a **higher-order function**.
 
 ## Example
 

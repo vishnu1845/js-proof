@@ -1,6 +1,8 @@
 ## Definition
 
-A **task** (often called a **macrotask**) is one unit of work the [[event-loop|event loop]] starts from scratch on an empty [[call-stack|call stack]]: running a `<script>`, a timer callback, an event from the user, a network callback, a `postMessage` message. Tasks wait in **task queues**, and the event loop runs **one task per turn**, oldest first, always to completion.
+A **task** is one piece of waiting work, like a timer or a click. The [[event-loop|event loop]] runs one per turn.
+
+Another name is **macrotask**. Tasks in the same queue run oldest first, and each one always runs to the end.
 
 ## Example
 

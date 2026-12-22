@@ -1,6 +1,8 @@
 ## Definition
 
-**`slice(start, end)`** returns a **new array** with the items from `start` up to but **not including** `end`; the original is untouched. **`splice(start, deleteCount, ...items)`** **changes the array in place**: it removes `deleteCount` items at `start`, inserts `items` there, and returns an array of the **removed** items. **`toSpliced`** (ES2023) does the same as `splice` but returns a new array instead.
+**`slice`** copies a part and changes nothing. **`splice`** removes or adds items in the original array.
+
+`slice(start, end)` doesn't include the end. `splice(start, count, ...items)` returns the removed items. `toSpliced` (ES2023) returns a new array and leaves the original alone.
 
 ## Example
 

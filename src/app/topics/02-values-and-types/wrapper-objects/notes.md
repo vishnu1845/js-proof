@@ -1,6 +1,8 @@
 ## Definition
 
-Primitives aren't objects, yet `'naruto'.toUpperCase()` works. That's because when you use a property or method on a [[primitive|primitive]], JavaScript briefly wraps it in a **wrapper object** (`String`, `Number`, `Boolean`, `BigInt` or `Symbol`), calls the method, and throws the wrapper away. `null` and `undefined` have no wrappers, so they have no properties at all.
+When you call a method on a [[primitive|primitive]], JavaScript **wraps** it in an object for a moment, so the method can be found.
+
+That's why `'naruto'.toUpperCase()` works, although a string isn't an object. `null` and `undefined` have no wrappers, so they have no properties at all.
 
 ## Example
 

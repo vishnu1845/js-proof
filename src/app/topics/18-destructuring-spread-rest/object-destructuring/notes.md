@@ -1,6 +1,8 @@
 ## Definition
 
-**Object [[destructuring|destructuring]]** (ES2015) unpacks properties **by name**: `const { name, power } = hero`. Use `:` to **rename** (`{ name: heroName }`), `=` for a **default** (`{ rank = 'genin' }`), or both (`{ rank: level = 'genin' }`). Property order doesn't matter, and missing properties are `undefined` unless a default is given.
+**Object [[destructuring|destructuring]]** takes properties out by name: `const { name, power } = hero`.
+
+Use `:` to **rename** (`{ name: heroName }`), `=` for a **default** (`{ rank = 'genin' }`), or both (`{ rank: level = 'genin' }`). Property order doesn't matter, and missing properties are `undefined` unless a default is given.
 
 ## Example
 

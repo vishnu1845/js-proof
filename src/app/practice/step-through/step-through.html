@@ -1,0 +1,164 @@
+@if (call()) {
+  <form class="call" (submit)="$event.preventDefault(); watch(callInput.value)">
+    <label>
+      <span>Watch this call</span>
+      <input #callInput type="text" spellcheck="false" autocapitalize="off" [value]="watched()" />
+    </label>
+    <button type="submit">Watch</button>
+  </form>
+}
+
+<div class="stage">
+  <div class="code-surface" #surface>
+    <div class="code-inner">
+      @if (step(); as current) {
+        <span
+          class="marker"
+          [class.is-return]="current.kind === 'return'"
+          [style.--line]="current.line - 1"
+        ></span>
+      }
+      @if (highlighted.value(); as html) {
+        <div [innerHTML]="html"></div>
+      } @else {
+        <pre><code>{{ program() }}</code></pre>
+      }
+    </div>
+  </div>
+
+  <div class="state">
+    @if (recording.isLoading()) {
+      <p class="note">Running the code once to record it…</p>
+    } @else if (recording.error()) {
+      <p class="note">The recording didn't load. Check your connection and try again.</p>
+    } @else if (!steps().length) {
+      <p class="note">
+        This code can't be stepped through (a syntax error, or a Proxy that would react to being
+        looked at). Press Run to see what it prints.
+      </p>
+    } @else {
+      <!-- CALL STACK -->
+      @if (step()?.stack?.length) {
+        <ol class="stack" aria-label="Call stack">
+          <li>main code</li>
+          @for (call of step()!.stack; track call.id) {
+            <li [class.is-top]="$last">{{ call.name }}</li>
+          }
+        </ol>
+      }
+
+      <!-- VARIABLES -->
+      <dl class="vars" aria-label="Variables">
+        @for (item of variables(); track item.name) {
+          <div class="var" [class.is-changed]="item.changed">
+            <dt>
+              {{ item.name }}
+              @if (item.outside) {
+                <span class="outside" title="It belongs to the code around this function">
+                  outer
+                </span>
+              }
+            </dt>
+            <dd>
+              @if (item.kind === 'tdz') {
+                <span class="not-yet">no value yet</span>
+              } @else if (item.cells) {
+                <ol class="cells">
+                  @for (cell of item.cells; track $index) {
+                    <li [class.is-changed]="cell.changed" [class.is-at]="cell.pointers.length">
+                      <span class="index" aria-hidden="true">{{ $index }}</span>
+                      <span class="cell">{{ cell.text }}</span>
+                      @if (cell.pointers.length) {
+                        <span class="pointer">{{ cell.pointers.join(' ') }}</span>
+                      }
+                    </li>
+                  } @empty {
+                    <li class="empty">empty</li>
+                  }
+                  @if (item.past.length) {
+                    <li class="past">{{ item.past.join(' ') }} is outside the list</li>
+                  }
+                </ol>
+              } @else if (item.entries) {
+                <ul class="entries">
+                  @for (entry of item.entries; track entry.key) {
+                    <li [class.is-changed]="entry.changed">
+                      <span>{{ entry.key }}</span>
+                      <span aria-hidden="true">→</span>
+                      <span>{{ entry.value }}</span>
+                    </li>
+                  } @empty {
+                    <li class="empty">empty</li>
+                  }
+                </ul>
+              } @else {
+                <code>{{ item.text }}</code>
+              }
+              @if (item.more) {
+                <span class="not-yet">+{{ item.more }} more</span>
+              }
+            </dd>
+          </div>
+        } @empty {
+          <p class="note">No variables here yet.</p>
+        }
+      </dl>
+    }
+  </div>
+</div>
+
+@if (steps().length) {
+  <div class="controls">
+    <button
+      class="btn-ghost icon-btn"
+      type="button"
+      aria-label="Back to the first step"
+      [disabled]="index() === 0"
+      (click)="go(0)"
+    >
+      <ng-icon name="lucideSkipBack" aria-hidden="true" />
+    </button>
+    <button
+      class="icon-btn"
+      type="button"
+      aria-label="Previous step"
+      [disabled]="index() === 0"
+      (click)="go(index() - 1)"
+    >
+      <ng-icon name="lucideStepBack" aria-hidden="true" />
+    </button>
+    <button
+      class="icon-btn"
+      type="button"
+      [attr.aria-label]="playing() ? 'Pause' : 'Play'"
+      (click)="toggle()"
+    >
+      <ng-icon [name]="playing() ? 'lucidePause' : 'lucidePlay'" aria-hidden="true" />
+    </button>
+    <button class="btn-run next" type="button" [disabled]="atEnd()" (click)="go(index() + 1)">
+      Next
+      <ng-icon name="lucideStepForward" aria-hidden="true" />
+    </button>
+    <input
+      class="slider"
+      type="range"
+      aria-label="Step"
+      min="0"
+      [max]="steps().length - 1"
+      [value]="index()"
+      (input)="go(+$any($event.target).value)"
+    />
+    <span class="count">{{ index() + 1 }} / {{ steps().length }}</span>
+  </div>
+  <p class="caption" aria-live="polite">
+    {{ caption() }}
+    @if (atEnd() && recording.value()?.truncated) {
+      Only the first {{ steps().length }} steps are recorded. Try a smaller input.
+    } @else if (atEnd() && recording.value()?.error) {
+      It ended with an error: see the console.
+    }
+  </p>
+  @if (recording.value()?.logs?.length) {
+    <app-console-view [lines]="logs()" empty="Nothing printed yet." />
+  }
+}

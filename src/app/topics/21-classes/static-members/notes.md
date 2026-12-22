@@ -1,6 +1,8 @@
 ## Definition
 
-**Static members** belong to the **[[class|class]] itself**, not to instances: `static create()`, `static count = 0`, `static #registry`. You call them on the class (`Pirate.create()`), and inside a static method `this` is the class. **Static initialization blocks** (`static { … }`, ES2022) run once when the class is defined, for setup that needs more than one expression or access to private static fields. Static methods are ES2015; static fields and blocks are ES2022.
+**Static** members belong to the [[class|class]] itself, not to its instances.
+
+You use them on the class: `Pirate.create()`. Inside a static method, `this` is the class.
 
 ## Example
 
@@ -42,6 +44,8 @@ undefined function
 ```
 
 ## How it works
+
+Methods, fields and private members can all be static: `static create()`, `static count = 0`, `static #registry`. **Static initialization blocks** (`static { … }`) run once when the class is defined, for setup that needs more than one expression or access to private static fields. Static methods are ES2015; static fields and blocks are ES2022.
 
 Use static members for things that are about the **class as a whole**:
 

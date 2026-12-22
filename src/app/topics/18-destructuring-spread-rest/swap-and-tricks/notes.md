@@ -1,6 +1,8 @@
 ## Definition
 
-Destructuring and spread combine into a set of everyday one-liners: **swapping** two variables without a temporary (`[a, b] = [b, a]`), **returning several values** from a function, **looping** over `Object.entries`, **conditional** properties and items, and pulling **regex groups** out of a match. They're short, but each has a trap worth knowing.
+With **destructuring** you can swap two variables in one line: `[a, b] = [b, a]`.
+
+The same idea returns several values from a function, loops over `Object.entries`, and adds properties only when you need them.
 
 ## Example
 

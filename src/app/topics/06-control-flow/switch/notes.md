@@ -1,6 +1,8 @@
 ## Definition
 
-`switch (value)` compares one value against several `case`s using **[[strict-equality|strict equality]]** (`===`) and jumps to the first match, or to `default` if nothing matches. From there it **keeps running** the following cases ("fall-through") until it meets a `break` (or a `return`).
+**`switch`** compares one value with several cases, using `===`, and starts at the first match.
+
+From there it **keeps running** the following cases ("fall-through") until it meets a `break` (or a `return`).
 
 ## Example
 

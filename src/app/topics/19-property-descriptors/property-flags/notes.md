@@ -1,6 +1,8 @@
 ## Definition
 
-Every property has hidden settings called **attributes**, described by a **property descriptor**. A **data property** has a `value` plus three flags: **`writable`** (can the value change?), **`enumerable`** (does it show up in `Object.keys`, `for...in`, spread and JSON?) and **`configurable`** (can it be deleted, or its flags changed?). An **accessor property** has `get`/`set` functions instead of `value`/`writable`. Read them with `Object.getOwnPropertyDescriptor(obj, key)` (ES5).
+Every property has hidden **flags** that say if it can be changed, listed and deleted.
+
+They are called `writable`, `enumerable` and `configurable`. An **accessor property** has `get`/`set` functions instead of `value`/`writable`. Read them with `Object.getOwnPropertyDescriptor(obj, key)`.
 
 ## Example
 

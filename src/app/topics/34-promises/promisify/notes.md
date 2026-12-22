@@ -1,6 +1,8 @@
 ## Definition
 
-**Promisifying** wraps an old callback-style function so it returns a [[promise|promise]] instead. Most callback APIs (especially in Node.js) follow the **error-first callback** convention: the last argument is a function called as `callback(error)` on failure or `callback(null, result)` on success. A promisified version resolves with `result` or rejects with `error`.
+To **promisify** a callback function is to wrap it so that it returns a [[promise|promise]].
+
+Most callback APIs (especially in Node.js) follow the **error-first callback** convention: the last argument is a function called as `callback(error)` on failure or `callback(null, result)` on success. A promisified version resolves with `result` or rejects with `error`.
 
 ## Example
 
@@ -40,7 +42,7 @@ Things to watch:
 - **`this`:** if `fn` is a method, call it with the right `this` (`fn.call(this, ...)` inside the wrapper, or bind it first).
 - **Callbacks with several results** (`callback(null, a, b)`) need a custom wrapper, since a promise has one value.
 - **Not error-first?** Some browser APIs use separate success/error callbacks or events (`onload` / `onerror`). Wrap those by hand.
-- **Callbacks called many times** (event listeners, streams) don't fit a promise, which settles once. Those are better as events, async iterators (Topic 37) or observables.
+- **Callbacks called many times** (event listeners, streams) don't fit a promise, which settles once. Those are better as events, async iterators (Topic 36) or observables.
 
 ## Key points
 

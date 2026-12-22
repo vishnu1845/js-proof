@@ -1,6 +1,8 @@
 ## Definition
 
-**Composition** builds a new function out of smaller ones, feeding each one's output into the next. **`pipe(f, g, h)`** runs them **left to right**: `h(g(f(x)))`. **`compose(f, g, h)`** runs them **right to left**: `f(g(h(x)))`, the order used in maths. Both are one-line [[higher-order-function|higher-order functions]] built on `reduce`.
+**`pipe`** and **`compose`** join small functions into one: the result of each goes into the next.
+
+**`pipe(f, g, h)`** runs them **left to right**: `h(g(f(x)))`. **`compose(f, g, h)`** runs them **right to left**: `f(g(h(x)))`, the order used in maths.
 
 ## Example
 

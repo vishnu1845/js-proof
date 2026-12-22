@@ -1,15 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { lessonUrls } from './site-urls';
 
 // EVERY RUNNABLE EXAMPLE, PROVEN: on every lesson page, each ```js run block is run in the real
 // engine (through the same sandbox readers use) and must print its ```output block, or the
 // engine's own ```output firefox / webkit block. The page itself compares and says
 // "Same as expected", so this checks the comparison readers see, too.
-
-const { routes } = JSON.parse(readFileSync('dist/js-proof/prerendered-routes.json', 'utf8'));
-const lessonUrls = Object.keys(routes as Record<string, unknown>).filter(
-  (url) => url.split('/').length === 3 && !url.startsWith('/glossary/'),
-);
 
 test('there are lessons to check', () => {
   expect(lessonUrls.length).toBeGreaterThan(0);

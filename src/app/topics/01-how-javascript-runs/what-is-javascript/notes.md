@@ -1,6 +1,8 @@
 ## Definition
 
-**JavaScript** is a programming language that started in web browsers to make pages interactive, and now also runs servers, apps and tools. It is high-level (no memory management by hand), **dynamically typed** (a variable can hold any type of value), and functions are values you can pass around. Its official standard is called [[ecmascript]]. Despite the name, it has nothing to do with Java.
+**JavaScript** is a single-threaded, dynamically typed, prototype-based language that runs in browsers and, with Node.js, on servers too.
+
+It is high-level (no memory management by hand), **dynamically typed** (a variable can hold any type of value), and functions are values you can pass around. Its official standard is called [[ecmascript]]. Despite the name, it has nothing to do with Java.
 
 ## Example
 

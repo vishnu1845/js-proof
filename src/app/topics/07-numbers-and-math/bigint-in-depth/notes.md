@@ -1,6 +1,8 @@
 ## Definition
 
-**`BigInt`** (ES2020) is a separate [[primitive|primitive]] type for **whole numbers of any size**, exact to the last digit. Write it with an `n` suffix (`9007199254740993n`) or convert with `BigInt(value)`. BigInts and ordinary numbers **can't be mixed** in arithmetic; you convert one side explicitly.
+**`BigInt`** stores whole numbers of any size exactly, but you can't mix it with normal numbers in a calculation.
+
+Write it with an `n` suffix (`9007199254740993n`) or convert with `BigInt(value)`.
 
 ## Example
 

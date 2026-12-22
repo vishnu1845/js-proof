@@ -1,6 +1,8 @@
 ## Definition
 
-**Currying** turns a function of several arguments into a chain of functions that each take **one** argument: `add(a, b, c)` becomes `add(a)(b)(c)`. Each call returns a new function that remembers the arguments so far through a [[closure]], until all have arrived and the real work runs. It's a close cousin of [[partial-application|partial application]].
+**Currying** turns a function with many arguments into a chain of functions that take one argument each.
+
+`add(a, b, c)` becomes `add(a)(b)(c)`. Closures remember the arguments until all of them have arrived.
 
 ## Example
 

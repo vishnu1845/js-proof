@@ -1,6 +1,8 @@
 ## Definition
 
-**Strict mode** (ES5) is an opt-in, stricter way to run JavaScript. You turn it on with the line `'use strict';` at the top of a script or a function. Modules and classes are always strict. It turns silent mistakes into errors, gives plain function calls `this === undefined`, and forbids a few confusing features.
+**Strict mode** is a stricter way to run JavaScript that turns silent mistakes into errors.
+
+You turn it on with the line `'use strict';` at the top of a script or a function. Modules and classes are always strict. It also makes `this` `undefined` in a plain function call.
 
 ## Example
 

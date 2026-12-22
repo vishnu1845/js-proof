@@ -1,0 +1,63 @@
+<section class="say" aria-labelledby="say-title">
+  <h2 id="say-title">Say it like this</h2>
+  <app-markdown class="remember" [content]="answer().remember" />
+  <app-markdown [content]="answer().answer" />
+</section>
+
+<section aria-labelledby="add-title">
+  <h2 id="add-title">Add this to stand out</h2>
+  <app-markdown [content]="answer().addThis" />
+</section>
+
+<section aria-labelledby="proof-title">
+  <h2 id="proof-title">Prove it</h2>
+  @for (block of answer().proof; track $index) {
+    @if (block.kind === 'run') {
+      <app-run-example [example]="block.example" />
+    } @else if (block.kind === 'text') {
+      <app-markdown [content]="block.markdown" />
+    }
+  }
+</section>
+
+<section class="trap" aria-labelledby="trap-title">
+  <h2 id="trap-title">
+    <ng-icon name="lucideTriangleAlert" aria-hidden="true" />
+    Don't fall for this
+  </h2>
+  <app-markdown [content]="answer().trap" />
+</section>
+
+<section aria-labelledby="next-title">
+  <h2 id="next-title">They will ask next</h2>
+  @for (item of answer().followUps; track item.question) {
+    <details class="disclosure">
+      <summary>{{ item.question }}</summary>
+      <app-markdown [content]="item.answer" />
+    </details>
+  }
+</section>
+
+@if (lessons().length || problems().length) {
+  <section aria-labelledby="more-title">
+    <h2 id="more-title">Not clear yet?</h2>
+    <ul class="more">
+      @for (lesson of lessons(); track lesson.url) {
+        <li>
+          <a [routerLink]="lesson.url">
+            <ng-icon name="lucideBookOpen" aria-hidden="true" />
+            Learn: {{ lesson.title }}
+          </a>
+        </li>
+      }
+      @for (problem of problems(); track problem.slug) {
+        <li>
+          <a [routerLink]="['/problems', problem.slug]">
+            <ng-icon name="lucidePuzzle" aria-hidden="true" />
+            Solve: {{ problem.title }}
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}

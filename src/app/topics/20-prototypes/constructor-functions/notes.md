@@ -1,6 +1,8 @@
 ## Definition
 
-A **[[constructor-function|constructor function]]** is a regular function meant to be called with `new` to build objects of one kind. It sets each object's own data with `this.x = ...`, and the methods they share go on its **`.prototype`** object, once. Before `class` (ES2015) this was the only way; classes still work exactly like this underneath.
+A **[[constructor-function|constructor function]]** is a normal function that you call with `new` to make many similar objects.
+
+It sets each object's own data with `this.x = ...`, and the methods they share go on its **`.prototype`** object, once. Before `class` (ES2015) this was the only way; classes still work exactly like this underneath.
 
 ## Example
 

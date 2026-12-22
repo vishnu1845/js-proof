@@ -15,7 +15,7 @@
 
 1. **Launch set (1 Jan 2027):** 01 How JavaScript Runs · 02 Values & Types · 03 Variables & Scope · 11 Scope Chain & Closures
 2. **Remaining heroes:** 05 Type Coercion & Equality · 10 Execution Context & Call Stack · 12 this in Every Context · 20 Prototypes & Inheritance · 32 The Event Loop · 34 Promises
-3. **Then the rest in syllabus order.** Full order: 01, 02, 03, 11, 05, 10, 12, 20, 32, 34, 04, 06, 07, 08, 09, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52
+3. **Then topics 04 to 23, what interviews ask most (24, 25, 35, 36, 33, 31, 38, 41), and the rest.** Full order: 01, 02, 03, 11, 05, 10, 12, 20, 32, 34, 04, 06, 07, 08, 09, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 35, 36, 33, 31, 38, 41, 26, 27, 28, 29, 30, 37, 39, 40, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52
 
 ## Overview
 
@@ -30,7 +30,7 @@
 | Modules & Tooling | 38 Modules · 39 Tooling & Runtimes | 15 |
 | The Browser | 40 The DOM · 41 Events · 42 Browser Storage · 43 Observers & Workers · 44 Page Loading & Rendering | 35 |
 | Under the Hood | 45 Memory & Garbage Collection · 46 Performance · 47 Security | 18 |
-| Modern JS & Interview | 48 What's New: ES2015 → ES2027 · 49 Output Puzzles · 50 Polyfills · 51 Machine Coding & Problem Solving · 52 Design Patterns in JavaScript | 34 |
+| Modern JS & Interview | 48 What's New: ES2015 → ES2027 · 49 Output Puzzles · 50 Polyfills · 51 Problem-Solving Patterns · 52 Design Patterns in JavaScript | 34 |
 
 ## Part 1 · Getting Started
 
@@ -882,21 +882,21 @@
 
 **Practice:** polyfill: every item, each with hidden tests and edge cases
 
-### 51 · Machine Coding & Problem Solving
+### 51 · Problem-Solving Patterns
 
-**Advanced** · folder `src/app/topics/51-machine-coding` · URL `/machine-coding` · from your repo: `23_Logical`, `25_Practice`, `27_Snippet`
+**Advanced** · folder `src/app/topics/51-problem-patterns` · URL `/problem-patterns` · from your repo: `23_Logical`, `25_Practice`, `27_Snippet`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
-| 1 | EventEmitter (on, off, once, emit) | `event-emitter` |  |
-| 2 | LRU cache with Map | `lru-cache` |  |
-| 3 | retry with backoff & promise pool | `retry-and-pool` |  |
-| 4 | Infinite curry & pipe | `curry-and-pipe` |  |
-| 5 | String problems: anagram, palindrome, compress | `string-problems` |  |
-| 6 | Array problems: two-sum, rotate, merge intervals | `array-problems` |  |
-| 7 | Object problems: flatten, get by path, diff | `object-problems` |  |
+| 1 | Solve any problem in five steps | `solve-in-five-steps` |  |
+| 2 | Big O without math | `big-o` |  |
+| 3 | Counting with a Map | `counting-with-a-map` |  |
+| 4 | Two pointers | `two-pointers` |  |
+| 5 | The sliding window | `sliding-window` |  |
+| 6 | Stack & binary search | `stack-and-binary-search` |  |
+| 7 | From recursion to dynamic programming | `recursion-to-dp` |  |
 
-**Practice:** write: each problem with hidden tests, hints and a reference solution
+**Practice:** the patterns behind the 30 problems of /problems: each lesson links to its problems and adds 2 new ones
 
 ### 52 · Design Patterns in JavaScript
 

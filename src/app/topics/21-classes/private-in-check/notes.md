@@ -1,6 +1,8 @@
 ## Definition
 
-`#field in obj` (ES2022) is a **brand check**: it returns `true` if `obj` has that [[private-field|private field]], which means it was really created by (or initialized through) that [[class|class]]. Unlike reading `obj.#field`, it never throws for objects without the field, so it's the safe way to ask "is this one of mine?" before using private data.
+**`#field in obj`** checks if an object really belongs to the [[class|class]].
+
+Unlike reading `obj.#field`, it never throws for objects without the field, so it's the safe way to ask "is this one of mine?" before using private data.
 
 ## Example
 

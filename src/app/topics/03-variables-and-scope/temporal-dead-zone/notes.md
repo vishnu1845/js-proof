@@ -1,6 +1,8 @@
 ## Definition
 
-The **temporal dead zone (TDZ)** is the time between the start of a [[scope|scope]] and the line where a `let`, `const` or `class` is declared. The variable already exists during that time, but any use of it, even `typeof`, throws a `ReferenceError`. It's "temporal" because it depends on **when** code runs, not where it's written.
+The **temporal dead zone** is the time from the start of a [[scope|scope]] until the line where a `let` or `const` is declared. Using the variable there throws a `ReferenceError`.
+
+It applies to `class` too, and even `typeof` throws. It's "temporal" because it depends on **when** code runs, not where it's written.
 
 ## Example
 

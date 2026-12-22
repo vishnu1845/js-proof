@@ -1,6 +1,8 @@
 ## Definition
 
-An **execution context** is the environment the engine creates to run a piece of code. It keeps track of everything that code needs: which variables and functions exist (its **[[lexical-environment|lexical environment]]**), what `this` is, and where the code is in its run. There are three kinds: one **global** execution context for the top-level code, a new **function** execution context for **every call** of a function, and one for each `eval`.
+An **execution context** is the environment where a piece of code runs: its variables, its `this` and its position.
+
+There is one for the **top-level** code of a script or module, and a new one for **every call** of a function.
 
 ## Example
 
@@ -22,6 +24,8 @@ Sasuke is training
 ```
 
 ## How it works
+
+The variables and functions of a context live in its **[[lexical-environment|lexical environment]]**. (`eval` makes a context too, but you shouldn't use it.)
 
 Think of an execution context as a box the engine builds before running some code, holding:
 

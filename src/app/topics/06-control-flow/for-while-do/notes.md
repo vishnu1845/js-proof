@@ -1,6 +1,8 @@
 ## Definition
 
-Loops repeat a block of code. **`for (start; condition; step)`** is for counting: it runs `start` once, then repeats "check `condition`, run the body, run `step`". **`while (condition)`** repeats as long as the condition is [[truthy|truthy]], checking it **before** each round. **`do { } while (condition)`** checks **after**, so its body always runs at least once.
+A **loop** repeats code: use **`for`** to count, and **`while`** when you don't know how many rounds you need.
+
+**`while (condition)`** repeats as long as the condition is [[truthy|truthy]], checking it **before** each round. **`do { } while (condition)`** checks **after**, so its body always runs at least once.
 
 ## Example
 

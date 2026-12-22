@@ -1,6 +1,8 @@
 ## Definition
 
-Two names, two different things. **`obj.__proto__`** is an old accessor for an object's own `[[Prototype]]` link: "who is **my** parent?". **`Fn.prototype`** is a normal property that regular functions and classes have: the object that will become the `[[Prototype]]` of objects created with `new Fn()`: "who will **my children's** parent be?".
+**`__proto__`** is the link of an object: who is my parent? **`prototype`** belongs to a function: who will my children's parent be?
+
+Objects made with `new Fn()` get `Fn.prototype` as their parent. In real code, read the link with `Object.getPrototypeOf(obj)`.
 
 ## Example
 

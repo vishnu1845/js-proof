@@ -18,7 +18,11 @@ js-proof/
 ├── syllabus/syllabus.mjs     # the syllabus: single source of truth
 ├── scripts/
 │   ├── gen-syllabus.mjs      # syllabus → docs/SYLLABUS.md + topic.ts outlines
-│   └── check-exercises.mjs   # proves every exercise in real browsers
+│   ├── check-exercises.mjs   # proves every exercise in real browsers
+│   ├── check-problems.mjs    # proves every problem: solutions, examples, starter, "Watch it run"
+│   ├── check-examples.mjs    # proves every runnable example, alone and while stepping
+│   ├── sandbox-page.mjs      # shared by the check scripts: a browser page with the sandbox
+│   └── sitemap.mjs · llms-txt.mjs · not-found-page.mjs   # after every build
 ├── prototype/                # one-file Practice Lab prototype (source, build, test)
 ├── public/
 │   └── sandbox/              # runtime.js · worker.js · frame.html (served as static files)
@@ -37,9 +41,13 @@ js-proof/
         │   ├── runner/                 # run-code.ts · site-sandbox.ts · loop-protect.ts · runner-service.ts
         │   ├── code-editor/            # CodeMirror 6 wrapper (lazy)
         │   ├── run-example/            # runnable example block
+        │   ├── steps/instrument.ts     # code → the same code that reports its steps (acorn, lazy)
+        │   ├── step-through/           # <app-step-through>: plays the recorded steps
         │   ├── code-lab/               # one exercise card
         │   ├── practice-section/       # the Practice section of a lesson
         │   └── console-view/
+        ├── interview/                  # 40 questions: question-list.ts, questions/*.md, review-store.ts, answer, rating
+        ├── problems/                   # 30 problems: problem-list.ts, content/*.md, parse-problem.ts
         ├── layout/                     # app shell, sidebar, top bar, command palette, topic shell (from NgMastery)
         ├── shared/                     # markdown, code-block, badges
         ├── glossary/                   # glossary-terms.ts (from NgMastery, new terms)
@@ -92,6 +100,9 @@ TOPICS ──► topicRoutes() ──► /closures/what-is-a-closure
 | `/` | Home: what JSProof is, parts map with progress, launch set, Playground link |
 | `/:topic/:lesson` | A lesson |
 | `/playground` | Full-page editor + console, code shared through the URL hash |
+| `/interview`, `/interview/:slug` | The 40 questions, one page each |
+| `/interview/mock`, `/interview/cheat-sheet` | A mock round; all lines to remember and short answers on one page |
+| `/problems`, `/problems/:slug` | The 30 problems, one page each |
 | `/practice` | Every exercise, filters (topic, kind, level, status, interview), review queue (Phase 3) |
 | `/es` | ES5 → ES2027 timeline from the lessons' `es` tags, with a live "supported here?" check |
 | `/glossary`, `/glossary/:term` | As NgMastery |
@@ -110,6 +121,8 @@ As NgMastery: modern Angular only (standalone, signals, `inject()`, `@if`/`@for`
 | `npm run format:check` | Prettier |
 | `npm run test:ci` | Vitest: registry (outline order, unique slugs, ES tags valid), glossary links, notes parser (` ```js run ` / ` ```output ` pairs), `check-prediction`, the runtime's `inspect` |
 | `npm run check:exercises -- --browser=all` | Every exercise proven in Chromium, Firefox, WebKit |
+| `npm run check:problems -- --browser=all` | Every solution, example, starter and "Watch it run" of the 30 problems |
+| `npm run check:examples -- --browser=all` | Every ` ```js run ` prints its ` ```output `, and prints the same while stepping |
 | `npm run build` | Static prerender of every route, budgets |
 | `npm run e2e` | Every page at 360px with no console errors and no sideways scroll; every ` ```js run ` prints its ` ```output ` (per engine); Practice Lab flows (run, hint, show/hide solution, compare, autosave) |
 

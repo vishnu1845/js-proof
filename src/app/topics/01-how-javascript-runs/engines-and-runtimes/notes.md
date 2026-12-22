@@ -1,6 +1,8 @@
 ## Definition
 
-A **JavaScript engine** is the program that reads and runs JavaScript code: **V8** (Chrome, Edge, Node.js, Deno), **SpiderMonkey** (Firefox) and **JavaScriptCore** (Safari, Bun). A **runtime** is an engine plus the extra objects a place gives you: a browser adds `document`, `fetch` and `setTimeout`; Node.js adds files, `process` and servers. The language is the same everywhere; the runtime decides what else is available.
+An **engine** runs the JavaScript code. A **runtime** is the engine plus extra tools, like `document` in a browser or files in Node.js.
+
+The main engines are V8 (Chrome, Edge, Node.js, Deno), SpiderMonkey (Firefox) and JavaScriptCore (Safari, Bun). The language is the same everywhere; the runtime decides what else is available.
 
 ## Example
 

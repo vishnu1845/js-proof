@@ -1,6 +1,8 @@
 ## Definition
 
-The difference that matters: assigning a **[[primitive|primitive]]** copies the value, so the two variables are independent. Assigning an **object** (an array, a function, any object) copies only a **reference** to the same object, so both variables see every change. Primitives are compared by value; objects are compared by **identity** (are they the very same object?).
+**Primitives** are copied and compared **by value**. **Objects** are copied and compared **by reference**.
+
+The difference that matters: assigning a **[[primitive|primitive]]** copies the value, so the two variables are independent. Assigning an **object** (an array, a function, any object) copies only a **reference** to the same object, so both variables see every change.
 
 ## Example
 

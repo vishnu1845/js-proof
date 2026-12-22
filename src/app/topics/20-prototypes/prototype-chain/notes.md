@@ -1,6 +1,8 @@
 ## Definition
 
-A prototype is an object too, so it has its own prototype, and so on. This series of links is the **prototype chain**. Reading a property walks it: the object itself, then its prototype, then that prototype's prototype, until the property is found or the chain ends at `null`. If it's never found, the result is `undefined`.
+The **prototype chain** is the path JavaScript follows to find a property: the object, its prototype, the next prototype, until `null`.
+
+If it's never found, the result is `undefined`.
 
 ## Example
 

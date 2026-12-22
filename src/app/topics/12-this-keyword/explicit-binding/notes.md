@@ -1,6 +1,8 @@
 ## Definition
 
-**Explicit binding** means you choose `this` yourself, with three methods every function has. `fn.call(thisArg, a, b)` calls it now, with arguments one by one. `fn.apply(thisArg, [a, b])` calls it now, with arguments in an array. `fn.bind(thisArg, a)` doesn't call it: it returns a **new function** whose `this` (and any given arguments) are fixed forever.
+**`call`**, **`apply`** and **`bind`** let you choose `this` yourself.
+
+`fn.call(thisArg, a, b)` calls it now, with arguments one by one. `fn.apply(thisArg, [a, b])` calls it now, with arguments in an array. `fn.bind(thisArg, a)` doesn't call it: it returns a **new function** whose `this` (and any given arguments) are fixed forever.
 
 ## Example
 

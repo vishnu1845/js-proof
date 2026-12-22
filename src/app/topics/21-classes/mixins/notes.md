@@ -1,6 +1,8 @@
 ## Definition
 
-A **mixin** adds a reusable set of methods to a class without making it the class's single parent. JavaScript [[class|classes]] can only `extends` one class, so the common pattern is a **subclass factory**: a function that takes a base class and returns a new class extending it, `const Swimmer = (Base) => class extends Base { … }`. Stacking them, `class Hero extends Flyer(Swimmer(Character))`, combines several abilities into one chain.
+A **mixin** adds reusable methods to a [[class|class]], so it can get abilities from more than one place.
+
+The common way is a **subclass factory**: a function that takes a base class and returns a new class that extends it.
 
 ## Example
 
@@ -42,6 +44,8 @@ true
 ```
 
 ## How it works
+
+JavaScript classes can only `extends` one class. A mixin gets around that: `const Swimmer = (Base) => class extends Base { … }`. Stacking them, `class Hero extends Flyer(Swimmer(Character))`, combines several abilities into one chain.
 
 Each mixin call creates a **new anonymous class** between your class and its base. The chain above is `Sanji → Cook(…) → Swimmer(…) → Character`. Because they're real classes in a real [[prototype-chain|prototype chain]]:
 

@@ -1,6 +1,6 @@
 ## Definition
 
-A **function declaration** is a statement that starts with `function name(…) {…}`: it creates a variable `name` holding the function, set up during the creation phase, so it can be called **before** its line ([[hoisting]], Topic 10). A **function expression** creates a function as a **value** inside an expression, usually assigned to a variable: `const name = function (…) {…}`. It exists only once that line has run.
+A **function declaration** can be called before its line. A **function expression** is a value, so it exists only after its line has run.
 
 ## Example
 
@@ -30,6 +30,8 @@ Hi, Sasuke
 ```
 
 ## How it works
+
+A declaration creates a variable `name` that holds the function, set up during the creation phase. An expression looks like `const name = function (…) {…}`.
 
 Both create the same kind of function object; the difference is **when** the name gets its value:
 

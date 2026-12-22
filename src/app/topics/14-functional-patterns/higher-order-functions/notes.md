@@ -1,6 +1,8 @@
 ## Definition
 
-A **[[higher-order-function|higher-order function]]** is a function that **takes a function as an argument**, **returns a function**, or both. They let you write the "shape" of an operation once (loop over items, retry, time, log, guard) and plug in the specific behaviour as a function.
+A **[[higher-order-function|higher-order function]]** takes a function as an argument or returns one.
+
+`map`, `filter`, `setTimeout` and `debounce` are examples. You write the general part once and pass in the special part as a function.
 
 ## Example
 

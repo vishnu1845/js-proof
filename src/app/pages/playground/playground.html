@@ -8,9 +8,21 @@
 
 <div class="toolbar">
   <button class="btn-run" type="button" [disabled]="running()" (click)="run()">
-    ▶ Run
+    <ng-icon name="lucidePlay" aria-hidden="true" />
+    Run
     <kbd>Ctrl ↵</kbd>
   </button>
+  @if (env() === 'worker') {
+    <button
+      type="button"
+      title="Watch the code run, one step at a time"
+      [attr.aria-pressed]="stepping()"
+      (click)="stepping.set(!stepping())"
+    >
+      <ng-icon name="lucideFootprints" aria-hidden="true" />
+      {{ stepping() ? 'Back to the editor' : 'Step' }}
+    </button>
+  }
 
   <div class="segmented" role="radiogroup" aria-label="How the code runs">
     <button
@@ -67,35 +79,43 @@
   </button>
 </div>
 
-<div class="workspace">
+@if (stepping()) {
   @defer (on immediate) {
-    <app-code-editor
-      class="editor"
-      [value]="code()"
-      (valueChange)="onCodeChange($event)"
-      label="Playground code"
-      maxHeight="none"
-      [errorLine]="result()?.error?.line ?? null"
-      (runRequested)="run()"
-    />
+    <app-step-through class="player" [code]="code()" [mode]="mode()" />
   } @placeholder {
-    <div class="code-surface editor">
-      <pre><code>{{ code() }}</code></pre>
-    </div>
+    <p>Loading the player…</p>
   }
+} @else {
+  <div class="workspace">
+    @defer (on immediate) {
+      <app-code-editor
+        class="editor"
+        [value]="code()"
+        (valueChange)="onCodeChange($event)"
+        label="Playground code"
+        maxHeight="none"
+        [errorLine]="result()?.error?.line ?? null"
+        (runRequested)="run()"
+      />
+    } @placeholder {
+      <div class="code-surface editor">
+        <pre><code>{{ code() }}</code></pre>
+      </div>
+    }
 
-  <section class="console" aria-label="Console">
-    <p class="console-head">
-      <span>Console</span>
-      @if (running()) {
-        <span>Running…</span>
-      } @else if (result(); as ran) {
-        <span>{{ engine()?.label ?? 'your browser' }} · {{ ran.ms }} ms</span>
-      }
-    </p>
-    <app-console-view
-      [lines]="logs()"
-      [empty]="result() ? 'No output.' : running() ? '' : 'Press Run to see the output here.'"
-    />
-  </section>
-</div>
+    <section class="console" aria-label="Console">
+      <p class="console-head">
+        <span>Console</span>
+        @if (running()) {
+          <span>Running…</span>
+        } @else if (result(); as ran) {
+          <span>{{ engine()?.label ?? 'your browser' }} · {{ ran.ms }} ms</span>
+        }
+      </p>
+      <app-console-view
+        [lines]="logs()"
+        [empty]="result() ? 'No output.' : running() ? '' : 'Press Run to see the output here.'"
+      />
+    </section>
+  </div>
+}

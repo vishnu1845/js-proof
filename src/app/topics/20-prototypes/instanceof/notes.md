@@ -1,6 +1,8 @@
 ## Definition
 
-`obj instanceof Fn` checks whether **`Fn.prototype` appears anywhere in `obj`'s [[prototype-chain|prototype chain]]**. It doesn't check who created the object or whether the constructor ever ran, only the chain. A class can change this check with a static **`Symbol.hasInstance`** method (ES2015).
+**`instanceof`** checks if `Fn.prototype` is anywhere in the [[prototype-chain|prototype chain]] of an object.
+
+It doesn't check who created the object or whether the constructor ever ran, only the chain. A class can change this check with a static **`Symbol.hasInstance`** method (ES2015).
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-A function parameter can be a **[[destructuring|destructuring]] pattern**: `function attack({ name, power = 1 }) {}`. The argument is destructured when the function is called. With an object pattern this gives **named options**: callers pass `{ power: 9000 }` in any order and skip what they don't need. Add `= {}` to the whole parameter so the function also works when called with no argument.
+**Destructuring a parameter** gives you named options: `function attack({ name, power = 1 }) {}`.
+
+Callers can pass them in any order and skip what they don't need.
 
 ## Example
 
@@ -21,6 +23,8 @@ Unknown: 100
 ```
 
 ## How it works
+
+The argument is destructured when the function is called. Add `= {}` to the whole parameter so the function also works when called with no argument.
 
 A parameter pattern behaves exactly like `const pattern = argument` at the start of the function. So all the rules from lessons 1–3 apply, including the trap: **destructuring `undefined` throws**. Without `= {}`, `createFighter()` would be a `TypeError` before the body runs.
 

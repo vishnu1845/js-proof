@@ -1,6 +1,8 @@
 ## Definition
 
-A function created inside a loop closes over the loop variable. With `var`, the whole loop has **one** variable, so every function sees its final value. With `let` (or `const`) in the loop header, JavaScript makes a **new** variable for every round, so each function keeps the value from its own round.
+In a loop, **`var`** makes one variable for all rounds, and **`let`** makes a new one for each round.
+
+So functions created in a `var` loop all see the last value, and functions created in a `let` loop keep the value of their own round.
 
 ## Example
 

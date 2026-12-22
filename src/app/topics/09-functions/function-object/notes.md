@@ -1,6 +1,8 @@
 ## Definition
 
-Functions are **objects** (callable ones): `typeof fn` is `'function'`, but they have properties like any object. Two are built in: **`name`** (the function's name, inferred from the variable when it's anonymous) and **`length`** (how many parameters it declares, up to the first default or [[rest-parameter|rest parameter]]). You can add your [[own-property|own properties]] too, and methods like `call`, `apply` and `bind` come from `Function.prototype`.
+A function is also an **object**: it can have properties, like `name` and `length`.
+
+`name` is the function's name, and `length` is how many parameters it declares, up to the first default or [[rest-parameter|rest parameter]]. You can add your [[own-property|own properties]] too, and methods like `call`, `apply` and `bind` come from `Function.prototype`.
 
 ## Example
 

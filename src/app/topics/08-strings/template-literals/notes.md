@@ -1,6 +1,6 @@
 ## Definition
 
-**Template literals** (ES2015) are strings written with backticks `` ` ``. They can contain **`${expression}`** placeholders, whose values are converted to strings and inserted, and they can span **multiple lines** without `\n`.
+A **template literal** is a string in backticks. It can hold `${values}` and span several lines.
 
 ## Example
 

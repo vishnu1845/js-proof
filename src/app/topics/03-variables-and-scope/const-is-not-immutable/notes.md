@@ -1,6 +1,8 @@
 ## Definition
 
-`const` means the **variable** can't be pointed at another value. It doesn't make the **value** unchangeable. A `const` object or array can still be changed inside: add properties, push items, edit fields. To stop changes to the object itself, use `Object.freeze()`.
+**`const`** protects the variable, not the value: you can't reassign it, but the object inside can still change.
+
+To stop changes to the object itself, use `Object.freeze()`.
 
 ## Example
 

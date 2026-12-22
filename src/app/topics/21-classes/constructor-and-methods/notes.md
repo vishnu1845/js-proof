@@ -1,6 +1,6 @@
 ## Definition
 
-The **`constructor`** is the special method that runs when you call `new`: it receives the arguments and sets up the new instance (`this`). A [[class|class]] has **at most one** constructor; leave it out and you get an empty default one. **Methods** are the functions defined in the class body; they're shared through the prototype and use `this` to reach the instance they were called on.
+The **`constructor`** runs with `new` and sets up the object. **Methods** are shared by all instances.
 
 ## Example
 
@@ -37,6 +37,8 @@ Nami Sanji 2
 ```
 
 ## How it works
+
+A [[class|class]] has **at most one** constructor; leave it out and you get an empty default one. Methods are shared through the prototype.
 
 **The constructor's job** is to put the instance into a valid starting state: copy arguments, set defaults, validate. Keep heavy work (network calls, timers) out of it; use a static factory method for that (lesson 6).
 

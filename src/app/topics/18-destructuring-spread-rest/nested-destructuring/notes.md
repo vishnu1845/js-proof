@@ -1,6 +1,8 @@
 ## Definition
 
-**Nested [[destructuring|destructuring]]** puts a pattern inside a pattern, to reach values deep inside objects and arrays in one step: `const { address: { city } } = user`. The outer name (`address`) is only a **path**, not a variable. Each level can have its own renames and defaults, and a default of `{}` or `[]` keeps a missing level from throwing.
+**Nested [[destructuring|destructuring]]** takes values from deep inside in one step: `const { address: { city } } = user`.
+
+The outer name (`address`) is only a **path**, not a variable. Each level can have its own renames and defaults, and a default of `{}` or `[]` keeps a missing level from throwing.
 
 ## Example
 

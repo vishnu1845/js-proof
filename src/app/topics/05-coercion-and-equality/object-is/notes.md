@@ -1,6 +1,8 @@
 ## Definition
 
-`Object.is(a, b)` (ES2015) checks whether two values are **the same value**. It works like `===` with the two special cases fixed: `Object.is(NaN, NaN)` is `true`, and `Object.is(0, -0)` is `false`. JavaScript uses a fourth comparison too, **SameValueZero**, for `includes`, `Map` and `Set`: like `Object.is`, but with `0` and `-0` treated as equal.
+**`Object.is(a, b)`** works like `===`, but `NaN` equals `NaN`, and `0` is different from `-0`.
+
+JavaScript uses a fourth comparison too, **SameValueZero**, for `includes`, `Map` and `Set`: like `Object.is`, but with `0` and `-0` treated as equal.
 
 ## Example
 

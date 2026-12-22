@@ -1,6 +1,8 @@
 ## Definition
 
-When an operator needs a [[primitive|primitive]] but gets an **object**, JavaScript calls **ToPrimitive** on it. It first checks for a `[Symbol.toPrimitive]` method (ES2015). If there isn't one, it tries the object's `valueOf()` and `toString()` methods, in an order that depends on the **hint**: `'string'` (the object is needed as text), `'number'` (needed for maths) or `'default'` (`+` and `==`, which could go either way).
+When an operator gets an object but needs a simple value, JavaScript converts it **to a [[primitive|primitive]]**.
+
+It looks for `[Symbol.toPrimitive]` first, then tries `valueOf()` and `toString()`. The order depends on whether it needs a number or text.
 
 ## Example
 
@@ -30,6 +32,8 @@ Goku
 ```
 
 ## How it works
+
+This step is called **ToPrimitive**. What the operator needs is the **hint**: `'string'` (the object is needed as text), `'number'` (needed for maths) or `'default'` (`+` and `==`, which could go either way).
 
 Without `Symbol.toPrimitive`, the rules are:
 

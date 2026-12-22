@@ -1,6 +1,8 @@
 ## Definition
 
-**Reactivity** means "when data changes, the things that depend on it update automatically". Frameworks like Vue 3, MobX and Solid's stores build it with Proxies: the `get` trap **tracks** which code read which property, and the `set` trap **triggers** that code again when the property changes. The core fits in about 30 lines, which is a great way to understand both Proxies and modern frontend frameworks.
+**Reactivity** means that when data changes, everything that uses it updates by itself.
+
+Vue 3, MobX and Solid's stores build it with Proxies: `get` **tracks** who read a property, and `set` **runs** that code again when it changes.
 
 ## Example
 
@@ -62,6 +64,8 @@ Hange leads 5
 ```
 
 ## How it works
+
+The core fits in about 30 lines, which is a great way to understand both Proxies and modern frontend frameworks.
 
 1. **`effect(fn)`** runs `fn` once with `activeEffect` set, so every property `fn` reads gets recorded.
 2. **`get` → `track`:** stores "this effect depends on `squad.members`" in a `WeakMap` → `Map` → `Set` structure. The `WeakMap` lets unused objects be garbage collected.

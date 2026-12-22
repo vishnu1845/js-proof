@@ -1,6 +1,8 @@
 ## Definition
 
-A **default parameter** (ES2015) gives a parameter a value to use when its argument is **`undefined`** (missing or passed as `undefined`): `function greet(name = 'ninja')`. The default is an expression, **evaluated at call time, on every call** that needs it, and it can use earlier parameters.
+A **default parameter** is used when the argument is missing or `undefined`.
+
+The default is an expression, **evaluated at call time, on every call** that needs it, and it can use earlier parameters.
 
 ## Example
 
@@ -52,7 +54,7 @@ console.log(calls);
 
 **Earlier parameters are in [[scope|scope]]:** `function area(width, height = width)` works. Later ones aren't yet initialised (TDZ), so `function f(a = b, b = 1)` throws when `a` needs its default.
 
-Defaults combine well with destructuring for options objects (Topic 15): `function connect({ host = 'localhost', port = 8080 } = {})`.
+Defaults combine well with destructuring for options objects (Topic 18): `function connect({ host = 'localhost', port = 8080 } = {})`.
 
 A parameter with a default (and everything after it) doesn't count in the function's `length` (lesson 8).
 

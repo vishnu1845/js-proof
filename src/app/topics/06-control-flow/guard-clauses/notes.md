@@ -1,6 +1,8 @@
 ## Definition
 
-A **guard clause** is an `if` at the top of a function that handles a special or invalid case and **returns early**. Once the guards have run, the rest of the function can assume the input is fine, so the main logic stays flat instead of nested several levels deep.
+A **guard clause** checks for a bad case at the top of a function and returns early.
+
+Once the guards have run, the rest of the function can assume the input is fine, so the main logic stays flat instead of nested several levels deep.
 
 ## Example
 

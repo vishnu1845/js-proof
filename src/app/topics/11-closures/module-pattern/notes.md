@@ -1,6 +1,8 @@
 ## Definition
 
-The **module pattern** wraps code in an [[iife]] (a function that is called right away) to make a private [[scope]], and returns an object with only the public parts: its API. Everything else stays hidden in the [[closure]]. Before ES modules (ES2015), it was the standard way to organise and hide code.
+The **module pattern** uses an IIFE to keep data private and return only the public functions.
+
+Before ES modules (ES2015), it was the standard way to organise and hide code.
 
 ## Example
 

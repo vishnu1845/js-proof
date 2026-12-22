@@ -1,6 +1,8 @@
 ## Definition
 
-Common string transformations, each returning a **new** string: **`padStart`/`padEnd`** (ES2017) fill up to a length, **`trim`/`trimStart`/`trimEnd`** (ES2019) remove whitespace, **`replace`** changes the first match and **`replaceAll`** (ES2021) every match, **`split`** turns a string into an array and **`join`** turns an array back into a string. Plus `toUpperCase`, `toLowerCase` and `repeat`.
+**`trim`** removes spaces at the edges, **`replace`** changes text, and **`split`** makes an array. The original string stays the same.
+
+`padStart` and `padEnd` fill up to a length, `replaceAll` changes every match, and `join` turns an array back into a string.
 
 ## Example
 
@@ -24,7 +26,7 @@ Kakashi & Guy hahaha
 
 **Trimming** removes spaces, tabs and line breaks (all Unicode whitespace) from the ends only, never the middle. Always trim user input before checking it's empty.
 
-**`replace` with a string replaces only the first match.** Before ES2021 people wrote `replace(/-/g, '+')`; `replaceAll` is clearer. Both accept a function to compute each replacement, and a regular expression for patterns (Topic 28). In the replacement string, `$&` means "the match", so escape a literal `$` as `$$`.
+**`replace` with a string replaces only the first match.** Before ES2021 people wrote `replace(/-/g, '+')`; `replaceAll` is clearer. Both accept a function to compute each replacement, and a regular expression for patterns (Topic 29). In the replacement string, `$&` means "the match", so escape a literal `$` as `$$`.
 
 **`split(separator)`** cuts at every separator: consecutive separators give empty strings (`'a,,b'` → `['a', '', 'b']`), and `split('')` splits into [[utf-16|UTF-16]] code units (which breaks emoji, lesson 8). A `limit` argument caps the number of pieces. **`join(separator)`** glues an array back, `','` by default.
 

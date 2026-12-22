@@ -1,0 +1,63 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: 48rem;
+}
+
+article,
+header,
+.missing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+header {
+  gap: var(--space-2);
+}
+
+.position {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+}
+
+.reveal {
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  app-answer {
+    margin-top: var(--space-5);
+  }
+
+  app-rating {
+    margin-top: var(--space-6);
+  }
+}
+
+// Closed: a quiet stage, so the question is the only thing to think about
+.reveal:not([open]) summary {
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.try {
+  color: var(--text-muted);
+}
+
+.missing {
+  justify-items: start;
+}

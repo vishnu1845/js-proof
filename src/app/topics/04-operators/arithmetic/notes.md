@@ -1,6 +1,8 @@
 ## Definition
 
-The **arithmetic operators** work on numbers: `+` add, `-` subtract, `*` multiply, `/` divide, `%` **remainder** and `**` **exponent** (ES2016). Division never gives an integer by itself, dividing by zero gives `Infinity` instead of an error, and any maths with `NaN` gives `NaN`.
+**Arithmetic operators** do maths with numbers: `+`, `-`, `*`, `/`, `%` (remainder) and `**` (power).
+
+Division never gives an integer by itself, dividing by zero gives `Infinity` instead of an error, and any maths with `NaN` gives `NaN`.
 
 ## Example
 

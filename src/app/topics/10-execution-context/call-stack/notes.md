@@ -1,6 +1,8 @@
 ## Definition
 
-The **call stack** is how the engine keeps track of which function is running and where to go back to. It's a **stack** (last in, first out) of [[execution-context|execution contexts]]. Calling a function **pushes** its context on top; returning **pops** it off, and the function below continues where it paused. The global context sits at the bottom. JavaScript has one call stack, so only one thing runs at a time.
+The **call stack** keeps track of running functions: a call goes on top, a return takes it off.
+
+It also tells the engine where to go back to.
 
 ## Example
 
@@ -24,6 +26,8 @@ Hello, Mikasa!
 ```
 
 ## How it works
+
+It's a **stack**: last in, first out. The global context sits at the bottom. JavaScript has one call stack, so only one thing runs at a time.
 
 Step by step for `welcome('Mikasa')`:
 

@@ -5,16 +5,20 @@
 //   2. tracks timers, so we know when the reader's code has really finished
 //   3. runs the reader's code (+ hidden tests in the same scope) as a module or classic script
 //   4. runs test() blocks and reports pass/fail with readable expected/received values
+//   5. records every step of instrumented code (steps: true), for the step-through view
 //
-// Host → sandbox: { type: 'run', code, tests, mode: 'module' | 'script', settleMs, testTimeoutMs }
+// Host → sandbox: { type: 'run', code, tests, mode: 'module' | 'script', settleMs, testTimeoutMs, steps }
 // Sandbox → host: { type: 'log', level, text, indent } · { type: 'phase', phase: 'loaded' } · { type: 'clear' }
-//                 { type: 'done', ok, error, tests, timersLeft, ms }
+//                 { type: 'steps', steps, truncated } · { type: 'done', ok, error, tests, timersLeft, ms }
 (function () {
   'use strict';
   const G = globalThis;
   const IS_WORKER = typeof G.importScripts === 'function';
   const post = IS_WORKER ? (m) => G.postMessage(m) : (m) => G.parent.postMessage({ __jsp: true, ...m }, '*');
   const now = () => G.performance.now();
+
+  // True while running instrumented code (see STEPS)
+  let stepsOn = false;
 
   // INSPECT
   // Formats any value the way Chrome DevTools prints it in console.log, so learners see familiar output.
@@ -34,6 +38,7 @@
     const src = Function.prototype.toString.call(f);
     if (/^class[\s{]/.test(src)) return 'class ' + (f.name || '(anonymous)');
     const name = f.name || '(anonymous)';
+    if (stepsOn) return 'ƒ ' + name; // its source has our step calls in it
     const params = (src.match(/^[^(]*\(([^)]*)\)/) || [, ''])[1].replace(/\s+/g, ' ').trim();
     if (/^(async\s*)?\(?[\w$\s,]*\)?\s*=>/.test(src) && !/^function/.test(src)) return src.length < 40 ? src : name + ' => {…}';
     const prefix = /^async/.test(src) ? 'async ƒ ' : /^function\s*\*|^\*/.test(src) ? 'ƒ* ' : 'ƒ ';
@@ -159,7 +164,11 @@
   let indent = 0;
   const counts = new Map();
   const timers = new Map();
-  const emit = (level, text) => post({ type: 'log', level, text, indent });
+  let logCount = 0;
+  const emit = (level, text) => {
+    logCount++;
+    post({ type: 'log', level, text, indent });
+  };
 
   const fakeConsole = {
     log: (...a) => emit('log', formatArgs(a)),
@@ -403,6 +412,85 @@
 
   const tick = () => new Promise((r) => realSetTimeout(r, 0));
 
+  // STEPS
+  // The host inserts calls to __jsp into the code (src/app/practice/steps/instrument.ts). Each one
+  // records the line, the variables at that moment and the call stack. Only used when `steps` is on.
+  const MAX_STEPS = 400;
+  const MAX_CELLS = 40;
+  const steps = [];
+  let truncated = false;
+  let frameId = 0;
+  const TOP = { id: 0, name: '', parent: null };
+  let current = TOP;
+
+  // A value as plain data the host can draw: arrays as cells, objects and Maps as key → value
+  function snapshot(v) {
+    const text = (x) => inspect(x, 1, [v], true);
+    if (typeof v === 'string') return { kind: 'string', text: showNested(v), items: [...v].slice(0, MAX_CELLS), more: Math.max(0, v.length - MAX_CELLS) };
+    if (v === G) return { kind: 'value', text: 'globalThis' };
+    if (typeof v === 'function') return { kind: 'function', text: fnText(v) };
+    if (Array.isArray(v)) {
+      const items = Array.from({ length: Math.min(v.length, MAX_CELLS) }, (_, i) => (i in v ? text(v[i]) : 'empty'));
+      return { kind: 'array', text: showNested(v), items, more: Math.max(0, v.length - MAX_CELLS) };
+    }
+    if (v instanceof Set) return { kind: 'set', text: showNested(v), items: [...v].slice(0, MAX_CELLS).map(text), more: Math.max(0, v.size - MAX_CELLS) };
+    if (v instanceof Map) return { kind: 'map', text: showNested(v), entries: [...v].slice(0, MAX_CELLS).map(([k, x]) => [text(k), text(x)]), more: Math.max(0, v.size - MAX_CELLS) };
+    if (v !== null && typeof v === 'object' && (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null)) {
+      const keys = Object.keys(v);
+      return { kind: 'object', text: showNested(v), entries: keys.slice(0, MAX_CELLS).map((k) => [k, text(v[k])]), more: Math.max(0, keys.length - MAX_CELLS) };
+    }
+    return { kind: 'value', text: showNested(v) };
+  }
+
+  function readAll(getters, outside) {
+    const list = [];
+    for (const name of Object.keys(getters)) {
+      let value;
+      try {
+        value = snapshot(getters[name]());
+      } catch {
+        value = { kind: 'tdz', text: '' }; // let, const or this, read before it exists
+      }
+      if (value.kind !== 'function') list.push({ name, outside, value });
+    }
+    return list;
+  }
+
+  function record(line, frame, local, outside, kind, extra) {
+    if (steps.length >= MAX_STEPS) {
+      if (!truncated) post({ type: 'steps', steps, truncated: true }); // now: an endless loop never gets to the end
+      truncated = true;
+      return;
+    }
+    const stack = [];
+    for (let f = frame; f && f.id; f = f.parent) stack.unshift({ id: f.id, name: f.name });
+    steps.push({ line, kind, frame: frame.id, stack, vars: [...readAll(local, false), ...readAll(outside, true)], logs: logCount, ...extra });
+  }
+
+  const recorder = {
+    enter(name) {
+      current = { id: ++frameId, name, parent: current };
+      return current;
+    },
+    step(line, frame, local, outside, kind) {
+      current = frame || TOP;
+      record(line, current, local, outside, kind);
+    },
+    ret(line, frame, local, outside, value) {
+      record(line, frame || TOP, local, outside, 'return', { value: showNested(value) });
+      current = (frame || TOP).parent || TOP;
+      return value;
+    },
+    begin(line, name, local, outside, first) {
+      const frame = recorder.enter(name);
+      if (first) record(line, frame, local, outside, 'line');
+      return { frame, local, outside };
+    },
+    arrow(call, line, value) {
+      return recorder.ret(line, call.frame, call.local, call.outside, value);
+    },
+  };
+
   // RUN
   async function load(code, mode) {
     const blob = new Blob([code], { type: 'text/javascript' });
@@ -424,8 +512,12 @@
     });
   }
 
-  async function start({ code, tests: testCode = '', mode = 'module', settleMs = 2000, testTimeoutMs = 2000 }) {
+  async function start({ code, tests: testCode = '', mode = 'module', settleMs = 2000, testTimeoutMs = 2000, steps: withSteps = false }) {
     const t0 = now();
+    if (withSteps) {
+      stepsOn = true;
+      G.__jsp = recorder;
+    }
     userLines = code.split('\n').length;
     // tests share the reader's scope: same module (or same global scope for scripts)
     const program = testCode ? code + '\n;\n' + testCode : code;
@@ -472,6 +564,7 @@
     while (pending.size && now() < deadline) await new Promise((r) => realSetTimeout(r, 15));
     await tick();
 
+    if (withSteps && !truncated) post({ type: 'steps', steps, truncated });
     post({
       type: 'done',
       ok: !error && uncaught.length === 0 && results.every((r) => r.pass),

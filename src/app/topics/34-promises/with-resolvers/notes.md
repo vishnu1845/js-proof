@@ -1,6 +1,8 @@
 ## Definition
 
-`Promise.withResolvers()` (ES2024) returns an object `{ promise, resolve, reject }`: a new pending [[promise|promise]] **plus** the functions that settle it. It's for when the code that creates the promise and the code that settles it live in **different places**, so passing an executor to `new Promise` would be awkward.
+**`Promise.withResolvers()`** gives you a [[promise|promise]] together with its `resolve` and `reject` functions.
+
+It's for when the code that creates the promise and the code that settles it live in **different places**, so passing an executor to `new Promise` would be awkward.
 
 ## Example
 

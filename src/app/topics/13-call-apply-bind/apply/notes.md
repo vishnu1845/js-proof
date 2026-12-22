@@ -1,6 +1,8 @@
 ## Definition
 
-`fn.apply(thisArg, argsArray)` works exactly like `call`, but takes the arguments as **one array** (or [[array-like|array-like]] object). It was the only way to pass an array as separate arguments until **spread** (`fn(...array)`, ES2015) arrived. Today it's mainly used to **forward** all arguments while keeping `this`.
+**`apply`** is like `call`, but takes the arguments as one **array**.
+
+It was the only way to pass an array as separate arguments until **spread** (`fn(...array)`, ES2015) arrived. Today it's mainly used to **forward** all arguments while keeping `this`.
 
 ## Example
 

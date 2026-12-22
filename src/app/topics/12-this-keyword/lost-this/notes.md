@@ -1,6 +1,8 @@
 ## Definition
 
-A method **loses its `this`** when it's called without its object: stored in a variable, destructured, or passed as a callback to someone else (`setTimeout`, `map`, an event listener, a promise). The function still works, but the caller decides how to call it, usually as a plain call, so `this` becomes `undefined` (strict) or whatever the caller chooses.
+A method **loses its `this`** when you pass it or store it without its object.
+
+It happens with `setTimeout(hero.attack)`, with event listeners and with destructured methods. Fix it with an arrow function or `bind`.
 
 ## Example
 

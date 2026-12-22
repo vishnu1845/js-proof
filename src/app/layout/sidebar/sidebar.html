@@ -8,17 +8,26 @@
   </a>
 </div>
 
-<nav class="nav" aria-label="Topics">
-  <a
-    class="nav-link"
-    routerLink="/"
-    routerLinkActive="is-active"
-    [routerLinkActiveOptions]="{ exact: true }"
-    ariaCurrentWhenActive="page"
-  >
-    <ng-icon name="lucideBookOpen" aria-hidden="true" />
-    Roadmap
-  </a>
+<nav class="nav" aria-label="Main">
+  <ul class="main">
+    @for (link of links; track link.url) {
+      <li>
+        <a
+          class="nav-link"
+          [routerLink]="link.url"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: link.url === '/' }"
+          ariaCurrentWhenActive="page"
+        >
+          <ng-icon [name]="link.icon" aria-hidden="true" />
+          {{ link.label }}
+          @if (link.count) {
+            <span class="count">{{ link.count }}</span>
+          }
+        </a>
+      </li>
+    }
+  </ul>
 
   <!-- The whole syllabus is listed; topics without lessons yet are greyed out, not links -->
   @for (part of catalog.parts; track part.id) {
@@ -53,15 +62,6 @@
 <div class="sidebar-foot">
   <span class="foot-count">{{ liveTopicCount }}/{{ catalog.topics.length }} topics ready</span>
   <span class="foot-links">
-    <a
-      class="foot-link"
-      routerLink="/playground"
-      routerLinkActive="is-active"
-      ariaCurrentWhenActive="page"
-    >
-      <ng-icon name="lucidePlay" aria-hidden="true" />
-      Playground
-    </a>
     <a
       class="foot-link"
       routerLink="/glossary"

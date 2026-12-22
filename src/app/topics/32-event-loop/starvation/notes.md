@@ -1,6 +1,8 @@
 ## Definition
 
-**Blocking** is when one piece of work keeps the thread so long that nothing else gets a turn: no clicks, no timers, no painting. **Microtask starvation** is a sneakier version: [[microtask|microtasks]] that keep queuing more microtasks. Since the microtask queue must be empty before the loop moves on, tasks and rendering never get a turn, even though no single callback is long.
+**Blocking** means one piece of code runs so long that nothing else gets a turn, not even clicks or painting.
+
+**Microtask starvation** is a sneakier version: [[microtask|microtasks]] that keep queuing more microtasks. Since the microtask queue must be empty before the loop moves on, tasks and rendering never get a turn, even though no single callback is long.
 
 ## Example
 

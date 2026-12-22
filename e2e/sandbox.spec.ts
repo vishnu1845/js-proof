@@ -78,7 +78,7 @@ test('a worker has no document, and an endless loop is stopped', async ({ page }
   const lines = await run(page, 'console.log(typeof document);\nwhile (true) {}');
   await expect(lines).toHaveText(['undefined', /infinite loop/], { timeout: 15_000 });
   // the page itself never froze
-  await expect(page.getByRole('button', { name: /^▶ Run/ })).toBeEnabled();
+  await expect(page.getByRole('button', { name: /^Run/ })).toBeEnabled();
 });
 
 test('the DOM sandbox has a document but cannot touch the site', async ({ page }) => {

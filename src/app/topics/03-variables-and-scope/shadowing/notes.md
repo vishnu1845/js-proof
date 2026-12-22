@@ -1,6 +1,8 @@
 ## Definition
 
-**Shadowing** happens when a variable in an inner [[scope|scope]] has the same name as one in an outer scope. Inside the inner scope, the name means the inner variable; the outer one is hidden ("in its shadow") but unchanged. It's legal and sometimes useful, but it's also a common source of bugs.
+**Shadowing** means an inner variable has the same name as an outer one and hides it.
+
+Inside the inner [[scope|scope]], the name means the inner variable; the outer one is hidden ("in its shadow") but unchanged. It's legal and sometimes useful, but it's also a common source of bugs.
 
 ## Example
 

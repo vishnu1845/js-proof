@@ -1,6 +1,8 @@
 ## Definition
 
-The **logical assignment operators** (ES2021) combine a logical operator with `=`: `a ||= b` assigns `b` only if `a` is [[falsy|falsy]], `a &&= b` only if `a` is [[truthy|truthy]], and `a ??= b` only if `a` is `null` or `undefined`. If the condition isn't met, **nothing is assigned at all**, and the right side isn't even evaluated.
+**`||=`**, **`&&=`** and **`??=`** assign a value only when the variable is [[falsy|falsy]], [[truthy|truthy]] or nullish.
+
+If the condition isn't met, **nothing is assigned at all**, and the right side isn't even evaluated.
 
 ## Example
 

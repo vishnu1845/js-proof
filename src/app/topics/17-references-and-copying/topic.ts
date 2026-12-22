@@ -16,12 +16,12 @@ export const referencesAndCopyingTopic: Topic = {
   ],
   // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
   lessons: [
-    { slug: 'value-vs-reference', title: 'Copy by value vs by reference', es: 'es2015' },
-    { slug: 'mutation-traps', title: 'Mutation through shared references', es: 'es2023' },
-    { slug: 'comparing-objects', title: 'Comparing objects', es: 'es2022' },
+    { slug: 'value-vs-reference', title: 'Copy by value vs by reference' },
+    { slug: 'mutation-traps', title: 'Mutation through shared references' },
+    { slug: 'comparing-objects', title: 'Comparing objects' },
     { slug: 'shallow-copy', title: 'Shallow copy: spread & Object.assign', es: 'es2018' },
     { slug: 'deep-copy', title: 'Deep copy: structuredClone', es: 'web' },
-    { slug: 'json-copy-trap', title: 'Why JSON copying loses data', es: 'es2020' },
+    { slug: 'json-copy-trap', title: 'Why JSON copying loses data' },
   ],
   content: () => import('./lessons'),
 };

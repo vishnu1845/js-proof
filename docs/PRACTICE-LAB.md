@@ -12,9 +12,10 @@ The hero feature. Readers don't only read code: they **run every example, edit i
 
 | Control | What it does |
 | --- | --- |
-| **▶ Run** (Ctrl/⌘ + Enter) | Runs the code in the sandbox; console output appears under it, formatted like DevTools |
-| **✎ Edit** | The read-only block becomes an editor. Change anything, run again |
-| **↺ Reset** | Back to the original code |
+| **Run** (Ctrl/⌘ + Enter) | Runs the code in the sandbox; console output appears under it, formatted like DevTools |
+| **Edit** | The read-only block becomes an editor. Change anything, run again |
+| **Step** | Plays the run line by line: variables, array pointers, call stack, console. Not for DOM examples |
+| **Reset** | Back to the original code |
 | **Open in Playground** | The full-page editor with this code |
 | Footer | "Ran in Chrome 158 · V8 · 4 ms", so the reader knows which engine answered |
 
@@ -32,8 +33,8 @@ Before the first run, the block shows the ` ```output ` the author recorded (pro
 Every exercise card has:
 
 - **Run** (Ctrl/⌘ + Enter): runs the code *and* the hidden tests in the same scope. Tabs: **Console** and **Tests N/M**. A failing test shows *Expected* and *Received*.
-- **💡 Hint (n/3)**: hints unlock one at a time, from a nudge to almost the answer.
-- **👁 Show solution / 🙈 Hide solution**: the reference answer, read-only, with a short explanation. Showing it before solving marks the exercise "Solved with help" (honest, not punishing).
+- **Hint (n/3)**: hints unlock one at a time, from a nudge to almost the answer.
+- **Show solution / Hide solution**: the reference answer, read-only, with a short explanation. Showing it before solving marks the exercise "Solved with help" (honest, not punishing).
 - **⇄ Compare with mine**: a unified diff of the reader's code against the solution.
 - **↺ Reset**: back to the starter.
 - **Status chip**: Not started · In progress · Solved · Solved with help.
@@ -47,6 +48,16 @@ A full-page editor with console, any example opens there, and the code is shared
 ### 4. Practice index (`/practice`, Phase 3)
 
 Every exercise on the site, filterable by topic, kind, level, status and "interview classics". Plus a review queue: missed predictions come back after 1, 3 and 7 days.
+
+## Step through ("Watch it run")
+
+`<app-step-through [code] [mode] [call]>` shows real code running, one step at a time, forwards and backwards.
+
+1. `practice/steps/instrument.ts` parses the code with acorn and inserts calls to `__jsp` on the same lines: before every statement, at every new round of a loop, when a function starts and when it returns. The getters it passes read the variables of that place (own ones, and the outer ones the function uses).
+2. The copy runs once in the normal worker sandbox with `steps: true`. The runtime (`STEPS` in `runtime.js`) records the line, the variables as plain data, the call stack and how many console lines were printed: at most 400 steps. An endless loop still gives its first 400.
+3. The component plays the recording. `arr[i]` in the code makes `i` a pointer below the array.
+
+With `call`, the code is a function and the reader can change the input. Code with a syntax error or a `Proxy` can't be stepped, and DOM examples have no Step button. `npm run check:examples` proves that stepping never changes what an example prints.
 
 ## How the engine works
 

@@ -1,6 +1,8 @@
 ## Definition
 
-A **closure** is a function together with the variables of the place where it was written. The function keeps using those variables even after the outer function has returned. In JavaScript, every function is a closure: it remembers its [[lexical scope]], the [[scope]] it was **created** in.
+A **closure** is a function that remembers the variables from the place where it was created, even after the outer function has returned.
+
+In JavaScript, every function is a closure: it remembers its [[lexical scope]], the [[scope]] it was **created** in.
 
 ## Example
 

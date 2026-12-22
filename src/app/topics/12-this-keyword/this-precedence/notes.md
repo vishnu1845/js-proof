@@ -1,6 +1,8 @@
 ## Definition
 
-When more than one rule could apply to a call, they have a fixed order of priority: **`new`** beats **explicit** (`bind`, `call`, `apply`), which beats **implicit** (`obj.method()`), which beats **default** (plain call). **Arrow functions** sit outside the rules: they always use the outer `this`, whatever the call looks like.
+When several rules fit, the order is **`new`**, then **`bind`/`call`/`apply`**, then **the object before the dot**, then **the plain call**.
+
+**Arrow functions** sit outside the rules: they always use the outer `this`, whatever the call looks like.
 
 ## Example
 

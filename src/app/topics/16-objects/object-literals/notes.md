@@ -1,6 +1,8 @@
 ## Definition
 
-An **object** is a collection of **properties**: key–value pairs, where keys are strings (or [[symbol|symbols]]) and values can be anything, including functions and other objects. The usual way to make one is an **object literal**, `{ key: value, … }`. ES2015 added three shortcuts: **shorthand properties** (`{ name }`), **computed keys** (`{ [expression]: value }`) and **method shorthand** (`{ greet() {} }`, lesson 8).
+An **object** is a collection of key-value pairs. Keys are strings or [[symbol|symbols]], and values can be anything.
+
+The usual way to make one is an **object literal**: `{ key: value }`.
 
 ## Example
 
@@ -28,6 +30,8 @@ Byakugan heiress cinnamon rolls
 ```
 
 ## How it works
+
+ES2015 added three shortcuts: **shorthand properties** (`{ name }`), **computed keys** (`{ [expression]: value }`) and **method shorthand** (`{ greet() {} }`, lesson 8).
 
 **Keys are always strings or symbols.** A number key like `7` is stored as the string `'7'`, and an object used as a key becomes `'[object Object]'`. (That's why `Map`, Topic 25, exists: its keys can be anything.) Notice `'7'` came first in `Object.keys`: integer-like keys are always listed first (lesson 5).
 

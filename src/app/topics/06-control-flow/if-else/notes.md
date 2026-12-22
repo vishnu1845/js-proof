@@ -1,6 +1,8 @@
 ## Definition
 
-`if (condition) { ... }` runs a block only when the condition is **[[truthy]]**. `else` gives the block to run otherwise, and `else if` chains more conditions, checked **top to bottom**: the first one that matches wins, and the rest are skipped.
+**`if`** runs a block when a condition is [[truthy]], and **`else`** runs another one when it isn't.
+
+`else if` chains more conditions, checked from top to bottom: the **first** one that matches wins, and the rest are skipped.
 
 ## Example
 

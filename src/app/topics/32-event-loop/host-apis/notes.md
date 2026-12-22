@@ -1,6 +1,8 @@
 ## Definition
 
-The JavaScript **engine** (V8, SpiderMonkey, JavaScriptCore) only runs code: it has no clock, no network and no screen. Timers, `fetch`, DOM events and file access come from the **host**, the browser or Node.js. The host does the waiting **outside** your JavaScript and, when the work is done, puts your callback in a queue for the [[event-loop|event loop]].
+Timers, `fetch` and the DOM are not part of the language. The **browser** or **Node.js** provides them.
+
+The host does the waiting **outside** your JavaScript and, when the work is done, puts your callback in a queue for the [[event-loop|event loop]].
 
 ## Example
 

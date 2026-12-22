@@ -1,6 +1,8 @@
 ## Definition
 
-**Coercion** is converting a value from one type to another. **Explicit** conversion is when you ask for it: `Number('42')`, `String(7)`, `Boolean(x)`. **Implicit** conversion (type coercion) is when JavaScript does it for you because an operator or statement needs a different type: `'5' * 2`, `if (name)`, `'Hi ' + 5`. Only three conversions exist: to **string**, to **number** and to **boolean**.
+**Type coercion** is converting a value from one type to another, by JavaScript itself (implicit) or by you (explicit).
+
+**Explicit** conversion is when you ask for it: `Number('42')`, `String(7)`, `Boolean(x)`. **Implicit** conversion (type coercion) is when JavaScript does it for you because an operator or statement needs a different type: `'5' * 2`, `if (name)`, `'Hi ' + 5`. Only three conversions exist: to **string**, to **number** and to **boolean**.
 
 ## Example
 

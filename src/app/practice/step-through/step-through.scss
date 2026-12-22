@@ -1,0 +1,288 @@
+:host {
+  display: block;
+  min-width: 0;
+  background: var(--code-bg);
+  container-type: inline-size;
+}
+
+// THE CALL TO WATCH
+.call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+
+  label {
+    display: grid;
+    flex: 1 1 16rem;
+    gap: var(--space-1);
+    min-width: 0;
+    font-size: var(--fs-xs);
+  }
+
+  input {
+    width: 100%;
+    background: var(--code-bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+  }
+}
+
+// CODE LEFT, STATE RIGHT (one column when narrow)
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  @container (min-width: 44rem) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+
+// Phones: code, variables and buttons should fit on one screen
+.code-surface {
+  max-height: 13rem;
+  border: 0;
+  border-radius: 0;
+
+  @container (min-width: 44rem) {
+    max-height: 26rem;
+  }
+}
+
+.code-inner {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+}
+
+// The bar behind the line that runs next. It slides, so the eye can follow the jump.
+.marker {
+  position: absolute;
+  inset: var(--space-4) 0 auto;
+  height: calc(var(--fs-sm) * 1.7);
+  border-left: 3px solid var(--accent);
+  background: color-mix(in oklab, var(--accent) 15%, transparent);
+  transform: translateY(calc(var(--line) * 100%));
+  transition: transform var(--duration) var(--ease);
+  pointer-events: none;
+
+  &.is-return {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.state {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  max-height: 15rem;
+  padding: var(--space-4);
+  overflow: auto;
+  border-top: 1px solid var(--border);
+
+  @container (min-width: 44rem) {
+    max-height: 26rem;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}
+
+.note {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+}
+
+// CALL STACK
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+
+  li {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--text-faint);
+  }
+
+  .is-top {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+}
+
+// VARIABLES
+.vars {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.var {
+  display: grid;
+  grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-3);
+
+  dt {
+    color: var(--info);
+  }
+
+  dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  code {
+    padding: 0.05rem 0.35rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    font-size: inherit;
+  }
+
+  &.is-changed code {
+    background: var(--accent-soft);
+  }
+}
+
+.outside {
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+}
+
+.not-yet,
+.empty {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+// ARRAYS: boxes with their index on top and the pointers below
+.cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    min-width: 1.9rem;
+  }
+
+  .past {
+    align-self: center;
+    color: var(--text-faint);
+    font-size: var(--fs-xs);
+  }
+}
+
+.index {
+  color: var(--text-faint);
+  font-size: 0.625rem;
+  line-height: 1.4;
+}
+
+.cell {
+  width: 100%;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  text-align: center;
+
+  .is-at > & {
+    border-color: var(--accent);
+  }
+
+  .is-changed > & {
+    background: var(--accent-soft);
+  }
+}
+
+.pointer {
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+// OBJECTS AND MAPS
+.entries {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: var(--space-2);
+    justify-self: start;
+    padding: 0.05rem 0.4rem;
+    border-radius: 4px;
+  }
+
+  .is-changed {
+    background: var(--accent-soft);
+  }
+}
+
+// CONTROLS
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) 0;
+  border-top: 1px solid var(--border);
+}
+
+.next {
+  min-width: 5.5rem;
+}
+
+.slider {
+  flex: 1 1 8rem;
+  min-width: 6rem;
+}
+
+.count {
+  min-width: 4rem;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.caption {
+  margin: 0;
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+app-console-view {
+  max-height: 10rem;
+  margin: 0 var(--space-4) var(--space-4);
+}

@@ -37,6 +37,14 @@ test('every page carries its own title, description and canonical URL', async ({
   const lesson = await head(request, '/closures/what-is-a-closure');
   expect(lesson.title).toBe('What a closure is | Scope Chain &amp; Closures | JSProof'); // raw HTML
   expect(lesson.canonical).toBe(`${SITE}/closures/what-is-a-closure`);
+
+  const question = await head(request, '/interview/closures');
+  expect(question.title).toBe('What is a closure? | JSProof');
+  expect(question.description).toMatch(/^A closure is a function that remembers/);
+
+  const problem = await head(request, '/problems/two-sum');
+  expect(problem.title).toBe('Two Sum in JavaScript | JSProof');
+  expect(problem.canonical).toBe(`${SITE}/problems/two-sum`);
 });
 
 test('a lesson is readable without JavaScript: notes, code and recorded output', async ({
@@ -69,7 +77,16 @@ test('robots.txt and the sitemap list the pages', async ({ request }) => {
       `${SITE}/glossary`,
       `${SITE}/playground`,
       `${SITE}/closures/what-is-a-closure`,
+      `${SITE}/interview/closures`,
+      `${SITE}/problems/two-sum`,
     ]),
   );
   expect(urls).not.toContain(`${SITE}/404`);
+});
+
+test('llms.txt points AI assistants to the pages', async ({ request }) => {
+  const text = await (await request.get('/llms.txt')).text();
+  expect(text).toContain(`(${SITE}/interview/closures)`);
+  expect(text).toContain(`(${SITE}/problems/two-sum)`);
+  expect(text).toContain(`(${SITE}/closures/what-is-a-closure)`);
 });

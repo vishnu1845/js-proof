@@ -1,6 +1,8 @@
 ## Definition
 
-Four methods add and remove items at the **ends** of an array, and all four **change the array in place**: **`push(...items)`** adds to the end and **`pop()`** removes the last item; **`unshift(...items)`** adds to the start and **`shift()`** removes the first item. `push` and `unshift` return the **new length**; `pop` and `shift` return the **removed item** (or `undefined` if the array was empty).
+**`push`** and **`pop`** work at the end, **`unshift`** and **`shift`** at the start. All four change the array.
+
+`push` and `unshift` return the **new length**; `pop` and `shift` return the **removed item** (or `undefined` if the array was empty).
 
 ## Example
 

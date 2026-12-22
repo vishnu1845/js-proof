@@ -1,0 +1,54 @@
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a routerLink="/interview">Interview</a>
+  <ng-icon name="lucideChevronRight" aria-hidden="true" />
+  <span>{{ group() ?? slug() }}</span>
+</nav>
+
+@if (info(); as info) {
+  <article>
+    <header>
+      <p class="position">Question {{ index() + 1 }} of {{ total }}</p>
+      <h1>{{ info.question }}</h1>
+    </header>
+
+    <!-- The answer is in the page (search engines, no JavaScript), but closed: try first -->
+    <details class="reveal" [open]="open()" (toggle)="open.set($any($event.target).open)">
+      <summary>
+        @if (!open()) {
+          <span class="try">Answer out loud first, as you would in the interview.</span>
+        }
+        <span class="btn" [class.btn-primary]="!open()">
+          <ng-icon [name]="open() ? 'lucideEyeOff' : 'lucideEye'" aria-hidden="true" />
+          {{ open() ? 'Hide the answer' : 'Show the answer' }}
+        </span>
+      </summary>
+      <app-answer [info]="info" [answer]="answer()" />
+      <app-rating [slug]="info.slug" />
+    </details>
+  </article>
+
+  <nav class="footer-nav" aria-label="Question navigation">
+    @if (previous(); as previous) {
+      <a class="btn" [routerLink]="['/interview', previous.slug]">
+        <ng-icon name="lucideArrowLeft" aria-hidden="true" />
+        Previous
+      </a>
+    }
+    @if (next(); as next) {
+      <a class="btn btn-primary" [routerLink]="['/interview', next.slug]">
+        Next question
+        <ng-icon name="lucideArrowRight" aria-hidden="true" />
+      </a>
+    }
+    @if (nextDue(); as due) {
+      <a class="btn" [routerLink]="['/interview', due.slug]">Next to review</a>
+    }
+    <a class="btn" routerLink="/interview">All questions</a>
+  </nav>
+} @else {
+  <section class="missing">
+    <h1>No question called “{{ slug() }}”</h1>
+    <p>It may have been renamed. The full list is on the interview page.</p>
+    <a class="btn" routerLink="/interview">All questions</a>
+  </section>
+}

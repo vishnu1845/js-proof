@@ -7,7 +7,7 @@
   <span [class]="'status status-' + status()">{{ statusLabel() }}</span>
 </header>
 
-<h4 class="title" [id]="titleId()">{{ index() + 1 }}. {{ exercise().title }}</h4>
+<h4 class="title" [id]="titleId()">{{ number() }}{{ exercise().title }}</h4>
 <app-markdown class="prompt" [content]="exercise().prompt" />
 
 <app-code-editor
@@ -36,7 +36,8 @@
 
 <div class="toolbar">
   <button class="btn-run" type="button" [disabled]="running()" (click)="run()">
-    {{ isPredict() ? '▶ Run to check' : '▶ Run' }}
+    <ng-icon name="lucidePlay" aria-hidden="true" />
+    {{ isPredict() ? 'Run to check' : 'Run' }}
     <kbd>Ctrl ↵</kbd>
   </button>
   @if (exercise().hints.length) {
@@ -46,7 +47,7 @@
       [disabled]="progress().hintsUsed >= exercise().hints.length"
       (click)="nextHint()"
     >
-      💡
+      <ng-icon name="lucideLightbulb" aria-hidden="true" />
       {{
         progress().hintsUsed >= exercise().hints.length
           ? 'No more hints'
@@ -60,10 +61,14 @@
     [attr.aria-expanded]="solutionOpen()"
     (click)="toggleSolution()"
   >
-    {{ solutionOpen() ? '🙈 Hide solution' : '👁 Show solution' }}
+    <ng-icon [name]="solutionOpen() ? 'lucideEyeOff' : 'lucideEye'" aria-hidden="true" />
+    {{ solutionOpen() ? 'Hide solution' : 'Show solution' }}
   </button>
   @if (!isPredict()) {
-    <button class="btn-ghost" type="button" (click)="reset()">↺ Reset</button>
+    <button class="btn-ghost" type="button" (click)="reset()">
+      <ng-icon name="lucideRotateCcw" aria-hidden="true" />
+      Reset
+    </button>
   }
   <span class="meta">
     @if (running()) {

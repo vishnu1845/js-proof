@@ -1,6 +1,8 @@
 ## Definition
 
-JavaScript runs your code on **one thread** with **one [[call-stack|call stack]]**: only one piece of your code runs at a time, and it always **runs to completion** before anything else of yours can start. Waiting work (timers, clicks, network replies) is queued, and the **[[event-loop|event loop]]** starts each queued callback only when the stack is empty.
+JavaScript has **one thread** and one [[call-stack|call stack]], so it runs one piece of code at a time.
+
+Waiting work (timers, clicks, network replies) is queued, and the **[[event-loop|event loop]]** starts each queued callback only when the stack is empty.
 
 ## Example
 

@@ -17,13 +17,13 @@ export const functionalPatternsTopic: Topic = {
   ],
   // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
   lessons: [
-    { slug: 'higher-order-functions', title: 'Higher-order functions', es: 'es2015' },
-    { slug: 'pure-functions', title: 'Pure functions & side effects', es: 'es2023' },
-    { slug: 'immutability', title: 'Immutability in practice', es: 'es2023' },
-    { slug: 'currying', title: 'Currying', es: 'es2015' },
-    { slug: 'compose-and-pipe', title: 'compose and pipe', es: 'es2017' },
-    { slug: 'memoization', title: 'Memoization', es: 'es2015' },
-    { slug: 'declarative-vs-imperative', title: 'Declarative vs imperative', es: 'es2024' },
+    { slug: 'higher-order-functions', title: 'Higher-order functions' },
+    { slug: 'pure-functions', title: 'Pure functions & side effects' },
+    { slug: 'immutability', title: 'Immutability in practice' },
+    { slug: 'currying', title: 'Currying' },
+    { slug: 'compose-and-pipe', title: 'compose and pipe' },
+    { slug: 'memoization', title: 'Memoization' },
+    { slug: 'declarative-vs-imperative', title: 'Declarative vs imperative' },
   ],
   content: () => import('./lessons'),
 };

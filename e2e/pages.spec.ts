@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { inCollection, lessonUrls, urls } from './site-urls';
 
-// EVERY PAGE THE BUILD PRERENDERED: home, about, glossary, lessons, 404
-const { routes } = JSON.parse(readFileSync('dist/js-proof/prerendered-routes.json', 'utf8'));
-const urls = Object.keys(routes as Record<string, unknown>);
+// EVERY PAGE THE BUILD PRERENDERED: home, about, glossary, lessons, interview, problems, 404
 
 test('the build prerendered the site pages', () => {
   expect(urls).toEqual(
@@ -12,6 +10,10 @@ test('the build prerendered the site pages', () => {
       '/about',
       '/glossary',
       '/playground',
+      '/interview',
+      '/interview/closures',
+      '/problems',
+      '/problems/two-sum',
       '/404',
       '/closures/what-is-a-closure',
     ]),
@@ -19,7 +21,10 @@ test('the build prerendered the site pages', () => {
 });
 
 for (const url of urls) {
-  test(`${url} opens with no errors and fits a 360px phone`, async ({ page }) => {
+  test(`${url} opens with no errors and fits a 360px phone`, async ({ page }, info) => {
+    // Glossary, interview and problem pages share one template each: one engine is enough
+    test.skip(inCollection(url) && info.project.name !== 'chromium', 'checked in Chromium');
+
     const problems: string[] = [];
     page.on('console', (message) => {
       if (message.type() === 'error') problems.push(message.text());
@@ -45,11 +50,7 @@ test('the sidebar lists all 10 parts and 52 topics, unbuilt ones as "Soon"', asy
   await expect(sidebar.locator('.part')).toHaveCount(10);
   await expect(sidebar.locator('.topic-link')).toHaveCount(52);
   // Only topics with finished lessons are links: one per topic folder in the prerendered lesson URLs
-  const liveTopics = new Set(
-    urls
-      .filter((url) => url.split('/').length === 3 && !url.startsWith('/glossary/'))
-      .map((url) => url.split('/')[1]),
-  );
+  const liveTopics = new Set(lessonUrls.map((url) => url.split('/')[1]));
   expect(liveTopics.size, 'live topics').toBeGreaterThan(0);
   await expect(sidebar.locator('a.topic-link')).toHaveCount(liveTopics.size);
   await expect(sidebar.locator('.topic-link.is-soon')).toHaveCount(52 - liveTopics.size);

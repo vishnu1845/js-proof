@@ -1,6 +1,8 @@
 ## Definition
 
-**ECMAScript** is the official standard that defines the JavaScript language. It is published by Ecma International as **ECMA-262**, with a new edition every year. **TC39** is the Ecma committee that develops it: browser makers, companies and invited experts. Every new feature goes through the same stages, from Stage 0 (an idea) to Stage 4 (finished), before it becomes part of the standard.
+**ECMAScript** is the official standard of the JavaScript language. **TC39** is the committee that develops it.
+
+It is published by Ecma International as **ECMA-262**, with a new edition every year. Every new feature goes through the same stages, from Stage 0 (an idea) to Stage 4 (finished), before it becomes part of the standard.
 
 ## Example
 

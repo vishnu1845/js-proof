@@ -19,13 +19,27 @@
       {{ copied() ? 'Copied' : 'Copy' }}
     </button>
     @if (changed()) {
-      <button class="btn-ghost" type="button" (click)="reset()">↺ Reset</button>
+      <button class="btn-ghost" type="button" (click)="reset()">Reset</button>
     }
     <button class="btn-ghost" type="button" [attr.aria-pressed]="editing()" (click)="toggleEdit()">
-      {{ editing() ? '✓ Done' : '✎ Edit' }}
+      <ng-icon [name]="editing() ? 'lucideCheck' : 'lucidePencil'" aria-hidden="true" />
+      {{ editing() ? 'Done' : 'Edit' }}
     </button>
+    @if (example().env === 'worker') {
+      <button
+        class="btn-ghost"
+        type="button"
+        title="Watch the code run, one step at a time"
+        [attr.aria-pressed]="stepping()"
+        (click)="toggleSteps()"
+      >
+        <ng-icon name="lucideFootprints" aria-hidden="true" />
+        {{ stepping() ? 'Close steps' : 'Step' }}
+      </button>
+    }
     <button class="btn-run" type="button" [disabled]="running()" (click)="run()">
-      ▶ Run
+      <ng-icon name="lucidePlay" aria-hidden="true" />
+      Run
       @if (editing()) {
         <kbd>Ctrl ↵</kbd>
       }
@@ -33,7 +47,15 @@
   </span>
 </div>
 
-@if (editing()) {
+@if (stepping()) {
+  @defer (on immediate) {
+    <app-step-through [code]="code()" [mode]="example().mode" />
+  } @placeholder {
+    <div class="code-surface">
+      <pre><code>{{ code() }}</code></pre>
+    </div>
+  }
+} @else if (editing()) {
   @defer (on immediate) {
     <app-code-editor
       class="editor"
@@ -57,27 +79,29 @@
   </div>
 }
 
-<div class="output">
-  @if (result() || running()) {
-    <p class="output-head">
-      <span>
-        {{ running() ? 'Running…' : changed() ? 'Your version printed' : 'Your browser printed' }}
-      </span>
-      @if (matches() === true) {
-        <span class="verdict is-pass">✓ Same as expected</span>
-      } @else if (matches() === false) {
-        <span class="verdict is-fail">≠ Different from the recorded output</span>
-      }
-    </p>
-    <app-console-view
-      [lines]="logs()"
-      [empty]="running() ? '' : 'No output. Add a console.log() to see values.'"
-    />
-  } @else if (expected(); as lines) {
-    <p class="output-head"><span>Expected output</span></p>
-    <pre class="expected">{{ lines.join('\n') }}</pre>
-  }
-</div>
+@if (!stepping()) {
+  <div class="output">
+    @if (result() || running()) {
+      <p class="output-head">
+        <span>
+          {{ running() ? 'Running…' : changed() ? 'Your version printed' : 'Your browser printed' }}
+        </span>
+        @if (matches() === true) {
+          <span class="verdict is-pass">✓ Same as expected</span>
+        } @else if (matches() === false) {
+          <span class="verdict is-fail">≠ Different from the recorded output</span>
+        }
+      </p>
+      <app-console-view
+        [lines]="logs()"
+        [empty]="running() ? '' : 'No output. Add a console.log() to see values.'"
+      />
+    } @else if (expected(); as lines) {
+      <p class="output-head"><span>Expected output</span></p>
+      <pre class="expected">{{ lines.join('\n') }}</pre>
+    }
+  </div>
+}
 
 <p class="foot">
   @if (result(); as ran) {

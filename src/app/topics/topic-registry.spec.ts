@@ -1,3 +1,4 @@
+import { parseNotes } from '@core/content/notes';
 import { EsTag } from '@core/models/topic.model';
 import { topicFolder } from './catalog';
 import { PARTS } from './parts';
@@ -102,4 +103,15 @@ describe('Topic registry', () => {
       }
     }
   }, 20_000); // reads the notes of every lesson
+
+  it('starts every definition with one short line to remember', async () => {
+    for (const topic of TOPICS) {
+      const content = (await topic.content?.())?.default ?? {};
+      for (const { slug } of topic.lessons) {
+        const { definition } = parseNotes((await content[slug].notes()).default);
+        const [line] = definition.split('\n\n');
+        expect(line.split(/\s+/).length, `${topic.slug}/${slug}: words`).toBeLessThanOrEqual(30);
+      }
+    }
+  });
 });

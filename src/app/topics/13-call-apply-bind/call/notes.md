@@ -1,6 +1,8 @@
 ## Definition
 
-`fn.call(thisArg, arg1, arg2, …)` **calls `fn` right away**, with `this` set to `thisArg` and the arguments passed one by one. It's the most direct form of explicit binding (Topic 12): same function, any object as `this`, for just this one call.
+**`call`** runs a function now, with the `this` you choose and the arguments one by one.
+
+You write `fn.call(thisArg, arg1, arg2)`. It sets `this` for just this one call.
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-An object's **own properties** are the ones stored on the object itself; **inherited** ones are found through its [[prototype-chain|prototype chain]]. When you **assign** a property that exists further up the chain, JavaScript creates a new own property that **[[shadowing|shadows]]** (hides) the inherited one; the prototype stays unchanged. Reading walks the chain, writing doesn't.
+**Reading** a property walks up the chain. **Writing** creates it on the object itself and hides the inherited one.
+
+The prototype stays unchanged. The exceptions are inherited setters and read-only properties.
 
 ## Example
 

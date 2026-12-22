@@ -8,8 +8,10 @@
 | Lessons | 197 | 394 |
 | Exercises | 399 (proven) | ~800 (1–3 per lesson) |
 | Glossary terms | 93 | — |
+| Interview questions | 40 (proven) | 40, on purpose |
+| Coding problems | 30 (proven) | 30, on purpose |
 
-**Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab and the Playground. **Phase 2 in progress:** The launch set is done (01, 02, 03, 11; 20 Dec 2026). Hero topics: all six done (05, 10, 12, 20, 32, 34). Then in order: 04, 06–09, 13–19, 21–23 done; next 24. Updated: 21 Dec 2026.
+**Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab and the Playground. **Phase 2 in progress:** The launch set is done (01, 02, 03, 11; 20 Dec 2026). Hero topics: all six done (05, 10, 12, 20, 32, 34). Then in order: 04, 06–09, 13–19, 21–23 done; next 24. **Interview, Problems and the step-through player: done** (22 Dec 2026), the second release after the lessons. Updated: 22 Dec 2026.
 
 ## Target: 1 January 2027
 
@@ -72,23 +74,37 @@ Build order (from `docs/SYLLABUS.md`):
 
 1. **Launch set:** ~~01 How JavaScript Runs~~ ✓ · ~~02 Values & Types~~ ✓ · ~~03 Variables & Scope~~ ✓ · ~~11 ⭐ Scope Chain & Closures~~ ✓
 2. **Heroes:** ~~05 ⭐ Coercion & Equality~~ · ~~10 ⭐ Execution Context~~ · ~~12 ⭐ `this`~~ · ~~20 ⭐ Prototypes~~ · ~~32 ⭐ Event Loop~~ · ~~34 ⭐ Promises~~
-3. **Then in order:** ~~04~~, ~~06~~, ~~07~~, ~~08~~, ~~09~~, ~~13~~, ~~14~~, ~~15~~, ~~16~~, ~~17~~, ~~18~~, ~~19~~, ~~21~~, ~~22~~, ~~23~~, 24–31, 33, 35–52
+3. **Then in order:** ~~04~~, ~~06~~, ~~07~~, ~~08~~, ~~09~~, ~~13~~, ~~14~~, ~~15~~, ~~16~~, ~~17~~, ~~18~~, ~~19~~, ~~21~~, ~~22~~, ~~23~~
+4. **What interviews ask most, next:** 24 Array Methods, 25 Map & Set, 35 Promise Combinators, 36 async/await, 33 Callbacks & Timers, 31 Errors, 38 Modules, 41 Events. When one is done, add its lessons to `lessons` of the matching questions in `src/app/interview/question-list.ts`
+5. **Then the rest in order:** 26–30, 37, 39, 40, 42–52
 
 Rhythm after launch: one topic every 2–3 days, each with three LinkedIn posts (a "What's the output?" puzzle from a predict exercise, a short screen recording of solving a write exercise, a one-page cheat sheet from the "Remember" lines). Link in the first comment, not the post.
+
+## Phase 2b · Interview and Problems (22 Dec 2026)
+
+- [x] `/interview`: 40 questions in 7 groups. Each: a 30-second answer, points to add, a runnable proof, the trap, follow-ups, links to lessons and problems
+- [x] Self-rating with review after 1, 3, 7 and 21 days; `/interview/mock` (5 questions with a clock, then a problem); `/interview/cheat-sheet`; a one-week plan; a prompt that turns any AI chat into an interviewer
+- [x] `/problems`: 30 problems (20 logic, 10 JavaScript round). Each: examples, what to ask first, the Practice Lab card, approaches from simple to best with their cost, mistakes, follow-ups
+- [x] The step-through player (`<app-step-through>`): on solutions, runnable examples, the Playground and the home page
+- [x] `check:problems` and `check:examples`; `llms.txt` after every build
+- [ ] First run of `check:problems` and `check:examples` in Firefox and WebKit (Vishnu's PC or CI)
+- [ ] Later: a browser machine-coding round (todo list, star rating, accordion, autocomplete, modal, infinite scroll) with `env: 'dom'`, once topics 40 and 41 are done
 
 ## Phase 3 · Site features
 
 - [ ] `/practice`: every exercise with filters (topic, kind, level, status, interview classics)
-- [ ] Review queue: missed predictions and "solved with help" exercises come back after 1, 3, 7 days ("4 due today")
+- [ ] Review queue for exercises (interview questions have one): missed predictions and "solved with help" exercises come back after 1, 3, 7 days ("4 due today")
 - [ ] `/es` timeline with live feature detection per lesson tag
 - [ ] Baseline badges from `web-features` at build time
 - [ ] Share cards: a prerendered image per predict exercise for LinkedIn and search results
 - [ ] JS error index: common errors (`x is not a function`, `Cannot access 'x' before initialization`…) with the exact message in V8, SpiderMonkey and JavaScriptCore, captured by Playwright
-- [ ] `llms.txt` + clean markdown per lesson, so AI answers can quote and link JSProof
+- [x] `llms.txt`, so AI answers can find and link JSProof
+- [ ] Clean markdown per lesson for the same reason
 
 ## Phase 4 · Later
 
-- [ ] Engine X-ray: step through a lesson's own code (call stack, scopes, queues) from a real recorded run (Acorn instrumentation; see the R&D report)
+- [x] Step through a lesson's own code from a real recorded run (Acorn instrumentation), 22 Dec 2026
+- [ ] Show the microtask and task queues in the player, for the event loop lessons
 - [ ] Hindi translation (content is already separate from code)
 - [ ] Cross-links with NgMastery lessons both ways
 
@@ -98,3 +114,4 @@ Rhythm after launch: one topic every 2–3 days, each with three LinkedIn posts 
 | --- | --- |
 | 18 Dec 2026 | R&D report: JSProof name, Angular 22 on NgMastery's shell, static hosting, hero topics first |
 | 19 Dec 2026 | Practice Lab becomes the hero feature (runnable, editable examples + exercises with tests, hints, show/hide solution). "Say it like this" and `/interview` removed. 52-topic, 394-lesson syllabus fixed. CodeMirror 6; a fresh Web Worker per run; Vishnu commits and pushes himself |
+| 22 Dec 2026 | `/interview` is back, on Vishnu's request: few but important questions, each with a runnable proof and self-rating instead of answers to memorise. 30 problems instead of hundreds. The step-through player moved up from Phase 4. Topic 51 became "Problem-Solving Patterns", because the problems now live in `/problems`. Every definition starts with one line to remember (30 words at most), taken from Vishnu's own old JavaScript notes where they were correct; the explanation comes after it. ES badges only on lessons about a newer feature |

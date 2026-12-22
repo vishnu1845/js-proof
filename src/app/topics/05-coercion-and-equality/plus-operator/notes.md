@@ -1,6 +1,8 @@
 ## Definition
 
-`+` is two operators in one: **addition** and **string joining**. It first turns both sides into [[primitive|primitives]] (hint `'default'`). Then, if **either** side is a string, it converts the other to a string and joins them. Only when neither side is a string does it convert both to numbers and add. Strings win.
+**`+`** joins text if one side is a string. Otherwise it adds numbers.
+
+It first turns objects into [[primitive|primitives]]. And it goes from left to right: `1 + 2 + '3'` is `'33'`, because `1 + 2` is added first.
 
 ## Example
 

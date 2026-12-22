@@ -2,7 +2,7 @@
 // docs/SYLLABUS.md, the topic.ts scaffold and the Notion pages are all generated from this file
 // (scripts/gen-syllabus.mjs). Change the syllabus here, then regenerate.
 //
-// Lesson: [slug, title, es?]  es = the newest ECMAScript edition the lesson needs ('es5', 'es2015' … 'es2027'),
+// Lesson: [slug, title, es?]  es = the ECMAScript edition that brought the lesson's subject, only when the subject is a newer feature ('es5', 'es2015' … 'es2027'),
 // or 'web' for a browser/HTML standard (fetch, structuredClone, DOM), or 'node'.
 // level: 'basic' (first steps) | 'core' (every working developer) | 'advanced' (deep or interview-heavy)
 // practice: planned exercises. Kinds: predict (guess the output), write (make the tests pass),
@@ -772,18 +772,18 @@ export const TOPICS = [
     practice: ['polyfill: every item, each with hidden tests and edge cases'],
   },
   {
-    id: 51, slug: 'machine-coding', title: 'Machine Coding & Problem Solving', part: 'interview', level: 'advanced',
+    id: 51, slug: 'problem-patterns', title: 'Problem-Solving Patterns', part: 'interview', level: 'advanced',
     legacy: ['23_Logical', '25_Practice', '27_Snippet'],
     lessons: [
-      ['event-emitter', 'EventEmitter (on, off, once, emit)'],
-      ['lru-cache', 'LRU cache with Map'],
-      ['retry-and-pool', 'retry with backoff & promise pool'],
-      ['curry-and-pipe', 'Infinite curry & pipe'],
-      ['string-problems', 'String problems: anagram, palindrome, compress'],
-      ['array-problems', 'Array problems: two-sum, rotate, merge intervals'],
-      ['object-problems', 'Object problems: flatten, get by path, diff'],
+      ['solve-in-five-steps', 'Solve any problem in five steps'],
+      ['big-o', 'Big O without math'],
+      ['counting-with-a-map', 'Counting with a Map'],
+      ['two-pointers', 'Two pointers'],
+      ['sliding-window', 'The sliding window'],
+      ['stack-and-binary-search', 'Stack & binary search'],
+      ['recursion-to-dp', 'From recursion to dynamic programming'],
     ],
-    practice: ['write: each problem with hidden tests, hints and a reference solution'],
+    practice: ['the patterns behind the 30 problems of /problems: each lesson links to its problems and adds 2 new ones'],
   },
   {
     id: 52, slug: 'design-patterns', title: 'Design Patterns in JavaScript', part: 'interview', level: 'advanced',
@@ -804,6 +804,9 @@ export const TOPICS = [
 // Hero topics: finished first, to the highest standard, for the launch.
 export const HEROES = TOPICS.filter((t) => t.hero).map((t) => t.id);
 
-// Build order: the launch set first (1 Jan 2027), then the remaining hero topics, then the rest in syllabus order.
+// Build order: the launch set first (1 Jan 2027), then the hero topics and topics 1 to 23,
+// then what interviews ask most (INTERVIEW), then the rest in syllabus order.
 export const LAUNCH = [1, 2, 3, 11];
-export const BUILD_ORDER = [...LAUNCH, ...HEROES.filter((id) => !LAUNCH.includes(id)), ...TOPICS.map((t) => t.id).filter((id) => !LAUNCH.includes(id) && !HEROES.includes(id))];
+export const INTERVIEW = [24, 25, 35, 36, 33, 31, 38, 41];
+const first = [...new Set([...LAUNCH, ...HEROES, ...TOPICS.map((t) => t.id).filter((id) => id <= 23), ...INTERVIEW])];
+export const BUILD_ORDER = [...first, ...TOPICS.map((t) => t.id).filter((id) => !first.includes(id))];

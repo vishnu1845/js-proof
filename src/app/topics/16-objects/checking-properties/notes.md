@@ -1,6 +1,8 @@
 ## Definition
 
-Three ways to ask "does this object have that property?": **`key in obj`** checks the object **and its [[prototype-chain|prototype chain]]**; **`obj.hasOwnProperty(key)`** checks only the object's [[own-property|own properties]], but is a method that can be missing or overridden; **`Object.hasOwn(obj, key)`** (ES2022) does the same own-only check safely. Comparing `obj.key !== undefined` is not a reliable check.
+**`in`** also looks at the [[prototype-chain|prototype chain]]. **`Object.hasOwn()`** checks only the object itself.
+
+`Object.hasOwn` (ES2022) is the safe version of `obj.hasOwnProperty`. Comparing with `undefined` isn't reliable, because a property can hold `undefined`.
 
 ## Example
 

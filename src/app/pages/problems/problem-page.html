@@ -1,0 +1,163 @@
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a routerLink="/problems">Problems</a>
+  <ng-icon name="lucideChevronRight" aria-hidden="true" />
+  <span>{{ info()?.pattern ?? slug() }}</span>
+</nav>
+
+@if (info(); as info) {
+  <header class="head">
+    <p class="position">Problem {{ index() + 1 }} of {{ total }}</p>
+    <h1>{{ info.title }}</h1>
+    <p class="badges">
+      <span class="badge">{{ info.level }}</span>
+      <span class="badge">{{ info.pattern }}</span>
+      @if (solved()) {
+        <span class="badge is-solved">
+          <ng-icon name="lucideCheck" aria-hidden="true" />
+          Solved
+        </span>
+      }
+    </p>
+  </header>
+
+  <!-- 1. UNDERSTAND -->
+  <section class="part" aria-labelledby="understand">
+    <h2 id="understand">
+      <span class="no">1</span>
+      Understand it
+    </h2>
+    <app-markdown [content]="problem().statement" />
+    @if (problem().examples.length) {
+      <ul class="examples">
+        @for (example of problem().examples; track example.call) {
+          <li>
+            <code>{{ example.call }}</code>
+            <span class="returns">
+              <span aria-hidden="true">→</span>
+              <span class="visually-hidden">returns</span>
+              <code>{{ example.returns }}</code>
+            </span>
+            @if (example.why; as why) {
+              <app-markdown class="why" [content]="why" />
+            }
+          </li>
+        }
+      </ul>
+    }
+    @if (problem().usage; as usage) {
+      <app-code-block [code]="usage" label="How it is used" />
+    }
+    <div class="ask">
+      <h3>Ask before you code</h3>
+      <app-markdown [content]="problem().askFirst" />
+    </div>
+  </section>
+
+  <!-- 2. TRY -->
+  <section class="part" aria-labelledby="try">
+    <h2 id="try">
+      <span class="no">2</span>
+      Solve it yourself
+    </h2>
+    @defer (on viewport; prefetch on idle) {
+      <app-code-lab [exercise]="exercise()" lessonKey="problems" />
+    } @placeholder {
+      <app-code-block [code]="problem().starter" label="Starter code" />
+    }
+  </section>
+
+  <!-- 3. COMPARE -->
+  <section class="part" aria-labelledby="solutions">
+    <h2 id="solutions">
+      <span class="no">3</span>
+      Compare solutions
+    </h2>
+    <p class="hint">
+      From the first idea to the one to finish with. Open them after your own try, then press
+      <strong>Watch it run</strong>
+      and change the input.
+    </p>
+    @for (approach of problem().approaches; track approach.name) {
+      <details class="disclosure approach">
+        <summary>
+          <span class="approach-name">{{ approach.name }}</span>
+          <span class="cost">
+            <span>
+              time
+              <code>{{ approach.time }}</code>
+            </span>
+            <span>
+              space
+              <code>{{ approach.space }}</code>
+            </span>
+          </span>
+        </summary>
+        <div class="approach-body">
+          <app-markdown [content]="approach.idea" />
+          <app-code-block [code]="approach.code" />
+          @if (!approach.partial) {
+            <button
+              type="button"
+              [attr.aria-expanded]="watching() === approach.name"
+              (click)="toggleWatch(approach.name)"
+            >
+              <ng-icon name="lucideFootprints" aria-hidden="true" />
+              {{ watching() === approach.name ? 'Close the player' : 'Watch it run' }}
+            </button>
+            @if (watching() === approach.name) {
+              @defer (on immediate) {
+                <app-step-through
+                  class="player"
+                  [code]="watchCode(approach.code)"
+                  [call]="watchCall()"
+                />
+              } @placeholder {
+                <p class="hint">Loading the player…</p>
+              }
+            }
+          }
+        </div>
+      </details>
+    }
+  </section>
+
+  <!-- 4. REMEMBER -->
+  <section class="part" aria-labelledby="remember">
+    <h2 id="remember">
+      <span class="no">4</span>
+      Keep this
+    </h2>
+    <app-markdown class="callout" [content]="problem().remember" />
+    <h3>Common mistakes</h3>
+    <app-markdown [content]="problem().mistakes" />
+    <h3>They will ask next</h3>
+    @for (item of problem().followUps; track item.question) {
+      <details class="disclosure">
+        <summary>{{ item.question }}</summary>
+        <app-markdown [content]="item.answer" />
+      </details>
+    }
+  </section>
+
+  <nav class="footer-nav" aria-label="Problem navigation">
+    @if (previous(); as previous) {
+      <a class="btn" [routerLink]="['/problems', previous.slug]">
+        <ng-icon name="lucideArrowLeft" aria-hidden="true" />
+        {{ previous.title }}
+      </a>
+    }
+    @if (next(); as next) {
+      <a class="btn btn-primary" [routerLink]="['/problems', next.slug]">
+        {{ next.title }}
+        <ng-icon name="lucideArrowRight" aria-hidden="true" />
+      </a>
+    }
+    <a class="btn" routerLink="/problems">All problems</a>
+  </nav>
+} @else {
+  <section class="part">
+    <h1>No problem called “{{ slug() }}”</h1>
+    <p>It may have been renamed. The full list is on the problems page.</p>
+    <a class="btn" routerLink="/problems">All problems</a>
+  </section>
+}

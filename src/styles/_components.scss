@@ -280,3 +280,47 @@ label {
     color: var(--text-muted);
   }
 }
+
+// A QUESTION THAT OPENS: follow-ups and solutions, answered only on click
+.disclosure {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  > summary {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: inherit;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      flex-shrink: 0;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-right: 1.5px solid var(--text-faint);
+      border-bottom: 1.5px solid var(--text-faint);
+      transform: translateY(-0.1rem) rotate(-45deg);
+      transition: transform var(--duration) var(--ease);
+      content: '';
+    }
+
+    &:hover {
+      background: var(--surface);
+    }
+  }
+
+  &[open] > summary::before {
+    transform: translateY(-0.2rem) rotate(45deg);
+  }
+
+  > :not(summary) {
+    padding: 0 var(--space-4) var(--space-4);
+  }
+}

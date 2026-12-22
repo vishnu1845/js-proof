@@ -1,6 +1,8 @@
 ## Definition
 
-When code uses a variable, JavaScript looks for it in the current [[scope]], then in the scope around that, and so on, out to the global scope. That list of scopes is the **scope chain**. The first match wins. If no scope has the name, reading it throws a `ReferenceError`.
+The **[[scope]] chain** is how JavaScript finds a variable: first the current scope, then each outer one, up to the global scope.
+
+The first match wins. If no scope has the name, reading it throws a `ReferenceError`.
 
 ## Example
 

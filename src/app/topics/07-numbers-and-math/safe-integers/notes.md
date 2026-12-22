@@ -1,6 +1,8 @@
 ## Definition
 
-A double has 52 fraction bits, so whole numbers are exact only up to **2⁵³ − 1**, which is `Number.MAX_SAFE_INTEGER` (9 007 199 254 740 991). Beyond that, not every integer can be stored, and some silently become their neighbour. `Number.isSafeInteger(n)` (ES2015) checks that a value is a whole number inside the safe range.
+A **safe integer** is a whole number that JavaScript can store exactly: up to `Number.MAX_SAFE_INTEGER`, which is 2⁵³ − 1.
+
+Beyond that, not every integer can be stored, and some silently become their neighbour. `Number.isSafeInteger(n)` (ES2015) checks that a value is a whole number inside the safe range.
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-A **Proxy** (ES2015) wraps a **target** object and lets you intercept the fundamental operations performed on it: reading a property (`get`), writing one (`set`), checking `in` (`has`), deleting (`deleteProperty`), listing keys (`ownKeys`), calling a function (`apply`), `new` (`construct`) and more. `new Proxy(target, handler)` returns the proxy; each method on the `handler` is called a **trap**. Operations without a trap pass straight through to the target.
+A **Proxy** wraps an object and lets you step in when someone reads, writes or deletes its properties.
+
+`new Proxy(target, handler)` creates one. Each method on the `handler` is called a **trap**.
 
 ## Example
 
@@ -31,6 +33,8 @@ Mikasa 5
 ```
 
 ## How it works
+
+The most used traps are `get` (read), `set` (write), `has` (`in`), `deleteProperty`, `ownKeys` (list the keys), `apply` (call a function) and `construct` (`new`). Operations without a trap pass straight through to the target.
 
 Every operation on an object maps to an internal method (`[[Get]]`, `[[Set]]`, `[[HasProperty]]`…), and every internal method has a matching trap:
 

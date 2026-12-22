@@ -1,6 +1,8 @@
 ## Definition
 
-`===` (strict equality) never converts. Two values are strictly equal only if they have the **same type** and the **same value**. For objects, "same value" means **the same object**. It has just two special cases: `NaN === NaN` is `false`, and `0 === -0` is `true`. Default to `===` (and `!==`) everywhere.
+**`===`** compares type and value, and never converts.
+
+For objects, "same value" means **the same object**. It has just two special cases: `NaN === NaN` is `false`, and `0 === -0` is `true`. Default to `===` (and `!==`) everywhere.
 
 ## Example
 

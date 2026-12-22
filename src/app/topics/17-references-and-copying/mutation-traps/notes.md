@@ -1,6 +1,8 @@
 ## Definition
 
-A **mutation trap** is a bug where code changes an object that **other code also holds a reference to**, so the change shows up somewhere unexpected. Common sources: shared default objects, arrays filled with the same object, mutating function arguments, and sorting or reversing an array someone else is still using.
+A **mutation trap** is a bug where you change an object that other code still uses.
+
+Common sources: shared default objects, arrays filled with the same object, mutating function arguments, and sorting or reversing an array someone else is still using.
 
 ## Example
 

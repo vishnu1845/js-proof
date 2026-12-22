@@ -1,6 +1,6 @@
 ## Definition
 
-Any recursive function can be rewritten with a **loop**, and many loops can be written recursively. **Linear** [[recursion|recursion]] (one recursive call per step) turns into a simple loop with a running result. Recursion with **branches** (trees, nested data) turns into a loop with your **own stack** (an array of work still to do). Loops have no depth limit and are usually faster; recursion is often clearer for naturally recursive data.
+Anything recursive can also be written as a **loop**. Loops have no depth limit; recursion is clearer for nested data.
 
 ## Example
 
@@ -27,6 +27,8 @@ console.log(sumLoop(1_000_000)); // recursion this deep would overflow the stack
 ```
 
 ## How it works
+
+**Linear** recursion (one recursive call per step) turns into a simple loop with a running result. Recursion with **branches** (trees, nested data) turns into a loop with your **own stack**: an array of work still to do.
 
 **Linear recursion → loop:** keep the "result so far" in a variable and update it each round, instead of waiting for deeper calls to return. Factorial, sums, counting down, walking a linked list: all simple loops.
 

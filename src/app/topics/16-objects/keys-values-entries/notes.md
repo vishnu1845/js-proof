@@ -1,6 +1,8 @@
 ## Definition
 
-`Object.keys(obj)`, `Object.values(obj)` and `Object.entries(obj)` (ES2017) return **arrays** of an object's **own enumerable string-keyed** properties: the keys, the values, or `[key, value]` pairs. `Object.fromEntries(pairs)` (ES2019) does the reverse, building an object from pairs. Together they let you use array methods (`map`, `filter`, `reduce`, `sort`) on objects.
+**`Object.keys`**, **`values`** and **`entries`** return an object's own keys, values or pairs as an array.
+
+`Object.fromEntries(pairs)` (ES2019) does the reverse, building an object from pairs. Together they let you use array methods (`map`, `filter`, `reduce`, `sort`) on objects.
 
 ## Example
 

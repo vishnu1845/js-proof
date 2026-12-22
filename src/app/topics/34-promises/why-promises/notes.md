@@ -1,6 +1,8 @@
 ## Definition
 
-A **promise** is an object that stands for a value you don't have **yet**: the result of work that finishes later, like a network request or a timer. Instead of passing a callback into the work, you get a promise back right away and attach handlers to it with `then` and `catch`. Promises arrived in ES2015 and are the base of `async`/`await`.
+A **promise** is an object for a result that comes later: a value or an error.
+
+Instead of passing a callback into the work, you get a promise back right away and attach handlers to it with `then` and `catch`. Promises arrived in ES2015 and are the base of `async`/`await`.
 
 ## Example
 

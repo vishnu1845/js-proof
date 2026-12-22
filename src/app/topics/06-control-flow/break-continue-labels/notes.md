@@ -1,6 +1,8 @@
 ## Definition
 
-**`break`** ends the nearest loop (or `switch`) immediately. **`continue`** skips the rest of the current round and goes on with the next one. A **label** (`name:` before a loop) lets `break name` or `continue name` target an **outer** loop instead of the nearest one.
+**`break`** ends the loop. **`continue`** skips to the next round.
+
+A **label** (`name:` before a loop) lets `break name` or `continue name` target an **outer** loop instead of the nearest one.
 
 ## Example
 

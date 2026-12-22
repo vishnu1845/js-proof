@@ -1,6 +1,8 @@
 ## Definition
 
-**Public [[class|class]] fields** (ES2022) declare instance properties directly in the class body: `bounty = 0;`. Each instance gets its **own** property, created with that initial value **before the constructor body runs** (in a subclass: right after `super()` returns). The initializer can use `this` and earlier fields. **Static fields** (`static count = 0`) do the same for the class itself (lesson 6).
+**Class fields** are properties written directly in the [[class|class]]. Every instance gets its own.
+
+They are created before the constructor body runs (in a subclass: right after `super()` returns). Static fields (`static count = 0`) do the same for the class itself (lesson 6).
 
 ## Example
 

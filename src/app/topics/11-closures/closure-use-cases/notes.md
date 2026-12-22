@@ -1,6 +1,8 @@
 ## Definition
 
-Closures are behind many small helpers you use every day. A function can remember its **setup** (configuration), whether it has **already run** (once), the **results** it already worked out ([[memoization]]), or **how many times** it was called. In each case the memory is a variable in the [[closure|closure]].
+Closures let a function **remember** something between calls: a setting, a count, a saved result.
+
+That's how `once`, `memoize`, counters and debounce work.
 
 ## Example
 

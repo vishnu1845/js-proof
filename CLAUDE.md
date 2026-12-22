@@ -2,11 +2,11 @@
 
 JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angular 22 site). **Read this file first**, then `docs/VISION.md` (why and what), `docs/ARCHITECTURE.md` (how the code works), `docs/PRACTICE-LAB.md` (the hero feature), `docs/CONTENT-GUIDE.md` (how to write a lesson and its exercises) and `docs/ROADMAP.md` (status and plan). The syllabus is `docs/SYLLABUS.md`, generated from `syllabus/syllabus.mjs`.
 
-**One line:** every example runs live in the reader's browser, and every lesson ends with practice where the reader writes and runs real code, with tests, hints and a solution they can show and hide.
+**One line:** every example runs live in the reader's browser and can be watched step by step, every lesson ends with practice, and 40 questions plus 30 problems get the reader through a JavaScript interview.
 
 ## Status
 
-**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **Done topics:** the launch set (01, 02, 03, 11 — the reference topic) and heroes 05 Type Coercion & Equality, 10 Execution Context & Call Stack, 12 `this`, 20 Prototypes & Inheritance, 32 The Event Loop and 34 Promises (all six heroes), then 04 Operators, 06 Control Flow, 07 Numbers & Math, 08 Strings & Unicode, 09 Functions, 13 call, apply & bind, 14 Functional Patterns, 15 Recursion, 16 Objects, 17 References & Copying, 18 Destructuring, Spread & Rest, 19 Property Descriptors, 21 Classes, 22 Symbols, Proxy & Reflect and 23 Arrays: 197 lessons, 399 exercises, 93 glossary terms. **Next: 24, then the rest in build order** (`docs/ROADMAP.md` → "Build order").
+**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **Done topics:** the launch set (01, 02, 03, 11 — the reference topic) and heroes 05 Type Coercion & Equality, 10 Execution Context & Call Stack, 12 `this`, 20 Prototypes & Inheritance, 32 The Event Loop and 34 Promises (all six heroes), then 04 Operators, 06 Control Flow, 07 Numbers & Math, 08 Strings & Unicode, 09 Functions, 13 call, apply & bind, 14 Functional Patterns, 15 Recursion, 16 Objects, 17 References & Copying, 18 Destructuring, Spread & Rest, 19 Property Descriptors, 21 Classes, 22 Symbols, Proxy & Reflect and 23 Arrays: 197 lessons, 399 exercises, 93 glossary terms. **`/interview` (40 questions), `/problems` (30 problems) and the step-through player: done (22 Dec 2026).** **Next: 24, then the rest in build order** (`docs/ROADMAP.md` → "Build order").
 
 ## Working with Vishnu
 
@@ -26,8 +26,10 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
    - `exercises.ts`: 1–3 exercises (`Exercise[]` from `@practice/exercise.model`); the reference is `11-closures/what-is-a-closure/exercises.ts`.
    - A custom `demo` component only when a code block can't show it (an animation of the event loop, a DOM sandbox).
    - Register the lesson in `lessons.ts` and add `{ slug, title, es }` to `topic.ts` → `lessons`.
+   - `es` only when the lesson is about a newer feature (it's the version that brought it). Not on "What a closure is".
+   - If an interview question fits the topic, add the lesson to its `lessons` in `src/app/interview/question-list.ts`.
 4. **Glossary:** new terms in `src/app/glossary/glossary-terms.ts` (A–Z), link first mentions with `[[term]]`, run the link script (same workflow as NgMastery).
-5. **Prove it, in this order, all green:** `npm run format`, `npm run lint`, `npm run test:ci`, `npm run check:exercises` (every solution passes, every starter fails, every predicted output matches, in Chromium, Firefox and WebKit), `npm run build`, `npm run e2e` (every page at 360px, no console errors, every ` ```js run ` block prints its ` ```output `).
+5. **Prove it, in this order, all green:** `npm run format`, `npm run lint`, `npm run test:ci`, `npm run check:exercises` (every solution passes, every starter fails, every predicted output matches, in Chromium, Firefox and WebKit), `npm run check:examples` (every ` ```js run ` prints its ` ```output `, also while stepping), `npm run build`, `npm run e2e` (every page at 360px, no console errors, every ` ```js run ` block prints its ` ```output `).
 6. **Docs:** update the counters in `docs/ROADMAP.md` and the Status line above.
 7. **Notion** (if the connector is available): fill the topic's page under "JavaScript" (format below).
 8. **Stop.** Reply in 4–6 short lines: what's ready, the surprising facts the runs showed, any engine differences, the suggested commit message, what's next.
@@ -38,6 +40,8 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 npm start                                    # dev server on :4200
 npm run build                                # production build, every route prerendered (static site)
 npm run check:exercises -- 11-closures       # prove one topic's exercises (add --browser=all for 3 engines)
+npm run check:problems -- two-sum            # prove a problem: every solution, example, starter and "Watch it run"
+npm run check:examples -- closures           # prove runnable examples (lessons and interview), also while stepping
 node scripts/gen-syllabus.mjs --app          # regenerate topic.ts outlines from syllabus/syllabus.mjs
 cd prototype && node build.mjs               # rebuild the one-file Practice Lab prototype
 ```
@@ -47,6 +51,7 @@ cd prototype && node build.mjs               # rebuild the one-file Practice Lab
 - **The browser is the source of truth.** If a run disagrees with MDN or with what you expected, the run wins; find out why and say it in the notes.
 - **Every ES-year claim** matches TC39's finished-proposals table. ES2026 = upsert (`Map.prototype.getOrInsert`), `Iterator.concat`, JSON.parse source text, Uint8Array Base64/hex, `Array.fromAsync`, `Error.isError`, `Math.sumPrecise`. Temporal and `using` are **ES2027**.
 - **Engine differences are content, not bugs.** When Firefox or Safari prints a different error message or doesn't support a feature yet, record it (` ```output firefox `) and show it on the page.
+- **Few but important.** 40 questions and 30 problems is the promise. To add one, replace a weaker one.
 - **The sandbox is the only place reader code runs.** Never `eval` reader code on the site's page; never add `allow-same-origin` to the frame.
 
 ## Notion page format
@@ -81,3 +86,6 @@ Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p
 - **`link-terms.py` matches plain English too** ("currency symbols" → the `symbol` term). Read the dry run and unlink wrong matches before committing.
 - **Event-loop examples:** only assert orders the specs guarantee. Never compare a timer with a message, an event or `requestAnimationFrame` (different task sources), and remember `scheduler.yield()` resumes ahead of other tasks. `requestAnimationFrame` doesn't run in the hidden sandbox frame, so show it as static code.
 - **Spec notation like `[[Prototype]]` is fine inside backticks:** the renderer, the glossary link check and the meta description all leave code spans alone. Outside backticks, `[[x]]` is always a glossary link.
+- **Stepping runs an instrumented copy of the code** (`practice/steps/instrument.ts`). It must never change what the code does: `check:examples` compares both runs on every example. It reads variables while the code runs, so code with a `Proxy` can't be stepped (its traps would fire).
+- **Hidden tests of a problem run inside a `{ }` block**, so the reader can use names like `wait` or `numbers` too.
+- **"Topic 26" in the notes becomes a link** with the topic's title as tooltip (`core/content/notes.ts`). Check the number: seven were wrong before 22 Dec 2026.

@@ -1,6 +1,8 @@
 ## Definition
 
-`class Child extends Parent` (ES2015) makes `Child` inherit from `Parent`: instances get the parent's methods through the [[prototype-chain|prototype chain]], and `Child` itself inherits the parent's static members. Inside the child, **`super(...)`** calls the parent constructor, and **`super.method()`** calls the parent's version of a method. In a child constructor, `super()` must run **before** any use of `this`.
+**`extends`** lets a class inherit from another one. **`super`** calls the parent.
+
+Instances get the parent's methods through the [[prototype-chain|prototype chain]], and the class gets the parent's static members. In a child constructor, `super()` must run **before** any use of `this`.
 
 ## Example
 

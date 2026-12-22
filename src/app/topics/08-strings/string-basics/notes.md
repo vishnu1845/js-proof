@@ -1,6 +1,8 @@
 ## Definition
 
-A **string** is a sequence of [[utf-16|UTF-16]] code units used for text. You write one with single quotes `'…'`, double quotes `"…"` or backticks `` `…` `` ([[template-literal|template literals]], next lesson). Strings are **[[primitive|primitives]]** and **immutable**: no method changes a string in place; every method returns a **new** string.
+A **string** is text. It can't be changed: every method returns a new string.
+
+You write one with single quotes `'…'`, double quotes `"…"` or backticks `` `…` `` ([[template-literal|template literals]], next lesson).
 
 ## Example
 

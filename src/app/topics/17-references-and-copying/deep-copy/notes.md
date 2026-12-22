@@ -1,6 +1,6 @@
 ## Definition
 
-A **deep copy** copies an object **and everything nested inside it**, so the copy shares nothing mutable with the original. The built-in way is **`structuredClone(value)`**, a Web API available in all modern browsers, workers, Node 17+ and Deno. It uses the same **structured clone algorithm** that `postMessage` and IndexedDB use, so it understands `Date`, `Map`, `Set`, `RegExp`, typed arrays, errors and even circular references.
+A **deep copy** copies everything, also nested objects, so nothing is shared. The built-in way is **`structuredClone()`**.
 
 ## Example
 
@@ -29,6 +29,8 @@ true false
 ```
 
 ## How it works
+
+`structuredClone` is a Web API, available in all modern browsers, workers, Node 17+ and Deno. It uses the same algorithm as `postMessage` and IndexedDB, so it understands `Date`, `Map`, `Set`, `RegExp`, typed arrays, errors and even circular references.
 
 `structuredClone` walks the whole value and builds new objects for every level, keeping the same **shape**: two references to one object in the original become two references to one (new) object in the copy, and cycles stay cycles.
 

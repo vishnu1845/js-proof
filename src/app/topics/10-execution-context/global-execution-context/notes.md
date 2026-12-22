@@ -1,6 +1,6 @@
 ## Definition
 
-The **global [[execution-context|execution context]]** is the first context the engine creates, for the top-level code of a script. There is one per script environment (a page, a worker, a Node.js process). It sets up the **[[global-object|global object]]** (`window`, `self`, `global`; `globalThis` everywhere), the global variables, and the top-level `this`. It's the bottom of the [[call-stack|call stack]], and it stays there until the program ends.
+The **global [[execution-context|execution context]]** is the first one, made for the top-level code. It sets up the [[global-object|global object]] and `this`.
 
 ## Example
 
@@ -18,6 +18,8 @@ Leaf undefined
 ```
 
 ## How it works
+
+There is one per script environment (a page, a worker, a Node.js process). The global object is `window`, `self` or `global`, and `globalThis` everywhere. This context is the bottom of the [[call-stack|call stack]], and it stays there until the program ends.
 
 When a classic script starts, the creation phase of the global context:
 

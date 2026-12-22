@@ -1,6 +1,8 @@
 ## Definition
 
-**`NaN`** ("not a number") is the result of a failed numeric operation, like `0 / 0` or `Number('abc')`. It is the only value **not equal to itself**. **`Infinity`** and **`-Infinity`** are the results of overflow or dividing a non-zero number by zero. All three are of type `number`. Test them with `Number.isNaN` and `Number.isFinite` (ES2015), not the older global `isNaN` and `isFinite`, which convert their argument first.
+**`NaN`** is the result of a failed calculation. **`Infinity`** is a number that got too big, or a division by zero.
+
+`0 / 0` is `NaN`, and `1 / 0` is `Infinity`. `NaN` is the only value that is **not equal to itself**.
 
 ## Example
 
@@ -19,6 +21,8 @@ false true number
 ```
 
 ## How it works
+
+`NaN`, `Infinity` and `-Infinity` are all of type `number`. Test them with `Number.isNaN` and `Number.isFinite` (ES2015), not the older global `isNaN` and `isFinite`, which convert their argument first.
 
 **`NaN` spreads:** any maths with `NaN` gives `NaN`, so one bad input can quietly ruin a whole calculation. And since `NaN !== NaN`, `if (x === NaN)` is always `false`.
 

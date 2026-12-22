@@ -1,6 +1,8 @@
 ## Definition
 
-To check whether an array contains a **value**, use **`includes(value)`** (ES2016), which returns `true`/`false`. To get **where** it is, use **`indexOf(value)`** (first position, or `-1`) and **`lastIndexOf(value)`**. They compare differently: `indexOf` uses [[strict-equality|strict equality]] (`===`), so it **can't find `NaN`**; `includes` uses **SameValueZero**, which treats `NaN` as equal to itself. To search by a **condition** instead of a value, use `find`, `findIndex`, `findLast` and `findLastIndex` (ES2023).
+**`includes`** tells you if a value is there, **`indexOf`** tells you where, and **`find`** searches with a condition.
+
+Only `includes` can find `NaN`.
 
 ## Example
 
@@ -28,6 +30,8 @@ false
 ```
 
 ## How it works
+
+`lastIndexOf(value)` gives the last position. The two compare differently: `indexOf` uses [[strict-equality|strict equality]] (`===`), so it **can't find `NaN`**; `includes` (ES2016) uses **SameValueZero**, which treats `NaN` as equal to itself. `findLast` and `findLastIndex` (ES2023) search from the end.
 
 | Method                                | Returns                 | Compares with | Finds `NaN`             |
 | ------------------------------------- | ----------------------- | ------------- | ----------------------- |

@@ -1,6 +1,8 @@
 ## Definition
 
-`=` stores a value in a variable or property, and the whole assignment is an **expression** whose value is the value assigned. **Compound assignment** (`+=`, `-=`, `*=`, `/=`, `%=`, `**=`, and the bitwise ones) applies an operator and assigns in one step. `++` and `--` add or subtract 1: in **prefix** form (`++x`) the expression gives the **new** value, in **postfix** form (`x++`) the **old** one.
+**`=`** stores a value. **`+=`** calculates and stores in one step. **`++x`** gives the new value, **`x++`** the old one.
+
+The assignment itself has a value too: the one that was stored.
 
 ## Example
 
@@ -24,6 +26,8 @@ console.log(clones);
 ```
 
 ## How it works
+
+The compound operators are `+=`, `-=`, `*=`, `/=`, `%=`, `**=` and the bitwise ones. `--` works like `++` and subtracts 1. `++x` is called the **prefix** form, `x++` the **postfix** form.
 
 Because an assignment has a value, assignments can be **chained**; they group from the **right**:
 

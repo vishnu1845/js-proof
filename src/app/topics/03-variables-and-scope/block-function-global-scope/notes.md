@@ -1,6 +1,8 @@
 ## Definition
 
-**Scope** is the part of the code where a variable can be used. JavaScript has four kinds. **Global [[scope|scope]]**: the top level of a classic script, visible everywhere. **Module scope**: the top level of a module file, visible in that file only. **Function scope**: inside a function, for every declaration there. **Block scope**: inside any `{ }` (an `if`, a loop, or a bare block), for `let`, `const` and `class`.
+**[[scope|Scope]]** is the part of the code where a variable can be used.
+
+JavaScript has four kinds: **global** (everywhere), **module** (one file), **function** (inside one function) and **block** (inside one `{ }`, for `let`, `const` and `class`).
 
 ## Example
 
@@ -29,6 +31,8 @@ undefined
 ```
 
 ## How it works
+
+Global scope is the top level of a classic script, module scope the top level of a module file. A block is any `{ }`: an `if`, a loop, or a bare block.
 
 Scopes nest like boxes. Code can always look **outwards** (into every scope around it) but never **inwards**. Topic 11 explains how the lookup works: the [[scope-chain|scope chain]].
 

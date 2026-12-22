@@ -1,6 +1,8 @@
 ## Definition
 
-A **shallow copy** creates a new outer object (or array) with the same top-level properties. **Primitive values are copied; nested objects are not:** the copy holds references to the **same** nested objects as the original. Tools: object spread `{ ...obj }` (ES2018), `Object.assign({}, obj)` (ES2015), and for arrays `[...arr]`, `arr.slice()`, `Array.from(arr)`.
+A **shallow copy** copies only the first level. Nested objects are still shared.
+
+Tools: object spread `{ ...obj }` (ES2018), `Object.assign({}, obj)` (ES2015), and for arrays `[...arr]`, `arr.slice()`, `Array.from(arr)`.
 
 ## Example
 

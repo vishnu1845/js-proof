@@ -1,6 +1,6 @@
 ## Definition
 
-A [[class|class]] and a [[constructor-function|constructor function]] with a prototype can produce objects that look the same, but they are **not** interchangeable. Classes add rules (must use `new`, [[strict-mode|strict mode]], TDZ, non-[[enumerable|enumerable]] methods) and abilities that functions can't fully match (`super` and `[[HomeObject]]`, proper subclassing of built-ins, private `#fields`, static blocks). Knowing the differences explains a lot of "why does this throw?" moments and a favourite interview question.
+A **[[class|class]]** is built on prototypes, but it isn't only sugar: it needs `new`, is always strict, and has private fields and `super`.
 
 ## Example
 
@@ -43,6 +43,8 @@ console.log(results);
 The function happily runs as a normal function and writes onto whatever `this` it gets. A plain `OldPirate('Buggy')` call would throw in strict code (`this` is `undefined`) or, in a sloppy script, quietly create a global `name`. The class refuses to be called without `new` at all, and its method doesn't show up in `Object.keys`.
 
 ## How it works
+
+The full list of rules: `new` is required, [[strict-mode|strict mode]], the TDZ, and methods that are not [[enumerable|enumerable]]. Functions can't fully match `super` and `[[HomeObject]]`, proper subclassing of built-ins, private `#fields` and static blocks. It's a favourite interview question.
 
 |                                   | Constructor function              | Class                                          |
 | --------------------------------- | --------------------------------- | ---------------------------------------------- |

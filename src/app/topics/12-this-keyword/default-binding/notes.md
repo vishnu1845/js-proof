@@ -1,6 +1,8 @@
 ## Definition
 
-**Default binding** is the rule for a plain call, `fn()`, with nothing before the dot and no `call`, `apply`, `bind` or `new`. In **[[strict-mode|strict mode]]**, `this` is `undefined`. In old **sloppy mode**, `this` is the [[global-object|global object]] (`window` in a page, `globalThis` everywhere). Modules and classes are always strict, so in modern code a plain call gives `undefined`.
+In a **plain call** `fn()`, `this` is `undefined` in [[strict-mode|strict mode]] and the [[global-object|global object]] in sloppy mode.
+
+Modules and classes are always strict, so in modern code a plain call gives `undefined`.
 
 ## Example
 

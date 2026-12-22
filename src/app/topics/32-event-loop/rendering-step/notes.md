@@ -1,6 +1,8 @@
 ## Definition
 
-In a browser, the same [[event-loop|event loop]] that runs your JavaScript also **draws the page**. After a task and its [[microtask|microtasks]] finish, the browser may run a **rendering step**: `requestAnimationFrame` callbacks, then style, layout and paint. It happens only between tasks, at most once per screen refresh (about every 16.7 ms on a 60 Hz screen). While your code runs, the screen can't change.
+The browser **draws the page** between two tasks, never while your code is running.
+
+Between two tasks, the browser may run a **rendering step**: style, layout and paint.
 
 ## Example
 
@@ -23,6 +25,8 @@ Done
 ```
 
 ## How it works
+
+It comes after a task and its [[microtask|microtasks]] finish, and it starts with the `requestAnimationFrame` callbacks. It happens at most once per screen refresh (about every 16.7 ms on a 60 Hz screen).
 
 One turn of the browser's loop looks like this:
 

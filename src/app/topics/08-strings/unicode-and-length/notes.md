@@ -1,6 +1,8 @@
 ## Definition
 
-JavaScript strings are sequences of **UTF-16 code units** (16-bit numbers). Most characters fit in one code unit, but characters outside the Basic Multilingual Plane, such as most **emoji**, need **two** (a "surrogate pair"). And what a person sees as one character (a "grapheme") can be several **code points** combined. So `str.length` counts code units, not visible characters.
+**`length`** counts UTF-16 code units, not visible characters. That's why `'😀'.length` is 2.
+
+Most characters fit in one code unit, but characters outside the Basic Multilingual Plane, such as most **emoji**, need **two** (a "surrogate pair"). And what a person sees as one character (a "grapheme") can be several **code points** combined.
 
 ## Example
 

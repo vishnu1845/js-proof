@@ -1,6 +1,8 @@
 ## Definition
 
-An array's **`length`** is always **one more than its highest index**, not a count of stored values. It's writable: setting it smaller **deletes** items from the end, and setting it larger (or assigning far past the end) creates **holes**. A **sparse array** has holes: indexes that don't exist at all, which is different from an index holding `undefined`. Methods treat holes inconsistently, so it's best to avoid creating them.
+**`length`** is not always the number of values: it also counts missing ones, called **holes**.
+
+A hole isn't the same as an index that holds `undefined`. An array with holes is called **sparse**.
 
 ## Example
 
@@ -26,6 +28,8 @@ true 2
 ```
 
 ## How it works
+
+`length` is writable: setting it smaller **deletes** items from the end, and setting it larger (or assigning far past the end) creates holes. Methods treat holes inconsistently, so it's best to avoid creating them.
 
 **`length` follows the highest index.** Writing `arr[99] = x` makes `length` 100, however many items there really are. Setting `length = 0` is a fast way to empty an array **in place** (everyone holding a reference sees it empty, Topic 17).
 

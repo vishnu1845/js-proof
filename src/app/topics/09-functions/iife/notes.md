@@ -1,6 +1,8 @@
 ## Definition
 
-An **[[iife|IIFE]]** (Immediately Invoked Function Expression) is a function expression that is **called right where it's defined**: `(function () { … })()` or `(() => { … })()`. It runs once and gives you a private [[scope]]: variables inside don't leak out, while its return value can be kept.
+An **[[iife|IIFE]]** is a function that runs as soon as it is defined, with its own private [[scope]].
+
+The letters stand for Immediately Invoked Function Expression. You write it as `(function () { … })()` or `(() => { … })()`, and variables inside don't leak out.
 
 ## Example
 

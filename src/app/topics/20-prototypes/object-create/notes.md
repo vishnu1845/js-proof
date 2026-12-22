@@ -1,6 +1,8 @@
 ## Definition
 
-**`Object.create(proto)`** (ES5) creates a new, empty object whose `[[Prototype]]` is `proto`. No constructor, no `new`: just the link. An optional second argument defines [[own-property|own properties]] with full control (writable, enumerable, getters). **`Object.create(null)`** creates an object with **no prototype at all**, a truly empty "dictionary".
+**`Object.create(proto)`** makes a new object with the prototype you choose.
+
+An optional second argument defines [[own-property|own properties]] with full control (writable, enumerable, getters). **`Object.create(null)`** creates an object with **no prototype at all**, a truly empty "dictionary".
 
 ## Example
 

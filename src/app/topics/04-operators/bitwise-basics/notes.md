@@ -1,6 +1,8 @@
 ## Definition
 
-**Bitwise operators** work on numbers as **32-bit integers**, bit by bit: `&` (AND), `|` (OR), `^` (XOR), `~` (NOT), `<<` (shift left), `>>` (shift right, keeps the sign) and `>>>` (shift right, fills with zeros). You won't need them often, but you'll see them in flags, permissions, hashing, graphics and old code.
+**Bitwise operators** work on the single bits of a number, as a 32-bit integer.
+
+They are `&` (AND), `|` (OR), `^` (XOR), `~` (NOT), `<<`, `>>` and `>>>` (shifts). You won't need them often, but you'll see them in flags, permissions, hashing, graphics and old code.
 
 ## Example
 

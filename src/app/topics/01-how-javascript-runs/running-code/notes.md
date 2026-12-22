@@ -1,6 +1,8 @@
 ## Definition
 
-You can run JavaScript in three everyday places: the **browser's console** (in DevTools), a **web page** (with a `<script>` tag), and **Node.js** (from a terminal). On this site there's a fourth: every example and exercise runs in a sandbox in your browser. Wherever the code runs, `console.log()` is how you see what a value is.
+You can run JavaScript in the browser **console**, in a web **page** with a `<script>` tag, or in **Node.js**.
+
+On this site there's a fourth: every example and exercise runs in a sandbox in your browser. Wherever the code runs, `console.log()` is how you see what a value is.
 
 ## Example
 

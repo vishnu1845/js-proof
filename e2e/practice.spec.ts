@@ -89,7 +89,7 @@ test('write: the starter fails, my answer passes, and it all survives a reload',
   page,
 }) => {
   let card = (await openPractice(page)).nth(1);
-  await card.getByRole('button', { name: /^▶ Run/ }).click();
+  await card.getByRole('button', { name: /^Run/ }).click();
   await expect(card.locator('.summary')).toHaveText('0 of 6 tests pass');
   await expect(card.getByRole('tab', { name: /Tests/ })).toHaveAttribute('aria-selected', 'true');
   await expect(status(card)).toHaveText('In progress');
@@ -118,7 +118,7 @@ return { increment: () => ++count, decrement: () => --count, reset: () => (count
 
 test('fix: a failing test shows what it expected and what it got', async ({ page }) => {
   const card = (await openPractice(page)).nth(2);
-  await card.getByRole('button', { name: /^▶ Run/ }).click();
+  await card.getByRole('button', { name: /^Run/ }).click();
   await expect(card.locator('.summary')).toHaveText('1 of 3 tests pass');
   const detail = card.locator('.test.fail .test-detail').first();
   await expect(detail).toContainText('Expected 1');

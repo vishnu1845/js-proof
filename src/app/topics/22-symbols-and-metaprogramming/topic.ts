@@ -23,9 +23,8 @@ export const symbolsAndMetaprogrammingTopic: Topic = {
     {
       slug: 'proxy-use-cases',
       title: 'Validation, defaults, negative indexes, logging',
-      es: 'es2015',
     },
-    { slug: 'reactivity-with-proxy', title: 'Build tiny reactivity with Proxy', es: 'es2015' },
+    { slug: 'reactivity-with-proxy', title: 'Build tiny reactivity with Proxy' },
   ],
   content: () => import('./lessons'),
 };

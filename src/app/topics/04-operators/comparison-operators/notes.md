@@ -1,6 +1,8 @@
 ## Definition
 
-`<`, `>`, `<=` and `>=` compare two values and give `true` or `false`. Two **strings** are compared character by character by their UTF-16 code units (not alphabetically as people expect); in every other case both sides are converted to **numbers** first. Equality (`==`, `===`, `!=`, `!==`) has its own rules, covered in Topic 05.
+**Comparison operators** (`<`, `>`, `<=`, `>=`) compare two values and give `true` or `false`.
+
+Two **strings** are compared character by character by their UTF-16 code units (not alphabetically as people expect); in every other case both sides are converted to **numbers** first. Equality (`==`, `===`, `!=`, `!==`) has its own rules, covered in Topic 05.
 
 ## Example
 

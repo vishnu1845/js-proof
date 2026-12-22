@@ -1,6 +1,8 @@
 ## Definition
 
-`fn.bind(thisArg, ...presetArgs)` **doesn't call** `fn`. It returns a new **[[bound-function|bound function]]** that, whenever it's called, calls `fn` with `this` fixed to `thisArg` and `presetArgs` placed before any new arguments. The binding is permanent: only `new` can override it.
+**`bind`** doesn't run the function: it returns a new one with `this` fixed.
+
+It can also fix the first arguments. The binding is permanent: only `new` can override it.
 
 ## Example
 

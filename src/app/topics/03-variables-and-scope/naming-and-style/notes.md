@@ -1,6 +1,8 @@
 ## Definition
 
-A variable name must start with a letter, `_` or `$`, and can then contain letters, digits, `_` and `$`. Names are **case-sensitive**, and reserved words like `let`, `class` or `return` can't be used. Beyond the rules, good names follow conventions: **camelCase** for variables and functions, **PascalCase** for classes, **UPPER_SNAKE_CASE** for fixed configuration, and names that say what the value **is**.
+A name starts with a letter, `_` or `$`, can't be a keyword, and is case-sensitive.
+
+After the first character, digits are allowed too. Good names also follow conventions: **camelCase** for variables and functions, **PascalCase** for classes, **UPPER_SNAKE_CASE** for fixed configuration, and names that say what the value is.
 
 ## Example
 

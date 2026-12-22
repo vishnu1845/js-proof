@@ -1,6 +1,8 @@
 ## Definition
 
-**`flat(depth = 1)`** (ES2019) returns a new array with nested arrays **merged into it**, up to `depth` levels (`Infinity` for all). **`flatMap(fn)`** (ES2019) maps every item with `fn` and then flattens the result **one level**: it's `map(fn).flat()` in a single, faster pass. Because `fn` can return an array of any length, `flatMap` can turn one item into **zero, one or many** items.
+**`flat`** opens nested arrays. **`flatMap`** does `map` and then opens one level.
+
+`flat()` opens one level by default, `flat(Infinity)` opens all of them. Both return a new array.
 
 ## Example
 

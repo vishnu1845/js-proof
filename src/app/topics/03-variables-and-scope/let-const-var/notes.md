@@ -1,6 +1,8 @@
 ## Definition
 
-A **variable** is a name for a value. JavaScript has three ways to declare one. **`const`** (ES2015) can't be reassigned. **`let`** (ES2015) can be reassigned. Both live only inside the block `{ }` where they're declared. **`var`** is the old way (before ES2015): it can be reassigned and redeclared, and it ignores blocks, belonging to the whole function instead. Use `const` by default, `let` when the value must change, and avoid `var`.
+**`const`** can't be reassigned, **`let`** can, and both are block scoped. **`var`** is function scoped and is the old way.
+
+Use `const` by default, `let` when the value must change, and avoid `var`.
 
 ## Example
 
@@ -24,6 +26,8 @@ TypeError
 ```
 
 ## How it works
+
+`let` and `const` came with ES2015. `var` can also be declared twice with the same name, which hides mistakes.
 
 The three keywords differ in four ways:
 

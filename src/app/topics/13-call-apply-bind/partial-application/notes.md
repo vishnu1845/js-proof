@@ -1,6 +1,8 @@
 ## Definition
 
-**Partial application** means fixing some of a function's arguments now and getting back a new function that takes the rest later. `bind` does it with its extra arguments: `const double = multiply.bind(null, 2)`. The first argument to `bind` is still `this`, so pass `null` when the function doesn't use `this`.
+**Partial application** means fixing some arguments now and passing the rest later.
+
+`bind` does it with its extra arguments: `const double = multiply.bind(null, 2)`. The first argument to `bind` is still `this`, so pass `null` when the function doesn't use `this`.
 
 ## Example
 

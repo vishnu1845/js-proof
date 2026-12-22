@@ -1,6 +1,8 @@
 ## Definition
 
-A **microtask** is a small callback that must run **as soon as the current code finishes**, before the [[event-loop|event loop]] moves on to the next task or renders. Promise callbacks (`then`, `catch`, `finally`, the code after `await`), `queueMicrotask(fn)` and `MutationObserver` callbacks are microtasks. Whenever the [[call-stack|call stack]] empties, the engine runs **every** queued microtask, including ones added along the way, before anything else.
+A **microtask** runs right after the current code, before the next task. Promise callbacks are microtasks.
+
+The code after `await` and `queueMicrotask(fn)` are microtasks too. The engine runs **all** of them, including new ones added along the way, before anything else.
 
 ## Example
 

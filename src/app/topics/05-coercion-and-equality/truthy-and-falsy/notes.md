@@ -1,6 +1,8 @@
 ## Definition
 
-When a value is used as a condition, it's converted to a boolean. Exactly **8** values become `false`: `false`, `0`, `-0`, `0n`, `''` (the empty string), `null`, `undefined` and `NaN`. These are the **falsy** values. Every other value is **truthy**, including `'0'`, `'false'`, `[]`, `{}` and every function.
+A **falsy** value acts like `false` in a condition. All other values are **truthy**.
+
+There are 8 falsy values: `false`, `0`, `-0`, `0n`, `''` (the empty string), `null`, `undefined` and `NaN`. So `'0'`, `'false'`, `[]`, `{}` and every function are truthy.
 
 ## Example
 

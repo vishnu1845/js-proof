@@ -1,6 +1,8 @@
 ## Definition
 
-Two questions decide which APIs "see" a property: is it **own** (stored on the object) or **inherited** (found on the [[prototype-chain|prototype chain]]), and is it **[[enumerable|enumerable]]** or not? A third detail matters too: is the key a **string or a [[symbol|symbol]]**? Each key-listing API picks a different combination, which is why `for...in`, `Object.keys`, spread and `Reflect.ownKeys` can give different answers for the same object.
+An **own** property is on the object itself. An **[[enumerable|enumerable]]** property shows up in `for...in` and `Object.keys`.
+
+`for...in` also shows inherited properties, `Object.keys` and spread only own ones. That's why they can give different answers.
 
 ## Example
 
@@ -34,6 +36,8 @@ true false false
 ```
 
 ## How it works
+
+A third detail matters too: is the key a **string or a [[symbol|symbol]]**? Each API, also `Reflect.ownKeys`, picks a different combination.
 
 | API                                  | Own | Inherited      | Non-enumerable | Symbols      |
 | ------------------------------------ | --- | -------------- | -------------- | ------------ |

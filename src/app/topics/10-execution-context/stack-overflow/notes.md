@@ -1,6 +1,8 @@
 ## Definition
 
-The [[call-stack|call stack]] has a size limit. A **stack overflow** happens when too many calls are nested without returning, usually because a recursive function never reaches its stopping point (its **base case**). The engine then throws an error instead of crashing: a `RangeError` ("Maximum call stack size exceeded") in Chrome, Edge and Safari, and an `InternalError` ("too much recursion") in Firefox.
+A **stack overflow** happens when too many calls wait for each other, usually because a recursion never stops.
+
+The engine then throws an error instead of crashing: a `RangeError` ("Maximum [[call-stack|call stack]] size exceeded") in Chrome, Edge and Safari, and an `InternalError` ("too much recursion") in Firefox.
 
 ## Example
 

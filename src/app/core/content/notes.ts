@@ -178,9 +178,33 @@ const markdown = new Marked({
   ],
 });
 
+/** What "Topic 11" in the notes points at. `url` is null while the topic isn't built yet. */
+export interface TopicTarget {
+  title: string;
+  url: string | null;
+}
+
+// "Topic 11" in text. Code and links are matched first, so they stay as they are.
+const TOPIC_MENTION = /<(a|code|pre)\b[\s\S]*?<\/\1>|\bTopic (\d{2})\b/g;
+
+/** Turns "Topic 11" into a link to that topic, with its title as the tooltip. */
+function linkTopics(html: string, topicOf: (number: number) => TopicTarget | undefined): string {
+  return html.replace(TOPIC_MENTION, (match: string, _tag: string, number?: string) => {
+    const topic = number ? topicOf(Number(number)) : undefined;
+    if (!topic) return match;
+    const title = topic.title.replaceAll('&', '&amp;');
+    return topic.url
+      ? `<a href="${topic.url}" title="${title}">${match}</a>`
+      : `<span title="${title} (coming soon)">${match}</span>`;
+  });
+}
+
 /** Markdown → HTML. Angular still sanitizes the result when it is bound to [innerHTML]. */
-export function renderMarkdown(source: string): string {
-  const html = markdown.parse(source, { async: false });
+export function renderMarkdown(
+  source: string,
+  topicOf: (number: number) => TopicTarget | undefined = () => undefined,
+): string {
+  const html = linkTopics(markdown.parse(source, { async: false }), topicOf);
 
   // Wide tables scroll inside their own box on phones (.table-wrap is a global utility).
   // HTML comments (the notes' "prettier-ignore" lines) go: Angular's sanitizer would strip them

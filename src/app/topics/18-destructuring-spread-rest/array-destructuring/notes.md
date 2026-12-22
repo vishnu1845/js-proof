@@ -1,6 +1,8 @@
 ## Definition
 
-**Array destructuring** (ES2015) unpacks values **by position** into variables: `const [first, second] = list`. You can **skip** positions with empty commas, give **defaults** with `=`, and collect the rest with `...rest`. It works on **any iterable**, not just arrays: strings, Sets, Maps, generators.
+**Array destructuring** takes values out by position: `const [first, second] = list`.
+
+You can **skip** positions with empty commas, give **defaults** with `=`, and collect the rest with `...rest`. It works on **any iterable**, not just arrays: strings, Sets, Maps, generators.
 
 ## Example
 

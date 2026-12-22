@@ -1,6 +1,8 @@
 ## Definition
 
-**Classes** follow the same `this` rules, with two differences: a class body is always [[strict-mode|strict mode]], and a class must be called with `new`. A method like `intro()` lives on the prototype and gets `this` from its call, so it can be lost. **Event handlers** written as regular functions get `this` = the element the listener is on (`event.currentTarget`); arrow handlers use the outer `this`.
+In a **class method**, `this` is the instance it's called on. In a normal **event handler**, it is the element that has the listener.
+
+A method that you pass as a callback loses its `this`. An arrow function uses the outer `this`.
 
 ## Example
 
@@ -38,6 +40,8 @@ I am Itachi
 ```
 
 ## How it works
+
+A class body is always [[strict-mode|strict mode]], and a class must be called with `new`. A method like `intro()` lives on the prototype and gets `this` from its call. In a handler, `this` is the same as `event.currentTarget`.
 
 **Classes.** Methods written in the class body (`intro() {}`) go on `Ninja.prototype`, shared by all instances. Called as `itachi.intro()`, `this` is `itachi`. Taken out, it's a plain call in strict code: `this` is `undefined`, and `this.name` throws.
 

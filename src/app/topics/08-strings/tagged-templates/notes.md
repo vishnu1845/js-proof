@@ -1,6 +1,8 @@
 ## Definition
 
-A **tagged template** is a function call written as ``tag`text ${value} text` ``. Instead of building a string, JavaScript calls `tag(strings, ...values)`: `strings` is an array of the literal text parts, and `values` are the evaluated `${}` expressions. The function can return anything. **`String.raw`** is a built-in tag that returns the text with backslashes kept as typed.
+A **tagged template** calls your function with the text parts and the values of a template literal.
+
+You write it as ``tag`text ${value}` ``, and the function can return anything. `String.raw` is a built-in tag that keeps backslashes as typed.
 
 ## Example
 

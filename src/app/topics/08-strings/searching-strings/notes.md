@@ -1,6 +1,8 @@
 ## Definition
 
-To **find text inside a string**: `includes(text)` (ES2015) answers yes or no, `startsWith(text)` and `endsWith(text)` (ES2015) check the edges, and `indexOf(text)` / `lastIndexOf(text)` return the **position** of the first or last match, or `-1` when there's none. All of them are **case-sensitive**. For patterns, use `search`, `match` and regular expressions (Topic 28).
+**`includes`** tells you if a text is inside. **`indexOf`** tells you where, or gives `-1`.
+
+`startsWith` and `endsWith` check the edges, and `lastIndexOf` gives the last position. All of them are case-sensitive. For patterns, use regular expressions (Topic 29).
 
 ## Example
 

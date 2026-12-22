@@ -1,6 +1,8 @@
 ## Definition
 
-Object properties have a **defined order**, and every built-in that lists keys (`Object.keys`, `Object.entries`, `for...in`, `JSON.stringify`, spread) follows it: first **integer-like keys** (`'0'`, `'2'`, `'10'`) in **ascending numeric** order, then **other string keys** in the order they were **added**, then **[[symbol|symbol]] keys** in the order they were added (only `Reflect.ownKeys` and `Object.getOwnPropertySymbols` show those).
+Number-like keys come first, from small to big. Then the other keys, in the order they were **added**.
+
+Symbol keys come last. `Object.keys`, `for...in`, `JSON.stringify` and spread all follow this order.
 
 ## Example
 

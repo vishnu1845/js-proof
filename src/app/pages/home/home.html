@@ -5,15 +5,15 @@
       <span class="hero-proof">proven.</span>
     </h1>
     <p class="hero-text">
-      The whole language in 52 topics, from your first variable to the event loop. Every example
-      runs live in your browser, and every lesson ends with practice: you write real code, run the
-      tests, and get hints when you're stuck.
+      Learn it, run it, watch it think. {{ catalog.topics.length }} topics with live examples,
+      {{ questionCount }} interview questions and {{ problemCount }} coding problems. All in your
+      browser, all free.
     </p>
     <div class="hero-actions">
       @if (startUrl(); as url) {
         <a class="btn btn-primary" [routerLink]="url">{{ startLabel() }}</a>
       }
-      <a class="btn" routerLink="/about">How this site is built</a>
+      <a class="btn" routerLink="/interview">Prepare for an interview</a>
     </div>
     <p class="hero-status">
       @if (catalog.lessonPath.length) {
@@ -47,6 +47,35 @@
       </p>
     </details>
   </figure>
+</section>
+
+<!-- THREE WAYS IN -->
+<section class="ways" aria-label="Three ways to use this site">
+  @for (way of ways; track way.url) {
+    <a class="way" [routerLink]="way.url">
+      <ng-icon [name]="way.icon" aria-hidden="true" />
+      <strong>{{ way.title }}</strong>
+      <span>{{ way.text }}</span>
+    </a>
+  }
+</section>
+
+<!-- WATCH IT RUN: the real player, loaded only when it scrolls into view -->
+<section class="demo" aria-labelledby="demo-title">
+  <div class="map-head">
+    <h2 id="demo-title">See what the code is thinking</h2>
+    <p class="map-hint">
+      This is bubble sort, really running in your browser. Press Next, or change the numbers. The
+      examples and solutions on this site have a Step button that does the same.
+    </p>
+  </div>
+  @defer (on viewport) {
+    <app-step-through class="player" [code]="demo.code" [call]="demo.call" />
+  } @placeholder {
+    <div class="code-surface player">
+      <pre><code>{{ demo.code }}</code></pre>
+    </div>
+  }
 </section>
 
 <section class="map" aria-labelledby="map-title">

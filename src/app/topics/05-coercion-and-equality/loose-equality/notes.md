@@ -1,6 +1,8 @@
 ## Definition
 
-`==` (loose equality) compares two values **after** converting them to a common type, using a fixed algorithm from the spec (IsLooselyEqual). If both values already have the same type, it acts exactly like `===`. If not, it follows a short list of steps, nearly all of which end in **comparing numbers**.
+**`==`** converts the types if they are different, and then compares.
+
+If both values already have the same type, it acts exactly like `===`. If not, it follows a short list of steps, nearly all of which end in **comparing numbers**.
 
 ## Example
 

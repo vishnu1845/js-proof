@@ -1,6 +1,8 @@
 ## Definition
 
-**Method borrowing** means calling one object's method on a different object with `call` or `apply`, without copying it over. It works because many built-in methods are **generic**: `Array.prototype` methods only need `this` to have a `length` and numbered properties, so they run on any **array-like** object: `arguments`, strings, DOM lists, or plain objects shaped like arrays.
+**Method borrowing** means using a method of one object on another object, with `call` or `apply`.
+
+It works because many built-in methods are **generic**: `Array.prototype` methods only need `this` to have a `length` and numbered properties, so they run on any **array-like** object: `arguments`, strings, DOM lists, or plain objects shaped like arrays.
 
 ## Example
 

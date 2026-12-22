@@ -1,6 +1,8 @@
 ## Definition
 
-JavaScript has **one** number type for integers and decimals alike: a **64-bit floating-point** number in the **IEEE 754** "double" format, the same as `double` in C or Java. Each number is stored as 1 sign bit, 11 exponent bits and 52 fraction bits: roughly 15–17 significant decimal digits, at any scale from tiny to huge. (`BigInt`, lesson 8, is a separate type for big whole numbers.)
+A JavaScript `number` is a **64-bit floating-point** number, exact to about 15–17 digits.
+
+It is used for whole numbers and for decimals. The format is called **IEEE 754** "double".
 
 ## Example
 
@@ -19,6 +21,8 @@ true false
 ```
 
 ## How it works
+
+It is the same format as `double` in C or Java. Each number is stored as 1 sign bit, 11 exponent bits and 52 fraction bits. (`BigInt`, lesson 8, is a separate type for big whole numbers.)
 
 A double works like scientific notation in base 2: `sign × 1.fraction × 2^exponent`. That design gives a huge **range** (`Number.MAX_VALUE` is about 1.8 × 10³⁰⁸, the smallest positive number is 5 × 10⁻³²⁴) with a fixed amount of **precision** (52 fraction bits).
 

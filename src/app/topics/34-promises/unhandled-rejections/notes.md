@@ -1,6 +1,8 @@
 ## Definition
 
-An **unhandled rejection** is a [[promise|promise]] that rejects with **no rejection handler** attached by the time the current [[microtask|microtasks]] finish. Browsers then fire an `unhandledrejection` event and log "Uncaught (in promise)" in the console; Node.js (since version 15) **crashes the process** by default. It almost always means an error was silently lost.
+An **unhandled rejection** is a [[promise|promise]] that failed and nobody caught the error.
+
+Browsers then fire an `unhandledrejection` event and log "Uncaught (in promise)" in the console; Node.js (since version 15) **crashes the process** by default.
 
 ## Example
 

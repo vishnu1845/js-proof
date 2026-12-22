@@ -1,6 +1,8 @@
 ## Definition
 
-A **pure function** (1) always returns the **same output for the same input**, and (2) has **no side effects**: it doesn't change anything outside itself (variables, arguments, the DOM, storage, the network) and doesn't read anything that can change (the time, random numbers, global state). An **impure** function breaks either rule.
+A **pure function** depends only on its inputs and has no side effects.
+
+Same input, same output, and nothing outside is changed: no variables, no DOM, no network. An **impure** function breaks one of these rules.
 
 ## Example
 

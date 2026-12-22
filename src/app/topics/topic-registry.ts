@@ -49,7 +49,7 @@ import { securityTopic } from './47-security/topic';
 import { whatsNewTopic } from './48-whats-new/topic';
 import { outputPuzzlesTopic } from './49-output-puzzles/topic';
 import { polyfillsTopic } from './50-polyfills/topic';
-import { machineCodingTopic } from './51-machine-coding/topic';
+import { problemPatternsTopic } from './51-problem-patterns/topic';
 import { designPatternsTopic } from './52-design-patterns/topic';
 
 /** All 52 topics, in learning order. Routes, sidebar, search and prev/next come from this list. */
@@ -104,6 +104,6 @@ export const TOPICS: readonly Topic[] = [
   whatsNewTopic,
   outputPuzzlesTopic,
   polyfillsTopic,
-  machineCodingTopic,
+  problemPatternsTopic,
   designPatternsTopic,
 ];

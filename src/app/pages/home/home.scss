@@ -105,6 +105,54 @@
   }
 }
 
+// THREE WAYS IN
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.way {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+
+  ng-icon {
+    color: var(--accent);
+    font-size: 1.35rem;
+  }
+
+  strong {
+    color: var(--text);
+    font-size: var(--fs-md);
+  }
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+// THE PLAYER
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.player {
+  min-height: 22rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
 // THE SYLLABUS: 52 rows in learning order, grouped by part, in two columns on wide screens
 .map {
   display: grid;

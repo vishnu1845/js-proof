@@ -29,6 +29,14 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/glossary/glossary-term'),
       },
       {
+        path: 'interview',
+        loadChildren: () => import('./pages/interview/interview-routes'),
+      },
+      {
+        path: 'problems',
+        loadChildren: () => import('./pages/problems/problems-routes'),
+      },
+      {
         path: 'playground',
         title: 'JavaScript Playground',
         data: {

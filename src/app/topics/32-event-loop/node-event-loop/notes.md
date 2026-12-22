@@ -1,6 +1,8 @@
 ## Definition
 
-Node.js runs JavaScript with the same rules (one thread, run to completion, promises are [[microtask|microtasks]]), but its [[event-loop|event loop]], built on the **libuv** library, works in **phases**: timers, pending callbacks, poll (I/O), check (`setImmediate`), close callbacks. Node also has two extra queues that run before everything else: **`process.nextTick`** callbacks, then promise microtasks.
+The **Node.js [[event-loop|event loop]]** works in phases: timers, I/O, `setImmediate` and a few more.
+
+Node also has two extra queues that run before everything else: **`process.nextTick`** callbacks, then promise [[microtask|microtasks]].
 
 ## Example
 

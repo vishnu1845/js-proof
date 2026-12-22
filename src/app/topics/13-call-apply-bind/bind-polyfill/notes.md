@@ -1,6 +1,8 @@
 ## Definition
 
-Writing your own `bind` is a classic interview task that checks whether you really understand `this`, [[closure|closures]] and `new`. A simple version returns a function that calls the original with `apply`. A **complete** one also handles **`new`**: when the [[bound-function|bound function]] is used as a constructor, the bound `this` must be ignored and a real instance of the original function created.
+Your own **`bind`** returns a function that calls the original one with `apply` and the saved `this`.
+
+A **complete** one also handles **`new`**: when the [[bound-function|bound function]] is used as a constructor, the bound `this` must be ignored and a real instance of the original function created.
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-**Parameters** are the names in a function's definition (`function greet(name)`); **arguments** are the values passed in a call (`greet('Hinata')`). Each parameter is a local variable set to the matching argument. Missing arguments make their parameters `undefined`, extra arguments are ignored, and **`return`** ends the function and gives back a value (`undefined` if there's none).
+**Parameters** are the names in the definition. **Arguments** are the values you pass in the call.
+
+Missing arguments make their parameters `undefined`, extra arguments are ignored, and **`return`** ends the function and gives back a value (`undefined` if there's none).
 
 ## Example
 
@@ -51,7 +53,7 @@ console.log(lee, lvl);
 
 **`return`** stops the function at once. Watch out for automatic semicolon insertion: a line break right after `return` ends the statement, so `return` + new line + `{ … }` returns `undefined`. Keep the value (or its opening bracket) on the same line as `return`.
 
-A function returns **one** value; to return several, return an array or object and destructure it (Topic 15).
+A function returns **one** value; to return several, return an array or object and destructure it (Topic 18).
 
 ## Key points
 

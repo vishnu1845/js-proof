@@ -1,6 +1,8 @@
 ## Definition
 
-**`new` binding** is the rule for `new Fn(...)`. The engine creates a **brand-new empty object**, links it to `Fn.prototype`, and calls `Fn` with `this` = that new object. Unless `Fn` returns an object of its own, `new` returns the new object. Functions used this way are called **constructor functions**; classes (ES2015) work the same way underneath.
+With **`new`**, `this` is the new object that is being created.
+
+The engine creates a **brand-new empty object**, links it to `Fn.prototype`, and calls `Fn` with `this` = that new object. Unless `Fn` returns an object of its own, `new` returns the new object.
 
 ## Example
 

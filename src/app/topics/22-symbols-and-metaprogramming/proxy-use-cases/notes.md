@@ -1,6 +1,8 @@
 ## Definition
 
-Most real [[proxy|Proxy]] uses follow a handful of patterns: **validation** (reject bad writes in `set`), **defaults** (return a fallback for missing keys in `get`), **negative indexes** and other key translations, **logging and tracing** (record operations, then forward them), **read-only views** (refuse every write), and **hiding** internal keys (`has`, `ownKeys`, `get`). Each one is a small handler that does its extra work and then forwards to the target with `Reflect`.
+We use a **[[proxy|Proxy]]** for validation, default values, logging and read-only objects.
+
+Each is a small handler that does its extra work and then forwards to the target with `Reflect`.
 
 ## Example
 
@@ -38,6 +40,8 @@ invalid age: old
 ```
 
 ## How it works
+
+Validation rejects bad writes in `set`. Defaults return a fallback for missing keys in `get`. Logging records operations, then forwards them. A read-only view refuses every write. Hiding internal keys needs `has`, `ownKeys` and `get`.
 
 **Defaults for missing keys** (like Python's `defaultdict`):
 

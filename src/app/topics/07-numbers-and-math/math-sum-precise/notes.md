@@ -1,6 +1,8 @@
 ## Definition
 
-**`Math.sumPrecise(numbers)`** (ES2026) adds up an iterable of numbers and returns the **correctly rounded** sum: as if every number were added with unlimited precision and rounded only once at the end. A normal `+` loop rounds after every step, so errors pile up, and big numbers can "swallow" small ones.
+**`Math.sumPrecise()`** adds many numbers and rounds only once, at the end.
+
+It came with ES2026. A normal `+` loop rounds after **every** step, so errors pile up, and big numbers can "swallow" small ones.
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-JavaScript is **dynamically typed**: a variable is just a name for a value, and any variable can hold any type of value at any time. The **value** has the type, not the variable. Types are checked while the code runs, and when an operator gets the "wrong" type, JavaScript usually converts the value instead of stopping.
+JavaScript is **dynamically typed**: types are set at run time, and a variable can hold any type of value.
+
+The **value** has the type, not the variable. Types are checked while the code runs, and when an operator gets the "wrong" type, JavaScript usually converts the value instead of stopping.
 
 ## Example
 

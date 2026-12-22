@@ -1,6 +1,8 @@
 ## Definition
 
-Every object has a hidden internal link, written **`[[Prototype]]`** in the spec, to another object (or to `null`). That other object is its **prototype**. When you read a property the object doesn't have, JavaScript looks for it on the prototype instead. This is how objects share methods: JavaScript **inherits by linking, not by copying**.
+Every object has a hidden link to another object, its **prototype**, where JavaScript looks for missing properties.
+
+This is how objects share methods: JavaScript inherits by **linking**, not by copying. The spec writes the link as `[[Prototype]]`, and it can be `null`.
 
 ## Example
 

@@ -46,7 +46,7 @@ let md = `# JSProof syllabus
 2. **Remaining heroes:** ${HEROES.filter((id) => !LAUNCH.includes(id))
   .map((id) => `${pad(id)} ${TOPICS[id - 1].title}`)
   .join(' · ')}
-3. **Then the rest in syllabus order.** Full order: ${BUILD_ORDER.map(pad).join(', ')}
+3. **Then topics 04 to 23, what interviews ask most (24, 25, 35, 36, 33, 31, 38, 41), and the rest.** Full order: ${BUILD_ORDER.map(pad).join(', ')}
 
 ## Overview
 

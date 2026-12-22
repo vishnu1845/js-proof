@@ -1,6 +1,8 @@
 ## Definition
 
-`Math.round`, `Math.floor`, `Math.ceil` and `Math.trunc` round to **whole numbers** (returning numbers). `num.toFixed(digits)` rounds to a number of decimals but returns a **string** for display. **`Intl.NumberFormat`** formats numbers for people: thousands separators, currencies, percentages and compact forms, following the rules of a locale such as `'en-IN'`.
+**`Math.round`** and its family return numbers. **`toFixed`** returns a string. **`Intl.NumberFormat`** formats numbers for people.
+
+`Math.round`, `Math.floor`, `Math.ceil` and `Math.trunc` round to whole numbers. `Intl.NumberFormat` adds thousands separators, currencies and percentages by the rules of a locale, such as `'en-IN'`.
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-Three ways to turn text into a number behave differently. **`Number(text)`** (or unary `+text`) converts the **whole** string and gives `NaN` if any part isn't numeric. **`parseInt(text, radix)`** reads an **integer** from the start of the string and stops at the first invalid character. **`parseFloat(text)`** does the same for a decimal number. Always pass the **radix** (usually `10`) to `parseInt`.
+**`Number()`** converts the whole text. **`parseInt()`** and **`parseFloat()`** read a number from the start and stop at the first wrong character.
+
+`Number('12px')` is `NaN`, but `parseInt('12px', 10)` is `12`. Always pass the radix (usually `10`) to `parseInt`.
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-`this` is a special value that every regular function gets **when it is called**. It is not fixed by where the function is written, but by **how it is called**: the same function can see a different `this` on every call. (Arrow functions are the exception: they don't get their own `this` at all, see lesson 7.)
+**`this`** depends on how a function is called, not where it is written.
+
+The same function can get a different `this` on every call. Arrow functions are the exception: they have no `this` of their own (lesson 7).
 
 ## Example
 

@@ -77,6 +77,10 @@ export class Catalog {
 
 // SITE PAGES: found by search too, so "terms" or "github" leads somewhere
 const SITE_PAGES = [
+  { label: 'Interview questions', url: '/interview', keywords: 'prepare job questions answers' },
+  { label: 'Mock interview', url: '/interview/mock', keywords: 'practice round timer' },
+  { label: 'Interview cheat sheet', url: '/interview/cheat-sheet', keywords: 'revision summary' },
+  { label: 'Coding problems', url: '/problems', keywords: 'logic dsa algorithms patterns solve' },
   { label: 'Playground', url: '/playground', keywords: 'editor run code console repl sandbox' },
   { label: 'Glossary', url: '/glossary', keywords: 'terms dictionary' },
   { label: 'About this project', url: '/about', keywords: 'github author' },

@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { afterNextRender, Component, effect, inject, PLATFORM_ID, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
+import { NgIcon } from '@ng-icons/core';
 import { BrowserStorage } from '@core/platform/browser-storage';
 import { ConsoleView } from '@practice/console-view/console-view';
 import { CodeEditor } from '@practice/editor/code-editor';
@@ -9,6 +10,7 @@ import { injectEngine } from '@practice/engine';
 import type { LogLine, RunEnv, RunMode, RunResult } from '@practice/runner/run-code';
 import { RunnerService } from '@practice/runner/runner-service';
 import { fromFragment, toFragment } from '@practice/share';
+import { StepThrough } from '@practice/step-through/step-through';
 
 const DRAFT_KEY = 'jsp-playground';
 
@@ -25,7 +27,7 @@ console.table(heroes.map((name, i) => ({ name, rank: i + 1 })));
  * puts the code in the link (#code=…, compressed): nothing is stored on a server.
  */
 @Component({
-  imports: [CodeEditor, ConsoleView],
+  imports: [CodeEditor, ConsoleView, NgIcon, StepThrough],
   selector: 'app-playground',
   styleUrl: './playground.scss',
   templateUrl: './playground.html',
@@ -40,6 +42,7 @@ export default class Playground {
   protected readonly code = signal(STARTER);
   protected readonly mode = signal<RunMode>('module');
   protected readonly env = signal<RunEnv>('worker');
+  protected readonly stepping = signal(false);
   protected readonly running = signal(false);
   protected readonly logs = signal<readonly LogLine[]>([]);
   protected readonly result = signal<RunResult | null>(null);
@@ -81,6 +84,7 @@ export default class Playground {
 
   protected async run(): Promise<void> {
     if (this.running()) return;
+    this.stepping.set(false);
     this.running.set(true);
     this.logs.set([]);
     this.result.set(null);

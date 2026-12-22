@@ -1,0 +1,81 @@
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a routerLink="/interview">Interview</a>
+  <ng-icon name="lucideChevronRight" aria-hidden="true" />
+  <span>Mock round</span>
+</nav>
+
+@if (finished()) {
+  <!-- RESULT -->
+  <section class="card">
+    <h1>You knew {{ known() }} of {{ count }}</h1>
+    <ul class="result">
+      @for (item of round(); track item.slug) {
+        <li>
+          <ng-icon
+            [class.is-yes]="ratings()[item.slug] === 'yes'"
+            [name]="ratings()[item.slug] === 'yes' ? 'lucideCircleCheck' : 'lucideRotateCcw'"
+            [attr.aria-label]="ratings()[item.slug] === 'yes' ? 'Knew it' : 'Review again'"
+          />
+          <a [routerLink]="['/interview', item.slug]">{{ item.question }}</a>
+        </li>
+      }
+    </ul>
+    <p>
+      Now the coding part. Talk while you type:
+      <strong>{{ problem().title }}</strong>
+      .
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" [routerLink]="['/problems', problem().slug]">Open the problem</a>
+      <button type="button" (click)="start()">New round</button>
+    </div>
+  </section>
+} @else if (current(); as question) {
+  <!-- QUESTION -->
+  <header class="status">
+    <span>Question {{ index() + 1 }} of {{ count }}</span>
+    <span class="clock" [class.is-long]="seconds() > 120">
+      <ng-icon name="lucideTimer" aria-hidden="true" />
+      {{ clock() }}
+    </span>
+  </header>
+  <section class="card">
+    <h1>{{ question.question }}</h1>
+    @if (!open()) {
+      <p>Say it out loud. Two minutes is plenty. Then check yourself.</p>
+      <div class="actions">
+        <button class="btn-primary" type="button" (click)="reveal()">Show the answer</button>
+      </div>
+    }
+  </section>
+  @if (open()) {
+    @if (answer.value(); as answer) {
+      <app-answer [info]="question" [answer]="answer" />
+    } @else if (answer.error()) {
+      <p>The answer didn't load. Check your connection.</p>
+    }
+    <app-rating [slug]="question.slug" (rated)="rate(question.slug, $event)" />
+    <div class="actions">
+      <button
+        class="btn-primary"
+        type="button"
+        [disabled]="!ratings()[question.slug]"
+        (click)="next()"
+      >
+        {{ index() + 1 === count ? 'Finish' : 'Next question' }}
+      </button>
+    </div>
+  }
+} @else {
+  <!-- START -->
+  <section class="card">
+    <h1>Mock round</h1>
+    <p>
+      {{ count }} questions and one coding problem, about 15 minutes. Questions you missed come
+      first. Answer out loud: knowing it and saying it are two different skills.
+    </p>
+    <div class="actions">
+      <button class="btn-primary" type="button" (click)="start()">Start the round</button>
+    </div>
+  </section>
+}

@@ -2,11 +2,28 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { ProgressStore } from '@core/progress/progress-store';
+import { QUESTIONS } from '@interview/question-list';
+import { StepThrough } from '@practice/step-through/step-through';
+import { PROBLEMS } from '@problems/problem-list';
 import { Catalog, isLive, topicNumber } from '@topics/catalog';
 
-/** Home: a short pitch with a "predict the output" taste, and the full 52-topic map. */
+const DEMO = {
+  code: `function sort(numbers) {
+  for (let end = numbers.length - 1; end > 0; end--) {
+    for (let i = 0; i < end; i++) {
+      if (numbers[i] > numbers[i + 1]) {
+        [numbers[i], numbers[i + 1]] = [numbers[i + 1], numbers[i]];
+      }
+    }
+  }
+  return numbers;
+}`,
+  call: 'sort([5, 2, 9, 1])',
+};
+
+/** Home: the pitch, three ways in, the step-through player, and the full 52-topic map. */
 @Component({
-  imports: [RouterLink, NgIcon],
+  imports: [RouterLink, NgIcon, StepThrough],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
@@ -14,6 +31,30 @@ import { Catalog, isLive, topicNumber } from '@topics/catalog';
 export default class Home {
   protected readonly catalog = inject(Catalog);
   protected readonly progress = inject(ProgressStore);
+
+  protected readonly questionCount = QUESTIONS.length;
+  protected readonly problemCount = PROBLEMS.length;
+  protected readonly demo = DEMO;
+  protected readonly ways = [
+    {
+      url: this.catalog.lessonPath[0]?.url ?? '/',
+      icon: 'lucideBookOpen',
+      title: 'Learn the language',
+      text: 'Topic by topic, from the first variable to the event loop. Every example runs.',
+    },
+    {
+      url: '/interview',
+      icon: 'lucideMessagesSquare',
+      title: `Prepare in ${QUESTIONS.length} questions`,
+      text: 'Answer out loud, compare, rate yourself. What you missed comes back.',
+    },
+    {
+      url: '/problems',
+      icon: 'lucidePuzzle',
+      title: `Solve ${PROBLEMS.length} problems`,
+      text: 'Fewer, but each teaches a pattern. Then watch the solution run.',
+    },
+  ];
 
   protected readonly topicNumber = topicNumber;
   protected readonly isLive = isLive;

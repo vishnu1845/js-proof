@@ -1,6 +1,8 @@
 ## Definition
 
-A **class** (ES2015) is a template for creating objects that share the same structure and methods. Under the hood it's built on the same machinery as [[constructor-function|constructor functions]] and prototypes (Topic 20): a class **is a function**, and its methods live on `ClassName.prototype`. That's why people call it "syntactic sugar", but it's **mostly** sugar: classes add real rules and features that functions don't have (lesson 11).
+A **class** is a blueprint for creating objects with the same properties and methods.
+
+Under the hood it uses [[constructor-function|constructor functions]] and prototypes (Topic 20): a class **is a function**, and its methods live on `ClassName.prototype`.
 
 ## Example
 
@@ -30,6 +32,8 @@ false ['constructor', 'introduce']
 ```
 
 ## How it works
+
+That's why people call it "syntactic sugar", but it's **mostly** sugar: classes add real rules and features that functions don't have (lesson 11).
 
 `new Pirate('Luffy', …)` does what `new` always does: it creates an object whose prototype is `Pirate.prototype`, runs the `constructor` with `this` set to it, and returns it. Data set with `this.x = …` becomes **own** properties of each instance; methods are stored **once** on the prototype and found through the [[prototype-chain|prototype chain]].
 

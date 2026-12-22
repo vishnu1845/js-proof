@@ -1,6 +1,8 @@
 ## Definition
 
-A **[[symbol|symbol]]** (ES2015) is a [[primitive|primitive]] value that is **guaranteed unique**: every `Symbol()` call creates a new one, even with the same description. Symbols are mainly used as **property keys** that can't collide with any other key and that stay out of normal key listings. `Symbol.for(key)` is the exception: it returns a **shared** symbol from a global registry, the same one everywhere for the same key.
+Two **symbols** are never equal, even with the same description. That makes them safe property keys.
+
+The exception is `Symbol.for(key)`: it gives the same shared [[symbol|symbol]] for the same key.
 
 ## Example
 
@@ -26,6 +28,8 @@ true scout
 ```
 
 ## How it works
+
+Two symbols are different even with the same description, and symbol keys stay out of normal key listings. `Symbol.for(key)` is the exception: it returns a **shared** symbol from a global registry, the same one everywhere for the same key.
 
 **Unique keys without collisions.** Two libraries can both attach "id" data to the same object using their own symbols, and neither can overwrite the other by accident. That's how the language itself adds hooks to objects (`Symbol.iterator`, lesson 2) without breaking code that already uses string keys like `"iterator"`.
 

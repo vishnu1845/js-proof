@@ -1,6 +1,8 @@
 ## Definition
 
-**`for...in`** loops over the **keys** (property names, as strings) of an object, including inherited enumerable ones. **`for...of`** (ES2015) loops over the **values** of an **iterable**: arrays, strings, `Map`, `Set`, `arguments`, NodeLists and more. Plain objects aren't iterable, so `for...of` on them throws; use `Object.keys`, `Object.values` or `Object.entries` instead.
+**`for...in`** goes over the keys of an object. **`for...of`** goes over the values of an iterable.
+
+`for...in` gives the keys as strings and also finds inherited ones. Plain objects aren't iterable, so `for...of` on them throws; use `Object.keys`, `Object.values` or `Object.entries` instead.
 
 ## Example
 

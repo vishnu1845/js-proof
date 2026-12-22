@@ -1,0 +1,102 @@
+<header class="intro">
+  <h1>Interview: {{ total }} questions</h1>
+  <p class="lead">
+    Not hundreds. These are the ones behind almost every JavaScript interview. Answer out loud,
+    compare, rate yourself. The ones you missed come back until you know them.
+  </p>
+</header>
+
+<!-- TODAY -->
+<section class="today" aria-label="Your progress">
+  <div class="progress">
+    <p>
+      <strong>{{ reviews.readyCount() }}</strong>
+      of {{ total }} ready
+    </p>
+    <div class="bar" aria-hidden="true"><span [style.width.%]="percent()"></span></div>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" [routerLink]="['/interview', nextUp().slug]">
+      {{
+        reviews.due().length
+          ? 'Review ' + reviews.due().length + ' due today'
+          : reviews.unseen().length === total
+            ? 'Start with question 1'
+            : 'Next question'
+      }}
+    </a>
+    <a class="btn" routerLink="/interview/mock">
+      <ng-icon name="lucideTimer" aria-hidden="true" />
+      Mock round
+    </a>
+    <a class="btn" routerLink="/interview/cheat-sheet">Cheat sheet</a>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+@for (group of groups; track group.id) {
+  <section class="group" [attr.aria-labelledby]="group.id">
+    <h2 [id]="group.id">{{ group.title }}</h2>
+    <ul>
+      @for (item of group.questions; track item.slug) {
+        <li>
+          <a [routerLink]="['/interview', item.slug]">
+            <span>{{ item.question }}</span>
+            @if (reviews.get(item.slug); as review) {
+              <span class="rating" [class]="'is-' + review.rating">
+                {{ ratingLabel[review.rating] }}
+              </span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+<!-- PLAN -->
+<section class="group" aria-labelledby="plan">
+  <h2 id="plan">One week to go?</h2>
+  <p class="hint">
+    About an hour a day: read the questions of one group, solve the problems, then review what is
+    due.
+  </p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col">Questions</th>
+          <th scope="col">Problems</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of plan; track item.day) {
+          <tr>
+            <td>{{ item.day }}</td>
+            <td>{{ item.learn }}</td>
+            <td>
+              @for (problem of item.solve; track problem.slug) {
+                <a [routerLink]="['/problems', problem.slug]">{{ problem.title }}</a>
+                {{ $last ? '' : ' · ' }}
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- AI INTERVIEWER -->
+<section class="group" aria-labelledby="ai">
+  <h2 id="ai">Practise with an AI interviewer</h2>
+  <p class="hint">
+    Copy this prompt into the AI chat you use. It asks your weakest questions one at a time, asks
+    follow-ups, and scores you honestly instead of giving the answers away.
+  </p>
+  <button type="button" (click)="copyPrompt()">
+    <ng-icon [name]="copied() ? 'lucideCheck' : 'lucideCopy'" aria-hidden="true" />
+    {{ copied() ? 'Copied. Paste it into your AI chat' : 'Copy the interviewer prompt' }}
+  </button>
+</section>

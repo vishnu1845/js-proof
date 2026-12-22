@@ -1,6 +1,8 @@
 ## Definition
 
-`===` (and `Object.is`) compare objects by **identity**: they're equal only if both sides are the **same object**, never because they contain the same data. To compare **contents** you need a **shallow equal** (compare top-level properties with `===`) or a **deep equal** (compare recursively). JavaScript has no built-in deep equality for objects.
+**`===`** on objects checks if they are the same object, not if they look the same.
+
+To compare **contents** you need a **shallow equal** (compare top-level properties with `===`) or a **deep equal** (compare recursively). JavaScript has no built-in deep equality for objects.
 
 ## Example
 

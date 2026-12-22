@@ -168,3 +168,22 @@ describe('glossary links', () => {
     expect(glossaryRefs('```js\nconst x = [[1]];\n```\n[[closure]]')).toEqual(['closure']);
   });
 });
+
+describe('topic mentions', () => {
+  const topicOf = (number: number) =>
+    number === 11
+      ? { title: 'Scope Chain & Closures', url: '/closures' }
+      : { title: 'Sets', url: null };
+
+  it('links a built topic and names one that is coming', () => {
+    const html = renderMarkdown('See Topic 11 and Topic 25.', topicOf);
+    expect(html).toContain('<a href="/closures" title="Scope Chain &amp; Closures">Topic 11</a>');
+    expect(html).toContain('<span title="Sets (coming soon)">Topic 25</span>');
+  });
+
+  it('leaves code and links alone', () => {
+    const html = renderMarkdown('`Topic 11` and [Topic 11](/x)', topicOf);
+    expect(html).toContain('<code>Topic 11</code>');
+    expect(html).toContain('<a href="/x">Topic 11</a>');
+  });
+});

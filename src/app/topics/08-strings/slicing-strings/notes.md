@@ -1,6 +1,8 @@
 ## Definition
 
-To get part of a string: **`slice(start, end)`** returns the characters from `start` up to (not including) `end`, and accepts **negative** positions counted from the end. **`substring(start, end)`** is older: it treats negatives as `0` and **swaps** the arguments if `start > end`. **`at(i)`** (ES2022) reads one character and accepts negative indexes: `at(-1)` is the last one.
+**`slice(start, end)`** returns a part of a string. The end is not included, and negative numbers count from the end.
+
+**`substring(start, end)`** is older: it treats negatives as `0` and **swaps** the arguments if `start > end`. **`at(i)`** (ES2022) reads one character and accepts negative indexes: `at(-1)` is the last one.
 
 ## Example
 

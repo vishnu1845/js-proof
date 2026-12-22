@@ -1,6 +1,8 @@
 ## Definition
 
-Classes can define **[[accessor-property|getters]] and setters** with `get name()` and `set name(value)` (Topic 19 covers accessors in general). In a [[class|class]] they're stored on the **prototype**, so all instances share them, and they're non-[[enumerable|enumerable]]. They usually wrap a **[[private-field|private field]]**: the getter exposes it (possibly computed), and the setter validates before storing. `static get` / `static set` work on the class itself.
+**Getters** and **setters** in a class let you control how a property is read and changed.
+
+In a [[class|class]] they're stored on the **prototype**, so all instances share them, and they're non-[[enumerable|enumerable]]. They usually wrap a **[[private-field|private field]]**: the getter exposes it (possibly computed), and the setter validates before storing.
 
 ## Example
 

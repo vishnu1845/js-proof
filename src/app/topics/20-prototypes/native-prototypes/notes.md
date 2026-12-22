@@ -1,6 +1,8 @@
 ## Definition
 
-The built-in methods you use every day live on **native prototypes**: `map` and `filter` on `Array.prototype`, `toUpperCase` on `String.prototype`, `call` and `bind` on `Function.prototype`, and so on. Arrays, strings and functions find them through their [[prototype-chain|prototype chain]]. You _can_ add your own methods to these objects, but outside of a correct [[polyfill|polyfill]] you **shouldn't**.
+**Native prototypes** hold the built-in methods: `map` lives on `Array.prototype`.
+
+Arrays, strings and functions find them through their [[prototype-chain|prototype chain]]. You _can_ add your own methods to these objects, but outside of a correct [[polyfill|polyfill]] you **shouldn't**.
 
 ## Example
 

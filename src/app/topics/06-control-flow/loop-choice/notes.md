@@ -1,6 +1,8 @@
 ## Definition
 
-JavaScript has many ways to repeat work, and each says something different to the reader. **Choose by what you're doing:** transforming a list, filtering it, searching it, adding it up, or just doing something for each item. The right choice is usually the one that needs the least code and stops as early as possible.
+Choose the loop by what you **want**: `map` to change, `filter` to select, `find` to search, `for...of` to do something.
+
+The right choice is usually the one that needs the least code and stops as early as possible.
 
 ## Example
 

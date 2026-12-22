@@ -164,3 +164,16 @@ kbd {
     line-height: 1.7;
   }
 }
+
+// A LESSON'S DEFINITION: the first paragraph is the line to remember, the next one explains it
+.prose.definition {
+  > p:first-child {
+    font-size: var(--fs-lg);
+    font-weight: 500;
+    line-height: var(--lh-snug);
+  }
+
+  > p + p {
+    color: var(--text-muted);
+  }
+}

@@ -1,6 +1,8 @@
 ## Definition
 
-A **tail call** is a function call that is the **very last thing** a function does: `return f(x)`, with nothing left to compute afterwards. ES2015 specified **proper tail calls** (PTC): in strict code, an engine should reuse the current stack frame for a tail call, so tail-recursive functions never overflow. In practice, **only Safari's JavaScriptCore** implements it; V8 (Chrome, Edge, Node) and SpiderMonkey (Firefox) don't. So you can't rely on it.
+A **tail call** is a call that is the very last thing a function does: `return f(x)`.
+
+In theory an engine can reuse the stack frame, so the recursion never overflows. In practice only Safari does, so you can't rely on it.
 
 ## Example
 
@@ -27,6 +29,8 @@ console.log(sumTo(100), sumToTail(100));
 ```
 
 ## How it works
+
+ES2015 specified **proper tail calls** (PTC): in strict code, an engine should reuse the current stack frame for a tail call. **Only Safari's JavaScriptCore** implements it; V8 (Chrome, Edge, Node) and SpiderMonkey (Firefox) don't.
 
 In `sumTo`, each call has to stay on the stack, waiting to add its `n` to the result. In `sumToTail`, nothing is left to do after the recursive call, so the current frame isn't needed anymore. With PTC, the engine can throw it away, and the [[recursion|recursion]] runs in constant stack space, like a loop.
 

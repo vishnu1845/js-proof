@@ -1,6 +1,8 @@
 ## Definition
 
-A [[promise|promise]] is always in one of three **states**: **pending** (not finished), **fulfilled** (finished with a **value**) or **rejected** (failed with a **reason**, usually an `Error`). Fulfilled or rejected together are called **settled**. A promise settles **at most once**: after that its state and result never change.
+A [[promise|promise]] is **pending**, **fulfilled** or **rejected**. It settles only once and never changes after that.
+
+Fulfilled or rejected together are called **settled**.
 
 ## Example
 

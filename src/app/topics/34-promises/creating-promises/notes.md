@@ -1,6 +1,8 @@
 ## Definition
 
-`new Promise(executor)` creates a [[promise|promise]] and calls `executor(resolve, reject)` **immediately and synchronously**. The executor starts the work and later calls `resolve(value)` to fulfil the promise or `reject(reason)` to reject it. If the executor **throws**, the promise is rejected with that error. `Promise.resolve(value)` and `Promise.reject(reason)` are shortcuts for promises that are already settled.
+**`new Promise((resolve, reject) => …)`** starts the work, and later calls `resolve` or `reject`.
+
+The function inside runs at once. If it throws, the [[promise|promise]] is rejected. `Promise.resolve(value)` is a shortcut for a promise that already has its value.
 
 ## Example
 

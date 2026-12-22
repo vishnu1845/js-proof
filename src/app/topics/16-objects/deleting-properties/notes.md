@@ -1,6 +1,8 @@
 ## Definition
 
-`delete obj.key` removes an **own** property from an object and returns `true` (it also returns `true` if the property didn't exist). It can't delete properties that are non-configurable (frozen objects, many built-ins): that returns `false` in sloppy code and throws a `TypeError` in strict code. It never deletes variables, and on arrays it leaves a **hole** instead of shifting items.
+**`delete obj.key`** removes a property from an object.
+
+It returns `true`, also when the property didn't exist. On a frozen property it throws in strict code. It never deletes variables, and on arrays it leaves a **hole** instead of shifting items.
 
 ## Example
 

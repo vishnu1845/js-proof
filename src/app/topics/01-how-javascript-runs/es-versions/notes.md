@@ -1,6 +1,8 @@
 ## Definition
 
-An **ECMAScript edition** is one release of the [[ecmascript]] standard. **ES5** (2009) was the standard for years. **ES2015**, also called **ES6**, was the biggest update ever: `let`, `const`, arrow functions, classes, modules, promises. Since then there has been a new, smaller edition **every year**, named after its year: ES2016, ES2017, … ES2026. ES2027 is being written now.
+An **ES version** is one yearly release of the JavaScript standard. The biggest was **ES2015**, also called ES6.
+
+ES5 (2009) was the standard for years. ES2015 brought `let`, `const`, arrow functions, classes, modules and promises. Since then there is a smaller edition every year, named after its year. ES2027 is being written now.
 
 ## Example
 

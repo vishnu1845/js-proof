@@ -1,6 +1,8 @@
 ## Definition
 
-A **method** is a function stored as an object property and called through the object: `ninja.attack()`. The **method shorthand** (ES2015) writes it as `attack() { … }` instead of `attack: function () { … }`. Inside a method called as `obj.method()`, `this` is `obj` (Topic 12). Objects can also have **getters and setters** (`get fullName()`, `set fullName(v)`): methods that run when a property is read or assigned.
+A **method** is a function inside an object, and `this` is the object before the dot.
+
+The short way to write one is `attack() { … }`.
 
 ## Example
 
@@ -38,6 +40,8 @@ Shikaku
 
 ## How it works
 
+The **method shorthand** (ES2015) replaces `attack: function () { … }`. Objects can also have **getters and setters** (`get fullName()`, `set fullName(v)`): methods that run when a property is read or assigned.
+
 **Method shorthand vs function property vs arrow:**
 
 | Form                    | Own `this`        | `new`-able | Notes                                |
@@ -48,7 +52,7 @@ Shikaku
 
 **Getters and setters** make computed values look like plain properties: `ninja.fullName`, not `ninja.getFullName()`. Use them for values derived from other properties, or to validate on assignment. Keep them cheap and side-effect free: readers don't expect `obj.x` to do heavy work. A getter without a setter makes the property read-only (assigning throws in strict code). Topic 19 covers them in depth, with property descriptors.
 
-**Computed method names** work too: `{ [`on${event}`]() {} }`, and [[symbol|symbol]]-named methods like `[Symbol.iterator]() {}` (Topic 37).
+**Computed method names** work too: `{ [`on${event}`]() {} }`, and [[symbol|symbol]]-named methods like `[Symbol.iterator]() {}` (Topic 26).
 
 **Methods are just properties holding functions**, so the usual rules apply: they're listed by `Object.keys` (in object literals), they can be copied to other objects, and taking one out of its object loses `this` (Topic 12, lesson 4).
 

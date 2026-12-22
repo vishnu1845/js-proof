@@ -1,6 +1,8 @@
 ## Definition
 
-A [[utf-16|UTF-16]] string is **well-formed** when every surrogate is part of a proper pair. A **lone surrogate** (half of an emoji, left after a bad `slice` or from broken data) can't be encoded as UTF-8, which breaks `encodeURIComponent`, `TextEncoder` and network requests. **`str.isWellFormed()`** (ES2024) checks for lone surrogates, and **`str.toWellFormed()`** returns a copy with each one replaced by U+FFFD, the replacement character `�`.
+A string is **well-formed** when there is no broken half of a character in it.
+
+A **lone surrogate** (half of an emoji, left after a bad `slice` or from broken data) can't be encoded as UTF-8, which breaks `encodeURIComponent`, `TextEncoder` and network requests. **`str.isWellFormed()`** (ES2024) checks for lone surrogates, and **`str.toWellFormed()`** returns a copy with each one replaced by U+FFFD, the replacement character `�`.
 
 ## Example
 

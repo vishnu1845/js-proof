@@ -1,6 +1,8 @@
 ## Definition
 
-**Rest** `...name` in a [[destructuring|destructuring]] pattern **collects everything not already taken** into a new array or object. In array patterns (ES2015) it gathers the remaining items: `const [first, ...others] = list`. In object patterns (ES2018) it gathers the remaining **own [[enumerable|enumerable]]** properties: `const { password, ...safeUser } = user`. The rest element must be **last** in the pattern.
+**Rest** (`...`) collects what is left into one array or object. It must be last.
+
+In array patterns (ES2015) it gathers the remaining items: `const [first, ...others] = list`. In object patterns (ES2018) it gathers the remaining **own [[enumerable|enumerable]]** properties: `const { password, ...safeUser } = user`.
 
 ## Example
 

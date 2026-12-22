@@ -1,6 +1,8 @@
 ## Definition
 
-The **global object** is the object that holds the built-in globals (`Math`, `JSON`, `setTimeout`…) and the global variables of classic scripts. Its name depends on where code runs: `window` in a web page, `self` in a worker, `global` in Node.js. **`globalThis`** (ES2020) is the one name that works everywhere.
+The **global object** holds everything that is available everywhere, and **`globalThis`** is its name in every environment.
+
+It holds the built-ins (`Math`, `JSON`, `setTimeout`…) and the global variables of classic scripts. Its older names are `window` in a web page, `self` in a worker and `global` in Node.js.
 
 ## Example
 

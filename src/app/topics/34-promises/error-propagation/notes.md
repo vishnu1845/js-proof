@@ -1,6 +1,8 @@
 ## Definition
 
-In a [[promise|promise]] chain, a rejection (or an error **thrown** inside any callback) **skips** every following `then` success callback until it reaches a rejection handler: a `catch`, or the second argument of a `then`. That handler can **recover** by returning a value (the chain continues as fulfilled) or **pass the error on** by throwing again.
+An error **skips** every `then` until it reaches a `catch`.
+
+The `catch` can recover by returning a value, and the chain goes on. Or it can throw again and pass the error on.
 
 ## Example
 

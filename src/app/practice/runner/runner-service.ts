@@ -1,5 +1,5 @@
 import { Service } from '@angular/core';
-import type { LogLine, RunEnv, RunMode, RunResult } from './run-code';
+import type { LogLine, RunEnv, RunMode, RunResult, Step } from './run-code';
 
 export interface RunRequest {
   code: string;
@@ -7,6 +7,17 @@ export interface RunRequest {
   tests?: string;
   mode?: RunMode;
   env?: RunEnv;
+}
+
+/** A run recorded step by step, for <app-step-through>. */
+export interface Recording {
+  steps: readonly Step[];
+  /** The run went on for longer than we record. */
+  truncated: boolean;
+  logs: readonly LogLine[];
+  error: string | null;
+  /** Which variables index into which list: { nums: ['left', 'right'] }. */
+  pointers: Readonly<Record<string, readonly string[]>>;
 }
 
 /**
@@ -46,5 +57,25 @@ export class RunnerService {
         ms: 0,
       };
     }
+  }
+
+  /** Runs the code and records every step. Null when this code can't be stepped (see instrument.ts). */
+  async record(code: string, mode: RunMode = 'module'): Promise<Recording | null> {
+    const [{ runCode }, { siteSandbox }, { instrument }] = await Promise.all([
+      import('./run-code'),
+      import('./site-sandbox'),
+      import('../steps/instrument'),
+    ]);
+    const copy = instrument(code, mode);
+    if (!copy) return null;
+    const factory = await siteSandbox('worker');
+    const result = await runCode(factory, { code: copy.code, mode, steps: true });
+    return {
+      steps: result.steps ?? [],
+      truncated: result.stepsTruncated ?? false,
+      logs: result.logs,
+      error: result.error?.text ?? null,
+      pointers: copy.pointers,
+    };
   }
 }

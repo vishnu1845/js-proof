@@ -1,6 +1,8 @@
 ## Definition
 
-Every "what order does this log in?" puzzle is solved with the same three rules: **first** all the synchronous code, to the end; **then** every [[microtask|microtask]] (promise callbacks, code after `await`, `queueMicrotask`), including new ones added meanwhile; **then** the next task (timers, events), one at a time, each followed again by all its microtasks.
+First all **normal code**, then all **microtasks**, then one **task**. After each task, the microtasks again.
+
+Promise callbacks and the code after `await` are microtasks. Timers and events are tasks.
 
 ## Example
 

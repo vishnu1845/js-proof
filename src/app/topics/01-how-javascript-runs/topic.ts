@@ -18,16 +18,15 @@ export const howJavascriptRunsTopic: Topic = {
   ],
   // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
   lessons: [
-    { slug: 'what-is-javascript', title: 'What JavaScript is (and is not)', es: 'es2015' },
+    { slug: 'what-is-javascript', title: 'What JavaScript is (and is not)' },
     {
       slug: 'engines-and-runtimes',
       title: 'Engines (V8, SpiderMonkey, JSC) & runtimes (browser, Node)',
-      es: 'es2020',
     },
-    { slug: 'ecmascript-and-tc39', title: 'ECMAScript, TC39 & the proposal stages', es: 'es2024' },
-    { slug: 'es-versions', title: 'ES5 → ES2027: how editions work', es: 'es2025' },
-    { slug: 'running-code', title: 'Where code runs: console, Node, this site', es: 'es2015' },
-    { slug: 'script-vs-module', title: 'Classic script vs module', es: 'es2022' },
+    { slug: 'ecmascript-and-tc39', title: 'ECMAScript, TC39 & the proposal stages' },
+    { slug: 'es-versions', title: 'ES5 → ES2027: how editions work' },
+    { slug: 'running-code', title: 'Where code runs: console, Node, this site' },
+    { slug: 'script-vs-module', title: 'Classic script vs module' },
     { slug: 'strict-mode', title: '"use strict": what it changes', es: 'es5' },
     { slug: 'baseline-and-support', title: 'Baseline: can I use this feature?', es: 'web' },
   ],

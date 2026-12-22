@@ -1,6 +1,8 @@
 ## Definition
 
-An **[[array-like|array-like]]** is any object with a numeric **`length`** and values at indexes `0`, `1`, …: `arguments`, DOM `NodeList`s, strings, `{ length: 2, 0: 'a', 1: 'b' }`. An **iterable** is any object with a **`Symbol.iterator`** method (Topic 26): arrays, strings, Sets, Maps, generators, `NodeList`s. Neither has to be a real array, so array methods like `map` may be missing. **`Array.from`** converts both kinds into a real array; spread (`[...x]`) and `for...of` only accept iterables.
+An **[[array-like|array-like]]** has a `length` and indexes. An **iterable** works with `for...of`. **`Array.from`** makes a real array from both.
+
+Neither has to be a real array, so methods like `map` may be missing.
 
 ## Example
 
@@ -28,6 +30,8 @@ TypeError
 ```
 
 ## How it works
+
+Array-likes are for example `arguments`, DOM `NodeList`s, strings and `{ length: 2, 0: 'a', 1: 'b' }`. Iterables are arrays, strings, Sets, Maps, generators and `NodeList`s. Spread (`[...x]`) and `for...of` only accept iterables.
 
 |                                     | Array-like                                             | Iterable                                            |
 | ----------------------------------- | ------------------------------------------------------ | --------------------------------------------------- |

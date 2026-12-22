@@ -1,6 +1,8 @@
 ## Definition
 
-**Numeric separators** (ES2021) let you put underscores `_` between digits in number **literals** to make them readable: `1_000_000` is exactly `1000000`. They're only for source code: the value is the same, they never appear when printing, and string conversion functions like `Number('1_000')` don't accept them.
+**Numeric separators** are underscores that make long numbers easier to read: `1_000_000`.
+
+They're only for source code: the value is the same, they never appear when printing, and string conversion functions like `Number('1_000')` don't accept them.
 
 ## Example
 

@@ -1,6 +1,6 @@
 ## Definition
 
-JavaScript code is loaded either as a **classic script** or as a **module**. A classic script shares the global [[scope|scope]] with every other script and runs in sloppy mode unless it asks for strict mode. A **module** (`<script type="module">`, a `.mjs` file, anything loaded with `import`) has its own scope, is always in [[strict-mode|strict mode]], can use `import`, `export` and top-level `await`, and runs only once however many times it is imported.
+A classic **script** shares one global [[scope|scope]] with all other scripts. A **module** has its own scope, is always strict, and can use `import` and `export`.
 
 ## Example
 
@@ -31,6 +31,8 @@ undefined
 ```
 
 ## How it works
+
+A classic script runs in sloppy mode unless it asks for strict mode. A module is a `<script type="module">`, a `.mjs` file, or anything loaded with `import`. It can also use top-level `await`, and it runs only once however many times it is imported.
 
 Modules were added in ES2015 to fix the problems of sharing one global scope: two scripts that both declare `var config` overwrite each other. In a module, top-level variables belong to that file. Other files only see what you `export`, and they ask for it with `import`:
 

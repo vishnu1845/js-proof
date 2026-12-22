@@ -1,6 +1,8 @@
 ## Definition
 
-A **[[accessor-property|getter]]** is a function that runs when a property is **read**; a **setter** runs when it is **assigned**. Together they form an **accessor property**: it looks like a plain property from the outside (`temp.celsius = 30`) but runs code inside. You can define them in object literals and classes (`get x()`, `set x(v)`) or with `Object.defineProperty({ get, set })`. Getters and setters are ES5; class private fields (`#x`), often used to store the real value, are ES2022.
+A **[[accessor-property|getter]]** runs when you read a property. A **setter** runs when you assign it.
+
+From the outside it looks like a normal property (`temp.celsius = 30`), but it runs code inside. Together they are called an **accessor property**.
 
 ## Example
 
@@ -43,6 +45,8 @@ RangeError chakra cannot be negative
 ```
 
 ## How it works
+
+You can define them in object literals and classes (`get x()`, `set x(v)`) or with `Object.defineProperty({ get, set })`. Getters and setters are ES5; class private fields (`#x`), often used to store the real value, are ES2022.
 
 Accessors are the standard tool for three jobs:
 

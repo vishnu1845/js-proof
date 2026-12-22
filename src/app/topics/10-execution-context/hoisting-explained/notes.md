@@ -1,6 +1,8 @@
 ## Definition
 
-**Hoisting** isn't a separate feature: it's what the **creation phase** of an [[execution-context|execution context]] looks like from the outside. Before any line runs, the engine has already created every declared name in the [[scope|scope]], so some names can be used above their declaration. Which ones, and with what value, depends on how they were declared.
+**Hoisting** is what you see of the creation phase: the names exist before the first line runs.
+
+Which ones, and with what value, depends on how they were declared.
 
 ## Example
 

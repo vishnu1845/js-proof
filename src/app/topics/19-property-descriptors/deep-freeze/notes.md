@@ -1,6 +1,8 @@
 ## Definition
 
-`Object.freeze` is **shallow**: it locks the object's [[own-property|own properties]], but any object stored in them (nested objects, arrays) stays fully mutable. A **deep freeze** walks the whole structure and freezes every nested object too. There's no built-in one; it's a short recursive function, and it should handle **circular references** and leave **[[primitive|primitives]]** alone.
+**`Object.freeze`** locks only the first level. A **deep freeze** locks every nested object too.
+
+There's no built-in one; it's a short recursive function, and it should handle **circular references** and leave **[[primitive|primitives]]** alone.
 
 ## Example
 

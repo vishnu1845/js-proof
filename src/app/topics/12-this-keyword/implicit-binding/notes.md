@@ -1,6 +1,8 @@
 ## Definition
 
-**Implicit binding** is the rule for a method call, `obj.method()`: `this` is the object **right before the dot** (or before `[...]`) at the moment of the call. It's the most common rule, and the reason methods can use `this` to reach "their" object.
+In a **method call** `obj.method()`, `this` is the object before the dot.
+
+It's the most common rule, and the reason methods can use `this` to reach "their" object.
 
 ## Example
 

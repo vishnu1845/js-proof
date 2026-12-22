@@ -1,6 +1,8 @@
 ## Definition
 
-`new Fn(...args)` builds an object in four steps: it **creates** an empty object, **links** its `[[Prototype]]` to `Fn.prototype`, **runs** `Fn` with `this` set to the new object, and **returns** it (unless `Fn` returns an object of its own). Topic 12 covered the `this` part; this lesson is about the prototype link.
+**`new`** does four things: makes an empty object, links its prototype, runs the function with `this`, and returns the object.
+
+If the function returns an object of its own, you get that one instead.
 
 ## Example
 

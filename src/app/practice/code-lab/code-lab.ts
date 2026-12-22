@@ -8,6 +8,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { NgIcon } from '@ng-icons/core';
 import { Markdown } from '@shared/ui/markdown/markdown';
 import { checkPrediction, PredictionCheck } from '../check-prediction';
 import { ConsoleView } from '../console-view/console-view';
@@ -38,7 +39,7 @@ const STATUS_LABEL = {
  * predict: the code is read-only until the reader has guessed and run it.
  */
 @Component({
-  imports: [CodeEditor, ConsoleView, Markdown],
+  imports: [CodeEditor, ConsoleView, Markdown, NgIcon],
   selector: 'app-code-lab',
   host: { '[attr.aria-labelledby]': 'titleId()' },
   styleUrl: './code-lab.scss',
@@ -46,7 +47,8 @@ const STATUS_LABEL = {
 })
 export class CodeLab {
   readonly exercise = input.required<Exercise>();
-  readonly index = input.required<number>();
+  /** Its place in the lesson. Left out when the card stands alone (a problem page). */
+  readonly index = input<number>();
   /** "closures/what-is-a-closure": with the exercise id, the key of the saved progress. */
   readonly lessonKey = input.required<string>();
 
@@ -58,6 +60,10 @@ export class CodeLab {
   protected readonly progress = computed<ExerciseProgress>(() => this.store.get(this.key()));
   protected readonly titleId = computed(() => `exercise-${this.exercise().id}`);
   protected readonly kindLabel = computed(() => KIND_LABEL[this.exercise().kind]);
+  protected readonly number = computed(() => {
+    const index = this.index();
+    return index === undefined ? '' : `${index + 1}. `;
+  });
   protected readonly isPredict = computed(() => this.exercise().kind === 'predict');
   protected readonly status = computed(() => {
     const { status, peeked } = this.progress();

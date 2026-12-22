@@ -1,6 +1,8 @@
 ## Definition
 
-**Optional chaining** (ES2020) reads deep properties safely: `a?.b` gives `undefined` instead of throwing when `a` is `null` or `undefined`. It comes in three forms: `obj?.prop`, `obj?.[expression]` and `fn?.(args)`. When the part before `?.` is nullish, the **whole rest of the chain** is skipped (short-circuited).
+**`?.`** gives `undefined` instead of an error when the left side is `null` or `undefined`.
+
+It comes in three forms: `obj?.prop`, `obj?.[expression]` and `fn?.(args)`. When the part before `?.` is nullish, the **whole rest of the chain** is skipped (short-circuited).
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-`JSON.parse(JSON.stringify(value))` is an old deep-copy trick. It only works for **plain JSON data**: strings, finite numbers, booleans, `null`, arrays and plain objects. Everything else is **silently changed or dropped** on the way through text, and a few things **throw**. Use `structuredClone` for copying, and JSON for what it's for: sending and storing data.
+The **JSON copy** trick works only for plain data. It loses functions and `undefined`, and turns dates into text.
+
+The trick is `JSON.parse(JSON.stringify(value))`. Use `structuredClone` for copying, and JSON for what it's for: sending and storing data.
 
 ## Example
 

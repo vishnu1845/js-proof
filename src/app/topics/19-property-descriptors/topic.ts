@@ -17,11 +17,11 @@ export const propertyDescriptorsTopic: Topic = {
   // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
   lessons: [
     { slug: 'property-flags', title: 'writable, enumerable, configurable', es: 'es5' },
-    { slug: 'define-property', title: 'Object.defineProperty', es: 'es2017' },
-    { slug: 'getters-and-setters', title: 'Getters and setters', es: 'es2022' },
+    { slug: 'define-property', title: 'Object.defineProperty', es: 'es5' },
+    { slug: 'getters-and-setters', title: 'Getters and setters', es: 'es5' },
     { slug: 'freeze-seal-prevent', title: 'freeze, seal, preventExtensions', es: 'es5' },
-    { slug: 'deep-freeze', title: 'Shallow freeze & deepFreeze', es: 'es2015' },
-    { slug: 'enumerability-and-ownership', title: 'Enumerability and ownership', es: 'es2022' },
+    { slug: 'deep-freeze', title: 'Shallow freeze & deepFreeze' },
+    { slug: 'enumerability-and-ownership', title: 'Enumerability and ownership' },
   ],
   content: () => import('./lessons'),
 };

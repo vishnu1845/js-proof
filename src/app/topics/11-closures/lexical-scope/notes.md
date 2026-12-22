@@ -1,6 +1,8 @@
 ## Definition
 
-**Lexical scope** means that where you write a variable in the code decides where it can be used. JavaScript works out every [[scope]] when it reads the code, before it runs a single line. A function can use the variables around the place it is **written**, and never the variables around the place it is called from.
+**Lexical scope** means that the place where you write a function decides which variables it can use, not the place where you call it.
+
+JavaScript works out every [[scope]] when it reads the code, before it runs a single line.
 
 ## Example
 

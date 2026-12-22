@@ -1,6 +1,8 @@
 ## Definition
 
-The famous "JavaScript is weird" puzzles all follow from the rules in this topic: **ToPrimitive** (objects → [[primitive|primitives]]), **`+` prefers strings**, **other operators want numbers**, **`!` wants booleans**, and **`==`'s recipe**. Solve each one step by step and the weirdness disappears.
+Every strange JavaScript result follows a few **rules**. Go step by step and it makes sense.
+
+Objects become [[primitive|primitives]], `+` prefers strings, other maths operators want numbers, `!` wants booleans, and `==` has its own steps.
 
 ## Example
 

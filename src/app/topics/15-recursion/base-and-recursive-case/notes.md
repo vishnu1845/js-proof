@@ -1,6 +1,6 @@
 ## Definition
 
-A **recursive function** solves a problem by calling **itself** on a smaller version of the same problem. Every recursive function needs two parts: a **base case**, a simple input it answers directly without recursing, and a **recursive case**, which calls itself with input that moves **closer to the base case**, and combines the result.
+**Recursion** is a function that calls itself. It needs a **base case** to stop and a **recursive case** that gets closer to it.
 
 ## Example
 

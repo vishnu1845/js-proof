@@ -1,6 +1,6 @@
 ## Definition
 
-**Well-known [[symbol|symbols]]** are built-in symbols, stored as static properties of `Symbol`, that the language looks for on your objects to decide how they behave. By defining a method under one of these keys, you **customise built-in operations**: `Symbol.iterator` (what `for...of` and spread do), `Symbol.toPrimitive` (how the object converts to a number or string), `Symbol.toStringTag` (the label in `Object.prototype.toString`), `Symbol.hasInstance` (what `instanceof` does), and more.
+**Well-known [[symbol|symbols]]** are built-in keys that change how an object behaves: `Symbol.iterator` makes it work with `for...of`.
 
 ## Example
 
@@ -32,6 +32,8 @@ Petra
 ```
 
 ## How it works
+
+They are stored as static properties of `Symbol`. Others are `Symbol.toPrimitive` (how the object converts to a number or string), `Symbol.toStringTag` (the label in `Object.prototype.toString`) and `Symbol.hasInstance` (what `instanceof` does).
 
 Built-in operations check for these keys before falling back to default behaviour. The most useful ones:
 
@@ -65,7 +67,7 @@ console.log(+titan, `${titan}`, titan + '', titan * 2, titan > 10);
 15 15m titan default:15 30 true
 ```
 
-Without `Symbol.toPrimitive`, JavaScript tries `valueOf()` then `toString()` (or the reverse for strings), as Topic 02 explains.
+Without `Symbol.toPrimitive`, JavaScript tries `valueOf()` then `toString()` (or the reverse for strings), as Topic 05 explains.
 
 **`Symbol.hasInstance`** is a static method that `instanceof` calls: `static [Symbol.hasInstance](value) { return 'scream' in value; }` makes `x instanceof Titan` a duck-type check. Use it sparingly; surprising `instanceof` results confuse readers.
 

@@ -16,12 +16,12 @@ export const callApplyBindTopic: Topic = {
   ],
   // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
   lessons: [
-    { slug: 'call', title: 'call', es: 'es2015' },
-    { slug: 'apply', title: 'apply (and spread today)', es: 'es2015' },
-    { slug: 'bind', title: 'bind and bound functions', es: 'es2015' },
-    { slug: 'method-borrowing', title: 'Borrowing methods', es: 'es2022' },
-    { slug: 'partial-application', title: 'Partial application with bind', es: 'es2015' },
-    { slug: 'bind-polyfill', title: 'Write your own bind', es: 'es2015' },
+    { slug: 'call', title: 'call' },
+    { slug: 'apply', title: 'apply (and spread today)' },
+    { slug: 'bind', title: 'bind and bound functions' },
+    { slug: 'method-borrowing', title: 'Borrowing methods' },
+    { slug: 'partial-application', title: 'Partial application with bind' },
+    { slug: 'bind-polyfill', title: 'Write your own bind' },
   ],
   content: () => import('./lessons'),
 };

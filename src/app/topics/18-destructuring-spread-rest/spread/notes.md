@@ -1,6 +1,8 @@
 ## Definition
 
-The **spread syntax** `...` expands a value into its parts. In **array literals and function calls** (ES2015) it spreads any **iterable** into separate items or arguments: `[...a, ...b]`, `Math.max(...nums)`. In **object literals** (ES2018) it copies an object's **own [[enumerable|enumerable]] properties** into the new object: `{ ...defaults, ...options }`, where **later properties win**.
+**Spread** (`...`) expands one value into many: the items of a list, or the properties of an object.
+
+In **array literals and function calls** (ES2015) it spreads any **iterable** into separate items or arguments: `[...a, ...b]`, `Math.max(...nums)`. In **object literals** (ES2018) it copies an object's **own [[enumerable|enumerable]] properties** into the new object: `{ ...defaults, ...options }`, where **later properties win**.
 
 ## Example
 

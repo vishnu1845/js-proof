@@ -1,6 +1,8 @@
 ## Definition
 
-A **primitive** is a simple value that is not an object. JavaScript has exactly **seven** primitive types: `string`, `number`, `bigint`, `boolean`, `undefined`, `null` and `symbol`. Everything else (arrays, functions, dates, plain objects) is an **object**. Primitives are **immutable**: you can't change a primitive value, only replace it with another one.
+A **primitive** is a simple value that is not an object and can't be changed. JavaScript has seven types of them.
+
+They are `string`, `number`, `bigint`, `boolean`, `undefined`, `null` and `symbol`. Everything else (arrays, functions, dates, plain objects) is an object.
 
 ## Example
 

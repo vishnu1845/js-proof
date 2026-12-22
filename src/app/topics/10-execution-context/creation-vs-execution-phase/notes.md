@@ -1,6 +1,8 @@
 ## Definition
 
-Every [[execution-context|execution context]] runs in two phases. In the **creation phase**, before any line runs, the engine scans the code and sets up its environment: it creates every declared name, decides `this`, and links the outer environment. In the **execution phase**, it runs the code line by line, assigning values and calling functions.
+An [[execution-context|execution context]] has two phases: **creation**, where the names are set up, and **execution**, where the code runs line by line.
+
+In the **creation phase**, before any line runs, the engine scans the code and sets up its environment: it creates every declared name, decides `this`, and links the outer environment.
 
 ## Example
 

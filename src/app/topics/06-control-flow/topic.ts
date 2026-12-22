@@ -17,13 +17,13 @@ export const controlFlowTopic: Topic = {
   ],
   // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
   lessons: [
-    { slug: 'if-else', title: 'if / else if / else', es: 'es2015' },
-    { slug: 'switch', title: 'switch: strict compare and fall-through', es: 'es2015' },
-    { slug: 'for-while-do', title: 'for, while, do…while', es: 'es2015' },
-    { slug: 'break-continue-labels', title: 'break, continue and labels', es: 'es2015' },
-    { slug: 'for-in-vs-for-of', title: 'for…in vs for…of', es: 'es2017' },
-    { slug: 'guard-clauses', title: 'Guard clauses & early return', es: 'es2015' },
-    { slug: 'loop-choice', title: 'Which loop when', es: 'es2023' },
+    { slug: 'if-else', title: 'if / else if / else' },
+    { slug: 'switch', title: 'switch: strict compare and fall-through' },
+    { slug: 'for-while-do', title: 'for, while, do…while' },
+    { slug: 'break-continue-labels', title: 'break, continue and labels' },
+    { slug: 'for-in-vs-for-of', title: 'for…in vs for…of', es: 'es2015' },
+    { slug: 'guard-clauses', title: 'Guard clauses & early return' },
+    { slug: 'loop-choice', title: 'Which loop when' },
   ],
   content: () => import('./lessons'),
 };

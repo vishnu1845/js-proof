@@ -1,6 +1,8 @@
 ## Definition
 
-The **conditional (ternary) operator** `condition ? a : b` is the only operator with three operands: it evaluates to `a` if `condition` is [[truthy|truthy]], otherwise to `b`. Unlike `if`, it's an **expression**, so it can go anywhere a value can. The **comma operator** `a, b` evaluates both and gives the value of the **last** one.
+The **ternary** `condition ? a : b` is a short `if...else` that gives a value.
+
+Unlike `if`, it's an **expression**, so it can go anywhere a value can. The **comma operator** `a, b` evaluates both and gives the value of the **last** one.
 
 ## Example
 

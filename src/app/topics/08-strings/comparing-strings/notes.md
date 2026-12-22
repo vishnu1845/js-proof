@@ -1,6 +1,8 @@
 ## Definition
 
-`===` compares strings exactly, and `<`/`>` compare them by **[[utf-16|UTF-16]] code units**, which puts all capitals before lowercase letters and ignores languages' rules. **`a.localeCompare(b, locale, options)`** compares the way people expect: it returns a negative number if `a` comes first, positive if `b` does, and `0` if they're equal, following the rules of a language. **`Intl.Collator`** does the same and is faster for sorting large lists.
+**`===`** checks if two strings are the same. **`localeCompare`** sorts them the way people expect.
+
+`<` and `>` compare [[utf-16|UTF-16]] code units, not the alphabet: `'Z'` comes before `'a'`, and `'É'` comes after `'z'`.
 
 ## Example
 
@@ -21,6 +23,8 @@ console.log(
 ```
 
 ## How it works
+
+`localeCompare(b, locale, options)` returns a negative number if `a` comes first, positive if `b` does, and `0` if they're equal, following the rules of a language. **`Intl.Collator`** does the same and is faster for sorting large lists.
 
 Code-unit order puts `'Z'` (90) before `'a'` (97) and accented letters like `'É'` (201) after all plain letters. That's fine for machine keys but wrong for anything a person reads.
 

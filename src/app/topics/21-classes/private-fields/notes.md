@@ -1,6 +1,8 @@
 ## Definition
 
-**Private fields and methods** (ES2022) have names that start with `#`: `#balance`, `#validate()`. They can only be used **inside the [[class|class]] body** that declares them. Code outside can't read, write, list or even detect them by name; trying is a `SyntaxError`. This is real, engine-enforced privacy, unlike the old `_underscore` convention.
+**Private fields** start with `#` and can only be used inside the [[class|class]].
+
+Code outside can't read, write, list or even detect them by name; trying is a `SyntaxError`. This is real, engine-enforced privacy, unlike the old `_underscore` convention.
 
 ## Example
 

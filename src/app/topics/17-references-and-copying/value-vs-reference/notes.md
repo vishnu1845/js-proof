@@ -1,6 +1,6 @@
 ## Definition
 
-**Primitives are copied by value:** assigning one to another variable copies the value itself, so the two are independent. **Objects** (including arrays and functions) **are copied by reference:** a variable holds a reference to the object, and assigning it copies only that reference, so both variables point to the **same** object. JavaScript always passes arguments the same way: it copies what the variable holds. For an object, that copy is a reference (sometimes called "call by sharing").
+**Primitives** are copied by value. **Objects** are copied by reference, so both variables point to the same object.
 
 ## Example
 
@@ -22,6 +22,8 @@ console.log(goku.level, goku === sameGoku);
 ```
 
 ## How it works
+
+JavaScript passes arguments the same way: it copies what the variable holds. For an object, that copy is a reference (sometimes called "call by sharing").
 
 Think of an object variable as holding an **address**, not the object. `const sameGoku = goku` copies the address, so there's still one object with two names. Changing a property through either name changes that one object.
 

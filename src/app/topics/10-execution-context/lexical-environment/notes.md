@@ -1,6 +1,8 @@
 ## Definition
 
-A **lexical environment** is the structure that holds the names declared in a piece of code. It has two parts: an **environment record** (the names and their current values) and a reference to the **outer** lexical environment (the one around the place the code was written). Every [[execution-context|execution context]] has one, and so does every block that declares `let`, `const` or `class`. Following the outer references is how variable lookup works.
+A **lexical environment** holds the names of a scope and a link to the outer scope.
+
+It has two parts: an **environment record** (the names and their values now) and a link to the **outer** lexical environment, the one around the place where the code was written.
 
 ## Example
 
@@ -26,6 +28,8 @@ Naruto Kakashi Leaf
 ```
 
 ## How it works
+
+Every [[execution-context|execution context]] has one, and so does every block that declares `let`, `const` or `class`. Following the outer links is how variable lookup works.
 
 When code reads a name, the engine checks the current environment record. If the name isn't there, it follows the outer reference and checks again, and so on until the global environment. That chain of environments is the [[scope-chain|**scope chain**]] (Topic 11), and it's fixed by where code is **written**: a function's environment always points to the environment where the function was defined.
 

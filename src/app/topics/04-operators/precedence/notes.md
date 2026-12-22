@@ -1,6 +1,8 @@
 ## Definition
 
-**Precedence** decides which operator is applied first when an expression mixes them: `*` before `+`, `&&` before `||`, and so on. **Associativity** decides the order for operators of the same precedence: most go **left to right** (`a - b - c` is `(a - b) - c`), but `**`, assignment and the ternary go **right to left**. Parentheses override both.
+**Precedence** decides which operator is applied first. **Associativity** decides the order when two have the same precedence.
+
+`*` comes before `+`, and `&&` before `||`. Most operators go left to right; `**`, assignment and the ternary go right to left. **Parentheses** override both.
 
 ## Example
 

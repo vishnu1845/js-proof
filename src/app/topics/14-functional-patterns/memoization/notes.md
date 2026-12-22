@@ -1,6 +1,8 @@
 ## Definition
 
-**Memoization** is caching a function's results by its arguments: the first call with some arguments computes and stores the result; later calls with the **same** arguments return the stored result immediately. It's only safe for **pure** functions (lesson 2), because a cached answer must stay correct.
+**Memoization** saves the results of a function, so the same arguments are not calculated twice.
+
+It's only safe for **pure** functions (lesson 2), because a cached answer must stay correct.
 
 ## Example
 

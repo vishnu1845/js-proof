@@ -1,6 +1,8 @@
 ## Definition
 
-Both mean "no value", but they come from different places. **`undefined`** is what JavaScript gives you when a value is missing: a variable with no value yet, a property that doesn't exist, a function that returns nothing. **`null`** is a value **you** set on purpose to say "empty". They are loosely equal (`null == undefined`) but not strictly equal.
+**`undefined`** means no value was set. **`null`** means a developer set it to empty on purpose.
+
+You get `undefined` from a variable with no value yet, a property that doesn't exist, or a function that returns nothing. The two are loosely equal (`null == undefined`) but not strictly equal.
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-`promise.then(onFulfilled, onRejected)` registers callbacks for the result. `promise.catch(onRejected)` is short for `then(undefined, onRejected)`. `promise.finally(onSettled)` (ES2018) runs a callback either way, without receiving the result, and passes the result through. **Each of them returns a new [[promise|promise]]**, which is what makes chains possible.
+**`then`** handles success, **`catch`** handles an error, and **`finally`** runs in both cases.
+
+**Each of them returns a new [[promise|promise]]**, which is what makes chains possible.
 
 ## Example
 

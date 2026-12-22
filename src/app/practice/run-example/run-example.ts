@@ -10,6 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { NgIcon } from '@ng-icons/core';
 import { CodeHighlighter } from '@core/content/code-highlighter';
 import type { RunExample as Example } from '@core/content/notes';
 import { ConsoleView } from '../console-view/console-view';
@@ -18,14 +19,15 @@ import { injectEngine } from '../engine';
 import { expectedOutput, printedLines, sameOutput } from '../printed-output';
 import type { LogLine, RunResult } from '../runner/run-code';
 import { RunnerService } from '../runner/runner-service';
+import { StepThrough } from '../step-through/step-through';
 
 /**
  * A ```js run block of the notes. The server renders plain code and the recorded output (SEO, no
  * layout shift). Run executes it in a sandbox; Edit swaps in the editor (lazy, CodeMirror) so the
- * reader can change anything and run their own version.
+ * reader can change anything and run their own version. Step plays the run line by line.
  */
 @Component({
-  imports: [ConsoleView, CodeEditor],
+  imports: [ConsoleView, CodeEditor, NgIcon, StepThrough],
   selector: 'app-run-example',
   styleUrl: './run-example.scss',
   templateUrl: './run-example.html',
@@ -42,6 +44,7 @@ export class RunExample {
   /** The code on screen: the original until the reader edits it. */
   protected readonly code = linkedSignal(() => this.example().code);
   protected readonly editing = signal(false);
+  protected readonly stepping = signal(false);
   protected readonly running = signal(false);
   protected readonly logs = signal<readonly LogLine[]>([]);
   protected readonly result = signal<RunResult | null>(null);
@@ -67,6 +70,7 @@ export class RunExample {
 
   protected async run(): Promise<void> {
     if (this.running()) return;
+    this.stepping.set(false);
     this.running.set(true);
     this.logs.set([]);
     this.result.set(null);
@@ -80,7 +84,13 @@ export class RunExample {
   }
 
   protected toggleEdit(): void {
+    this.stepping.set(false);
     this.editing.update((on) => !on);
+  }
+
+  protected toggleSteps(): void {
+    this.editing.set(false);
+    this.stepping.update((on) => !on);
   }
 
   protected reset(): void {

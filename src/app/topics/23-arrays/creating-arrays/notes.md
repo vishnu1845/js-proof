@@ -1,6 +1,8 @@
 ## Definition
 
-An **array** is an ordered list of values, stored at numeric **indexes** starting at `0`. Arrays are objects (`typeof [] === 'object'`; use `Array.isArray` to check) with a special `length` and many built-in methods. You create them with a **literal** `[a, b]` (the usual way), with **`Array.of(...items)`** and **`Array.from(source, mapFn)`** (both ES2015), or with spread `[...iterable]`. The old `new Array(n)` constructor has a trap: a single number means **length**, not an item.
+An **array** is an ordered list of values, with indexes that start at `0`.
+
+The usual way to make one is a **literal**: `[a, b]`. Others are **`Array.of(...items)`**, **`Array.from(source, mapFn)`** and spread, `[...iterable]`.
 
 ## Example
 
@@ -22,6 +24,8 @@ console.log(squares, zeros, Array.isArray(crew), typeof crew);
 ```
 
 ## How it works
+
+Arrays are objects (`typeof [] === 'object'`; use `Array.isArray` to check) with a special `length` and many built-in methods. `Array.of` and `Array.from` came with ES2015. The old `new Array(n)` constructor has a trap: a single number means **length**, not an item.
 
 **`new Array(...)` changes meaning with its arguments:**
 

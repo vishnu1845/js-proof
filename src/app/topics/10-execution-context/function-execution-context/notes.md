@@ -1,6 +1,8 @@
 ## Definition
 
-Every time a function is **called**, the engine creates a new **function [[execution-context|execution context]]** for that call. It holds the call's parameters and local variables, the `arguments` object (for regular functions), the `this` value for this call, and a link to the environment where the function was **defined**. When the function returns, its context is removed from the [[call-stack|call stack]].
+Every function **call** gets its own new [[execution-context|execution context]]. It leaves the [[call-stack|call stack]] when the function returns.
+
+It holds the call's parameters and local variables, the `arguments` object (for regular functions), the `this` value for this call, and a link to the environment where the function was **defined**.
 
 ## Example
 

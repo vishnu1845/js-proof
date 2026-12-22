@@ -1,6 +1,8 @@
 ## Definition
 
-**`Reflect`** (ES2015) is a built-in object with one function for each [[proxy|Proxy]] trap: `Reflect.get`, `Reflect.set`, `Reflect.has`, `Reflect.deleteProperty`, `Reflect.ownKeys`, `Reflect.defineProperty`, `Reflect.apply`, `Reflect.construct` and the rest. Each one performs the **default** version of that operation. That makes it the natural way to forward an operation from a trap, and a cleaner functional API for things like `in`, `delete` and `new`.
+**`Reflect`** has one function for every [[proxy|Proxy]] trap and does the normal version of that operation.
+
+That makes it the natural way to forward an operation from a trap, and a cleaner functional API for things like `in`, `delete` and `new`.
 
 ## Example
 

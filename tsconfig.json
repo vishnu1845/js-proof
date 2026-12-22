@@ -24,8 +24,14 @@
       "@layout/*": [
         "./src/app/layout/*"
       ],
+      "@interview/*": [
+        "./src/app/interview/*"
+      ],
       "@practice/*": [
         "./src/app/practice/*"
+      ],
+      "@problems/*": [
+        "./src/app/problems/*"
       ],
       "@shared/*": [
         "./src/app/shared/*"

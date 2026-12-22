@@ -1,6 +1,8 @@
 ## Definition
 
-**Immutability** means not changing data once it's created: to "update" something, you make a **new** version with the change and leave the old one as it was. In JavaScript this is a habit, not a language rule: objects and arrays are mutable, `const` only stops reassignment, and you get immutable updates with copying tools like spread, the non-mutating array methods (ES2023) and `structuredClone`.
+**Immutability** means you never change data. You make a new copy with the change.
+
+In JavaScript this is a habit, not a language rule: objects and arrays are mutable, `const` only stops reassignment, and you get immutable updates with copying tools like spread, the non-mutating array methods (ES2023) and `structuredClone`.
 
 ## Example
 

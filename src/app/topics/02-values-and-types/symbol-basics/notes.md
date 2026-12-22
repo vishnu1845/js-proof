@@ -1,6 +1,8 @@
 ## Definition
 
-A **symbol** (ES2015) is a [[primitive|primitive]] value that is guaranteed to be **unique**. `Symbol('id')` creates a new one every time; the text is only a description for debugging. Symbols are mostly used as **property keys** that can never clash with other keys, and that ordinary loops, `Object.keys` and `JSON.stringify` skip.
+A **symbol** is a unique value, used mostly as an object key that can't clash with other keys.
+
+`Symbol('id')` creates a new one every time; the text is only a description for debugging. Ordinary loops, `Object.keys` and `JSON.stringify` skip symbol keys.
 
 ## Example
 

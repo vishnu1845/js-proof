@@ -1,6 +1,8 @@
 ## Definition
 
-The **nullish coalescing operator** `a ?? b` (ES2020) returns `b` only when `a` is **`null` or `undefined`**; for every other value, including `0`, `''`, `false` and `NaN`, it returns `a`. It's the right tool for default values when those "[[falsy|falsy]] but valid" values must be kept.
+**`??`** gives the right value only when the left one is `null` or `undefined`.
+
+Other [[falsy|falsy]] values, like `0`, `''` and `false`, are kept. That makes it the right tool for default values. It came with ES2020.
 
 ## Example
 

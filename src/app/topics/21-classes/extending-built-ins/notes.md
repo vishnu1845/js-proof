@@ -1,6 +1,8 @@
 ## Definition
 
-`extends` works with built-in [[class|classes]] too: `class Crew extends Array`, `class AppError extends Error`, `class DefaultMap extends Map`. The subclass gets all the built-in behaviour (array `length`, error stack traces, Map storage) plus your own methods. This is something ES5 [[constructor-function|constructor functions]] couldn't do properly, because only the built-in constructor can create the special internal object, and `super()` lets it do that.
+You can **extend built-in [[class|classes]]**: `class AppError extends Error`.
+
+The subclass gets all the built-in behaviour (array `length`, error stack traces, Map storage) plus your own methods.
 
 ## Example
 

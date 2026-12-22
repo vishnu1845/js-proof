@@ -1,6 +1,8 @@
 ## Definition
 
-`Object.defineProperty(obj, key, descriptor)` (ES5) creates or changes a property with **exact control over its attributes**. `Object.defineProperties(obj, descriptors)` does several at once, and `Object.getOwnPropertyDescriptors(obj)` (ES2017) reads them all. Any flag you leave out of a **new** property defaults to `false`; for an **existing** property, only the attributes you pass change.
+**`Object.defineProperty()`** creates or changes a property and lets you set its flags.
+
+`Object.defineProperties(obj, descriptors)` does several at once, and `Object.getOwnPropertyDescriptors(obj)` (ES2017) reads them all. Any flag you leave out of a **new** property defaults to `false`; for an **existing** property, only the attributes you pass change.
 
 ## Example
 

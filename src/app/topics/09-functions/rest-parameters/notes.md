@@ -1,6 +1,8 @@
 ## Definition
 
-A **rest parameter** (ES2015), written `...name` as the **last** parameter, collects all remaining arguments into a **real array**. Before it, functions used the **`arguments`** object: an array-like list of every argument, available in regular functions (not [[arrow-function|arrow functions]]). In new code, use rest parameters.
+A **rest parameter** (`...name`) collects all remaining arguments into one array. It must be last.
+
+Before it, functions used the **`arguments`** object: an array-like list of every argument, available in regular functions (not [[arrow-function|arrow functions]]). In new code, use rest parameters.
 
 ## Example
 

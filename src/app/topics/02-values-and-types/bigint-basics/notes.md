@@ -1,6 +1,8 @@
 ## Definition
 
-A **bigint** (ES2020) is a whole number of any size, written with an `n` at the end: `10n`. Normal numbers lose precision above `Number.MAX_SAFE_INTEGER` (2⁵³ − 1, about 9 quadrillion); bigints stay exact however big they get. They are their own [[primitive|primitive]] type: `typeof 10n` is `'bigint'`.
+A **bigint** is a whole number of any size, written with an `n` at the end: `10n`.
+
+Normal numbers lose precision above `Number.MAX_SAFE_INTEGER` (2⁵³ − 1, about 9 quadrillion); bigints stay exact however big they get. They are their own [[primitive|primitive]] type: `typeof 10n` is `'bigint'`.
 
 ## Example
 

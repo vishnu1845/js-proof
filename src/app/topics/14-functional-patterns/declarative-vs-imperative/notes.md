@@ -1,6 +1,8 @@
 ## Definition
 
-**Imperative** code says **how** to do something, step by step: create a variable, loop, check, push, return. **Declarative** code says **what** you want, and leaves the steps to well-known building blocks: `filter` the active users, `map` them to names, `join` with commas. Both produce the same result; declarative code usually reads closer to the intent.
+**Imperative** code says how to do it, step by step. **Declarative** code says what you want.
+
+A `for` loop with `push` is imperative. `filter` and `map` are declarative, and usually easier to read.
 
 ## Example
 

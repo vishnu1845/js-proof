@@ -1,6 +1,8 @@
 ## Definition
 
-**`arr.at(index)`** (ES2022) reads the item at `index`, where a **negative index counts from the end**: `at(-1)` is the last item, `at(-2)` the one before. It returns `undefined` when the index is out of range. Strings and typed arrays have `at` too. Bracket access doesn't do this: `arr[-1]` looks for a property literally named `"-1"`.
+**`at(-1)`** gives the last item: negative indexes count from the end.
+
+It returns `undefined` when the index is out of range. Bracket access doesn't do this: `arr[-1]` looks for a property literally named `"-1"`.
 
 ## Example
 

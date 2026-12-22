@@ -22,23 +22,21 @@ export const classesTopic: Topic = {
   // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
   lessons: [
     { slug: 'class-syntax', title: 'Class syntax is (mostly) sugar', es: 'es2015' },
-    { slug: 'constructor-and-methods', title: 'constructor and methods', es: 'es2022' },
+    { slug: 'constructor-and-methods', title: 'constructor and methods' },
     { slug: 'class-fields', title: 'Public class fields', es: 'es2022' },
     { slug: 'private-fields', title: 'Private #fields and #methods', es: 'es2022' },
     { slug: 'private-in-check', title: '#field in obj brand checks', es: 'es2022' },
     { slug: 'static-members', title: 'static members and static blocks', es: 'es2022' },
-    { slug: 'accessors-in-classes', title: 'get / set in classes', es: 'es2022' },
-    { slug: 'extends-and-super', title: 'extends and super', es: 'es2022' },
+    { slug: 'accessors-in-classes', title: 'get / set in classes' },
+    { slug: 'extends-and-super', title: 'extends and super' },
     {
       slug: 'extending-built-ins',
       title: 'Extending Array, Error and other built-ins',
-      es: 'es2022',
     },
-    { slug: 'mixins', title: 'Mixins', es: 'es2022' },
+    { slug: 'mixins', title: 'Mixins' },
     {
       slug: 'class-vs-function',
       title: 'Class vs constructor function: the real differences',
-      es: 'es2015',
     },
   ],
   content: () => import('./lessons'),

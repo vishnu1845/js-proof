@@ -11,6 +11,22 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   {
+    path: 'interview/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      const { QUESTIONS } = await import('@interview/question-list');
+      return QUESTIONS.map(({ slug }) => ({ slug }));
+    },
+  },
+  {
+    path: 'problems/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      const { PROBLEMS } = await import('@problems/problem-list');
+      return PROBLEMS.map(({ slug }) => ({ slug }));
+    },
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender,
   },

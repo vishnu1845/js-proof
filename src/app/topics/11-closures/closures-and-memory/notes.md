@@ -1,6 +1,8 @@
 ## Definition
 
-A [[closure]] keeps the variables it uses alive for as long as the function itself can still be reached. That's how state survives between calls. It also means memory you no longer need stays in use until every function that can reach it is gone. Then the [[garbage-collection|garbage collector]] frees it.
+A [[closure]] keeps its variables in **memory** for as long as the function can be reached.
+
+It also means memory you no longer need stays in use until every function that can reach it is gone. Then the [[garbage-collection|garbage collector]] frees it.
 
 ## Example
 

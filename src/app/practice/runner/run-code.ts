@@ -17,6 +17,8 @@ export interface RunOptions {
   /** Max time for the synchronous part (catches infinite loops). */
   syncLimitMs?: number;
   testTimeoutMs?: number;
+  /** The code is instrumented (steps/instrument.ts): record its steps. Worker runs only. */
+  steps?: boolean;
 }
 
 export interface LogLine {
@@ -40,6 +42,39 @@ export interface CodeError {
   inTests: boolean;
 }
 
+/** A variable's value as data the step-through view can draw. */
+export interface Snapshot {
+  kind: 'value' | 'string' | 'array' | 'set' | 'map' | 'object' | 'tdz';
+  /** The value as the console would print it. */
+  text: string;
+  /** array, set, string: one text per item. */
+  items?: string[];
+  /** map, object: [key, value] texts. */
+  entries?: [string, string][];
+  /** How many items were left out. */
+  more?: number;
+}
+
+export interface StepVariable {
+  name: string;
+  /** It belongs to a function (or the file) around the one that's running: a closure variable. */
+  outside: boolean;
+  value: Snapshot;
+}
+
+/** One moment of a run: the line about to run (or the value being returned) and all variables. */
+export interface Step {
+  line: number;
+  /** loop: a new round starts. return: `value` is on its way back. end: the main code is done. */
+  kind: 'line' | 'loop' | 'return' | 'end';
+  frame: number;
+  stack: { id: number; name: string }[];
+  vars: StepVariable[];
+  /** How many console lines were printed before this step. */
+  logs: number;
+  value?: string;
+}
+
 export interface RunResult {
   ok: boolean;
   logs: LogLine[];
@@ -49,6 +84,10 @@ export interface RunResult {
   stopped: 'sync-limit' | 'total-limit' | null;
   timersLeft: number;
   ms: number;
+  /** Only for runs with `steps`. */
+  steps?: Step[];
+  /** The run took more steps than we record. */
+  stepsTruncated?: boolean;
 }
 
 export type RunEvent = { type: 'log'; line: LogLine } | { type: 'clear' };
@@ -68,6 +107,7 @@ const DEFAULTS = {
   settleMs: 2000,
   syncLimitMs: 2500,
   testTimeoutMs: 2000,
+  steps: false,
 };
 
 export function runCode(
@@ -151,11 +191,12 @@ function runInWorker(
       totalLimit,
     );
 
+    let recorded: Pick<RunResult, 'steps' | 'stepsTruncated'> = {};
     function finish(result: RunResult) {
       clearTimeout(syncTimer);
       clearTimeout(totalTimer);
       worker.terminate(); // a stuck worker dies here, the page never freezes
-      resolve(result);
+      resolve({ ...recorded, ...result });
     }
 
     worker.onmessage = (e: MessageEvent) => {
@@ -163,6 +204,8 @@ function runInWorker(
       if (msg.type === 'phase') {
         clearTimeout(syncTimer);
         syncTimer = 0 as unknown as ReturnType<typeof setTimeout>;
+      } else if (msg.type === 'steps') {
+        recorded = { steps: msg.steps, stepsTruncated: msg.truncated };
       } else if (msg.type === 'done') {
         const done = msg as DoneMessage;
         finish({
@@ -197,6 +240,7 @@ function runInWorker(
       mode: o.mode,
       settleMs: o.settleMs,
       testTimeoutMs: o.testTimeoutMs,
+      steps: o.steps,
     });
   });
 }

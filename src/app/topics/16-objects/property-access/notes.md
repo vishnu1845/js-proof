@@ -1,6 +1,8 @@
 ## Definition
 
-**Dot notation** (`obj.name`) reads a property whose name is written directly in the code and is a valid identifier. **Bracket notation** (`obj[expression]`) evaluates the expression, converts it to a string (or [[symbol|symbol]]), and uses that as the key: needed for keys with spaces or dashes, keys stored in variables, and keys computed at runtime. Reading a missing property gives `undefined`; reading a property **of** `undefined` or `null` throws a `TypeError`.
+Use the **dot** when you know the name, and **brackets** when the key is in a variable or has spaces.
+
+A missing property gives `undefined`.
 
 ## Example
 
@@ -27,6 +29,8 @@ TypeError
 ```
 
 ## How it works
+
+With dots the name must be a valid identifier. With brackets the expression is converted to a string (or [[symbol|symbol]]) and used as the key: needed for keys with spaces or dashes, keys stored in variables, and keys computed at runtime. Reading a property **of** `undefined` or `null` throws a `TypeError`.
 
 **Dot = fixed name, bracket = computed name.** `ninja.field` looks for a property literally called `"field"`; `ninja[field]` looks for the property named by the **value** of `field`. Mixing them up is one of the most common beginner bugs (see `countBy` in lesson 1).
 

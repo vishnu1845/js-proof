@@ -1,0 +1,311 @@
+import type { QuestionGroup } from './question.model';
+
+// THE 40 QUESTIONS, few on purpose: if you can answer these, you can answer their many variations.
+// The answers live in questions/<slug>.md (docs/CONTENT-GUIDE.md). `lessons` and `problems` are the
+// pages to open when an answer isn't clear yet.
+export const QUESTION_GROUPS: readonly QuestionGroup[] = [
+  {
+    id: 'basics',
+    title: 'The basics',
+    questions: [
+      {
+        slug: 'var-let-const',
+        question: 'What is the difference between var, let and const?',
+        lessons: [
+          '/variables-and-scope/let-const-var',
+          '/variables-and-scope/const-is-not-immutable',
+        ],
+        problems: [],
+      },
+      {
+        slug: 'hoisting',
+        question: 'What is hoisting?',
+        lessons: ['/variables-and-scope/hoisting', '/variables-and-scope/temporal-dead-zone'],
+        problems: [],
+      },
+      {
+        slug: 'data-types',
+        question: 'Which data types does JavaScript have?',
+        lessons: ['/values-and-types/seven-primitives', '/values-and-types/primitives-vs-objects'],
+        problems: [],
+      },
+      {
+        slug: 'equality',
+        question: 'What is the difference between == and ===?',
+        lessons: [
+          '/coercion-and-equality/strict-equality',
+          '/coercion-and-equality/loose-equality',
+        ],
+        problems: [],
+      },
+      {
+        slug: 'type-coercion',
+        question: 'What is type coercion?',
+        lessons: [
+          '/coercion-and-equality/what-is-coercion',
+          '/coercion-and-equality/truthy-and-falsy',
+        ],
+        problems: [],
+      },
+      {
+        slug: 'null-vs-undefined',
+        question: 'What is the difference between null and undefined?',
+        lessons: ['/values-and-types/null-vs-undefined', '/operators/nullish-coalescing'],
+        problems: [],
+      },
+      {
+        slug: 'pass-by-value',
+        question: 'Does JavaScript pass by value or by reference?',
+        lessons: [
+          '/references-and-copying/value-vs-reference',
+          '/references-and-copying/mutation-traps',
+        ],
+        problems: [],
+      },
+    ],
+  },
+  {
+    id: 'functions',
+    title: 'Functions and scope',
+    questions: [
+      {
+        slug: 'closures',
+        question: 'What is a closure?',
+        lessons: ['/closures/what-is-a-closure', '/closures/closure-use-cases'],
+        problems: ['debounce', 'memoize'],
+      },
+      {
+        slug: 'closures-in-loops',
+        question: 'Why does a var loop with setTimeout print the same number?',
+        lessons: ['/closures/closures-in-loops'],
+        problems: [],
+      },
+      {
+        slug: 'this',
+        question: 'How does this work?',
+        lessons: ['/this-keyword/this-is-decided-at-call-time', '/this-keyword/lost-this'],
+        problems: [],
+      },
+      {
+        slug: 'call-apply-bind',
+        question: 'What is the difference between call, apply and bind?',
+        lessons: ['/call-apply-bind/call', '/call-apply-bind/bind-polyfill'],
+        problems: ['curry'],
+      },
+      {
+        slug: 'arrow-functions',
+        question: 'How are arrow functions different from normal functions?',
+        lessons: ['/functions/arrow-functions', '/this-keyword/arrow-this'],
+        problems: [],
+      },
+      {
+        slug: 'execution-context',
+        question: 'What is an execution context, and what is the call stack?',
+        lessons: ['/execution-context/what-is-execution-context', '/execution-context/call-stack'],
+        problems: [],
+      },
+      {
+        slug: 'pure-functions',
+        question: 'What is a pure function?',
+        lessons: [
+          '/functional-patterns/pure-functions',
+          '/functional-patterns/higher-order-functions',
+        ],
+        problems: ['memoize'],
+      },
+    ],
+  },
+  {
+    id: 'objects',
+    title: 'Objects and classes',
+    questions: [
+      {
+        slug: 'prototypes',
+        question: 'How does prototypal inheritance work?',
+        lessons: ['/prototypes/what-is-a-prototype', '/prototypes/prototype-chain'],
+        problems: [],
+      },
+      {
+        slug: 'new-keyword',
+        question: 'What does new do?',
+        lessons: ['/prototypes/what-new-does', '/prototypes/constructor-functions'],
+        problems: [],
+      },
+      {
+        slug: 'classes',
+        question: 'What are classes in JavaScript?',
+        lessons: ['/classes/class-syntax', '/classes/class-vs-function'],
+        problems: ['event-emitter'],
+      },
+      {
+        slug: 'shallow-deep-copy',
+        question: 'What is the difference between a shallow and a deep copy?',
+        lessons: ['/references-and-copying/shallow-copy', '/references-and-copying/deep-copy'],
+        problems: ['deep-clone'],
+      },
+      {
+        slug: 'map-vs-object',
+        question: 'When do you use a Map instead of an object?',
+        lessons: ['/objects/property-order'],
+        problems: ['two-sum'],
+      },
+    ],
+  },
+  {
+    id: 'arrays',
+    title: 'Arrays and loops',
+    questions: [
+      {
+        slug: 'array-methods',
+        question: 'What is the difference between map, filter, reduce and forEach?',
+        lessons: [
+          '/functional-patterns/higher-order-functions',
+          '/functional-patterns/declarative-vs-imperative',
+        ],
+        problems: ['array-reduce'],
+      },
+      {
+        slug: 'mutating-methods',
+        question: 'Which array methods change the original array?',
+        lessons: ['/arrays/slice-vs-splice', '/arrays/add-and-remove'],
+        problems: ['rotate-array'],
+      },
+      {
+        slug: 'for-in-vs-for-of',
+        question: 'What is the difference between for...in and for...of?',
+        lessons: ['/control-flow/for-in-vs-for-of', '/objects/keys-values-entries'],
+        problems: [],
+      },
+      {
+        slug: 'spread-rest-destructuring',
+        question: 'What is the difference between spread and rest?',
+        lessons: [
+          '/destructuring-spread-rest/spread',
+          '/destructuring-spread-rest/rest-in-destructuring',
+        ],
+        problems: [],
+      },
+    ],
+  },
+  {
+    id: 'async',
+    title: 'Async JavaScript',
+    questions: [
+      {
+        slug: 'event-loop',
+        question: 'How does the event loop work?',
+        lessons: ['/event-loop/single-thread', '/event-loop/task-queue'],
+        problems: [],
+      },
+      {
+        slug: 'output-order',
+        question: 'In which order does this async code print?',
+        lessons: ['/event-loop/ordering-puzzles', '/event-loop/microtask-queue'],
+        problems: [],
+      },
+      {
+        slug: 'promises',
+        question: 'What is a promise?',
+        lessons: ['/promises/why-promises', '/promises/then-catch-finally'],
+        problems: ['promise-all'],
+      },
+      {
+        slug: 'async-await',
+        question: 'What is async/await, and how do you run things in parallel?',
+        lessons: ['/promises/chaining'],
+        problems: ['async-pool'],
+      },
+      {
+        slug: 'promise-combinators',
+        question: 'What is the difference between Promise.all, allSettled, race and any?',
+        lessons: ['/promises/promise-states'],
+        problems: ['promise-all'],
+      },
+      {
+        slug: 'async-errors',
+        question: 'How do you handle errors in async code?',
+        lessons: ['/promises/error-propagation', '/promises/unhandled-rejections'],
+        problems: [],
+      },
+      {
+        slug: 'debounce-vs-throttle',
+        question: 'What is the difference between debounce and throttle?',
+        lessons: ['/closures/closure-use-cases'],
+        problems: ['debounce', 'throttle'],
+      },
+      {
+        slug: 'race-conditions',
+        question: 'An old search result replaces a new one. How do you fix it?',
+        lessons: ['/promises/creating-promises'],
+        problems: ['debounce'],
+      },
+    ],
+  },
+  {
+    id: 'browser',
+    title: 'In the browser',
+    questions: [
+      {
+        slug: 'event-delegation',
+        question: 'What is event bubbling, and what is event delegation?',
+        lessons: [],
+        problems: ['event-emitter'],
+      },
+      {
+        slug: 'web-storage',
+        question: 'What is the difference between localStorage, sessionStorage and cookies?',
+        lessons: [],
+        problems: [],
+      },
+      {
+        slug: 'script-loading',
+        question: 'What is the difference between async and defer?',
+        lessons: ['/how-javascript-runs/script-vs-module'],
+        problems: [],
+      },
+      { slug: 'cors', question: 'What is CORS?', lessons: [], problems: [] },
+      {
+        slug: 'xss',
+        question: 'What is XSS, and how do you prevent it?',
+        lessons: [],
+        problems: [],
+      },
+    ],
+  },
+  {
+    id: 'deeper',
+    title: 'Going deeper',
+    questions: [
+      {
+        slug: 'modules',
+        question: 'What is the difference between ES modules and CommonJS?',
+        lessons: ['/how-javascript-runs/script-vs-module', '/closures/module-pattern'],
+        problems: [],
+      },
+      {
+        slug: 'memory-leaks',
+        question: 'What causes a memory leak in JavaScript?',
+        lessons: ['/closures/closures-and-memory'],
+        problems: [],
+      },
+      {
+        slug: 'generators',
+        question: 'What are iterators and generators?',
+        lessons: ['/symbols-and-metaprogramming/well-known-symbols'],
+        problems: ['fibonacci'],
+      },
+      {
+        slug: 'modern-javascript',
+        question: 'Which new JavaScript features do you use?',
+        lessons: ['/how-javascript-runs/es-versions', '/how-javascript-runs/ecmascript-and-tc39'],
+        problems: ['merge-intervals'],
+      },
+    ],
+  },
+];
+
+export const QUESTIONS = QUESTION_GROUPS.flatMap((group) => group.questions);
+
+export function findQuestion(slug: string) {
+  return QUESTIONS.find((question) => question.slug === slug);
+}

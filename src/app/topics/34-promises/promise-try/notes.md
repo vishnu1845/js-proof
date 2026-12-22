@@ -1,6 +1,8 @@
 ## Definition
 
-`Promise.try(fn, ...args)` (ES2025) calls `fn(...args)` **right away** and always returns a [[promise|promise]]: fulfilled with what `fn` returns, following it if `fn` returns a promise, and **rejected** if `fn` throws synchronously. It gives one way to start a chain from a function that might be sync or async, so every error ends up in the same `catch`.
+**`Promise.try(fn)`** runs a function and always gives you a [[promise|promise]], even if it throws.
+
+It gives one way to start a chain from a function that might be sync or async, so every error ends up in the same `catch`.
 
 ## Example
 

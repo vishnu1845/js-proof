@@ -1,6 +1,8 @@
 ## Definition
 
-`&&` (AND), `||` (OR) and `!` (NOT) are the **logical operators**. `!` always returns a boolean. But `&&` and `||` return **one of their operands**, not necessarily `true` or `false`: `a || b` gives `a` if it's [[truthy]], otherwise `b`; `a && b` gives `a` if it's [[falsy]], otherwise `b`. Both **short-circuit**: they don't evaluate the right side if the left side already decides.
+**`&&`** gives the first [[falsy]] value, **`||`** gives the first [[truthy]] value, and **`!`** gives the opposite boolean.
+
+So `&&` and `||` return one of their values, not always a boolean. If no value fits, they return the last one. Both **short-circuit**: the right side doesn't run if the left side already decides.
 
 ## Example
 

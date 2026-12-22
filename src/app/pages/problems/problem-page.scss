@@ -1,0 +1,167 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+  max-width: 56rem;
+}
+
+.crumbs {
+  margin-bottom: calc(var(--space-5) * -1);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.position {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--fs-sm);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.is-solved {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+// THE FOUR PARTS
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-4);
+
+  > * {
+    width: 100%;
+  }
+
+  > .btn {
+    width: auto;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--fs-lg);
+  }
+
+  h3 {
+    font-size: var(--fs-base);
+  }
+}
+
+.no {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: var(--on-gradient);
+  font-size: var(--fs-sm);
+  place-items: center;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+// EXAMPLES: call → result, and why
+.examples {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  code {
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow-wrap: anywhere;
+  }
+
+  .returns code {
+    color: var(--accent);
+  }
+
+  .why {
+    width: 100%;
+    color: var(--text-muted);
+    font-size: inherit;
+  }
+}
+
+.ask {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-muted);
+
+  h3 {
+    color: var(--text);
+  }
+}
+
+// APPROACHES
+.approach summary {
+  flex-wrap: wrap;
+}
+
+.approach-name {
+  flex: 1 1 12rem;
+}
+
+.cost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+
+  code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: inherit;
+  }
+}
+
+.approach-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-4);
+
+  > :not(button) {
+    width: 100%;
+  }
+}
+
+.player {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}

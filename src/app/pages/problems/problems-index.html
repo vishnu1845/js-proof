@@ -1,0 +1,96 @@
+<header class="intro">
+  <h1>Problems: {{ total }} that teach the rest</h1>
+  <p class="lead">
+    You don't need 500 problems. You need the patterns behind them. Try each one first, then compare
+    the solutions and watch the code run step by step, with your own input.
+  </p>
+  <div class="today">
+    <p>
+      <strong>{{ solvedCount() }}</strong>
+      of {{ total }} solved
+    </p>
+    <a class="btn btn-primary" [routerLink]="['/problems', nextUp().slug]">
+      {{ solvedCount() ? 'Next: ' + nextUp().title : 'Start with ' + nextUp().title }}
+    </a>
+  </div>
+</header>
+
+@for (track of tracks; track track.id) {
+  <section class="track" [attr.aria-labelledby]="track.id">
+    <h2 [id]="track.id">{{ track.title }}</h2>
+    <p class="hint">{{ track.text }}</p>
+    <ol>
+      @for (problem of track.problems; track problem.slug) {
+        <li>
+          <a [routerLink]="['/problems', problem.slug]">
+            <span class="state" [class.is-solved]="status()[problem.slug] === 'solved'">
+              @if (status()[problem.slug] === 'solved') {
+                <ng-icon name="lucideCircleCheck" aria-label="Solved" />
+              } @else if (status()[problem.slug] === 'tried') {
+                <ng-icon name="lucidePencil" aria-label="Started" />
+              }
+            </span>
+            <span class="title">{{ problem.title }}</span>
+            <span class="pattern">{{ problem.pattern }}</span>
+            <span class="level">{{ problem.level }}</span>
+          </a>
+        </li>
+      }
+    </ol>
+  </section>
+}
+
+<section class="track" aria-labelledby="clues">
+  <h2 id="clues">Which pattern do I use?</h2>
+  <p class="hint">Listen to the words in the question. They often give the idea away.</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">When you hear</th>
+          <th scope="col">Think of</th>
+          <th scope="col">Learn it with</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of clues; track item.clue) {
+          <tr>
+            <td>{{ item.clue }}</td>
+            <td>
+              <strong>{{ item.idea }}</strong>
+            </td>
+            <td>
+              <a [routerLink]="['/problems', item.slug]">{{ item.problem }}</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="track" aria-labelledby="steps">
+  <h2 id="steps">What to do when the interviewer says "go"</h2>
+  <ol class="steps">
+    <li>
+      <strong>Repeat the task</strong>
+      in your own words, and ask about the edge cases.
+    </li>
+    <li>
+      <strong>Say one example</strong>
+      with its input and result.
+    </li>
+    <li>
+      <strong>Say the simple solution first</strong>
+      and its cost, even if it is slow.
+    </li>
+    <li>
+      <strong>Look for the repeated work</strong>
+      and remove it. Then write the code, and talk while you type.
+    </li>
+    <li>
+      <strong>Test it yourself</strong>
+      with the example, an empty input and one odd case, before you say "done".
+    </li>
+  </ol>
+</section>

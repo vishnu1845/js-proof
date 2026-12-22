@@ -1,6 +1,8 @@
 ## Definition
 
-An **[[arrow-function|arrow function]]** (ES2015) is a short way to write a function expression: `(params) => expression` or `(params) => { statements }`. With an expression body, its value is **returned automatically**. Arrow functions also have **no own `this`, `arguments` or `prototype`**, and can't be used with `new`.
+An **[[arrow-function|arrow function]]** is a shorter function without its own `this`: it uses the `this` around it.
+
+With one expression, the value is returned automatically. Arrow functions also have no own `arguments` or `prototype`, and can't be used with `new`.
 
 ## Example
 

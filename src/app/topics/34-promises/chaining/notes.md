@@ -1,6 +1,8 @@
 ## Definition
 
-Every `then` returns a **new [[promise|promise]]**, settled by what its callback does: **return a value** and the new promise fulfils with it; **return a promise** and the new promise waits for it and takes its result; **throw** and the new promise rejects. Linking `then`s this way is a **promise chain**: each step gets the previous step's result.
+Every **`then`** returns a new [[promise|promise]], so the next step gets the result of the one before.
+
+If you return a promise, the chain waits for it. If you throw, the chain jumps to the next `catch`.
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-**Recursive data** is data that contains smaller pieces of the **same shape**: nested arrays, trees (a node with child nodes), JSON objects inside objects, folders inside folders, comments with replies, the DOM. Recursive functions fit it naturally: handle the current piece, then call yourself on each child.
+**Recursive data** contains smaller pieces of the same shape, like folders inside folders.
+
+Other examples are trees, nested arrays, comments with replies and the DOM. Recursive functions fit it naturally: handle the current piece, then call yourself on each child.
 
 ## Example
 

@@ -1,6 +1,8 @@
 ## Definition
 
-**Arrow functions** (ES2015) don't have their own `this`. Inside an arrow, `this` is simply the `this` of the code **around** it, where the arrow was written, looked up like any outer variable. None of the four rules apply to it: not a method call, not `call`/`apply`/`bind`, not `new`.
+An **arrow function** has no own `this`: it uses the `this` of the code around it.
+
+None of the four rules apply to it: not a method call, not `call`/`apply`/`bind`, not `new`.
 
 ## Example
 

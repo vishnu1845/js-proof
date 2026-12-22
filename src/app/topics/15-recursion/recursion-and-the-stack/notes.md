@@ -1,6 +1,8 @@
 ## Definition
 
-Every recursive call is a normal function call: it gets its **own [[execution-context|execution context]]** on the [[call-stack|call stack]] (Topic 10), with its own parameters and local variables, and it waits there until the call it made returns. Recursion goes **down** as calls are pushed and comes back **up** as they return. The deeper it goes, the more stack it uses, up to the engine's limit.
+Every recursive call gets its own place on the **[[call-stack|call stack]]** and waits there until the next call returns.
+
+The deeper it goes, the more stack it uses.
 
 ## Example
 
@@ -21,6 +23,8 @@ console.log(depth(3));
 ```
 
 ## How it works
+
+Each call has its own parameters and local variables. Recursion goes **down** as calls are pushed and comes back **up** as they return, until it reaches the end or the engine's limit.
 
 When `depth(3)` calls `depth(2)`, the first call **pauses** with its `label` still saved. Four contexts sit on the stack at the deepest point; then each returns its array to the one below it.
 

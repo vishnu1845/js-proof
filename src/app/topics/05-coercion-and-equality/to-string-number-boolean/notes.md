@@ -1,6 +1,8 @@
 ## Definition
 
-The spec defines three conversion operations that every [[type-coercion|coercion]] uses. **ToString** turns a value into text. **ToNumber** turns it into a number (or `NaN` when that's impossible). **ToBoolean** turns it into `true` or `false`. `String()`, `Number()` and `Boolean()` call them directly, and operators call them for you.
+Every conversion is one of three: **to string**, **to number** or **to boolean**.
+
+You ask for them with `String()`, `Number()` and `Boolean()`, and operators do them for you. A conversion to a number gives `NaN` when it's impossible.
 
 ## Example
 

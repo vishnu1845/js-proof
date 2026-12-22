@@ -1,6 +1,8 @@
 ## Definition
 
-**Private state** is data that only certain functions can read or change. A [[closure]] gives it for free: keep the data in a variable inside a function, and hand out only the functions that use it. No other code can reach the variable at all.
+**Private state** is data that only certain functions can reach. A closure gives you that.
+
+A [[closure]] gives it for free: keep the data in a variable inside a function, and hand out only the functions that use it. No other code can reach the variable at all.
 
 ## Example
 

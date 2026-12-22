@@ -1,6 +1,8 @@
 ## Definition
 
-`typeof value` returns a string naming the value's type: `'string'`, `'number'`, `'bigint'`, `'boolean'`, `'undefined'`, `'symbol'`, `'function'` or `'object'`. It has two famous quirks: `typeof null` is `'object'` (a bug kept for compatibility), and functions get their own answer, `'function'`, even though they are objects.
+**`typeof`** returns the type of a value as a string.
+
+The answers are `'string'`, `'number'`, `'bigint'`, `'boolean'`, `'undefined'`, `'symbol'`, `'function'` and `'object'`. Two are surprising: `typeof null` is `'object'` (an old bug), and functions give `'function'`, although they are objects.
 
 ## Example
 

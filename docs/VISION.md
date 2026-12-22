@@ -2,7 +2,7 @@
 
 **JavaScript, proven. Read it, run it, write it.**
 
-JSProof is a free, open-source JavaScript course where every example runs live in your browser and every lesson ends with practice: you write real code, run it, and tests tell you if it works. Hints unlock one at a time, and the solution stays hidden until you ask for it, and can be hidden again.
+JSProof is a free, open-source JavaScript course where every example runs live in your browser and every lesson ends with practice: you write real code, run it, and tests tell you if it works. Hints unlock one at a time, and the solution stays hidden until you ask for it, and can be hidden again. Then 40 interview questions and 30 coding problems get you ready for the interview, and a player shows any of that code running step by step.
 
 The market research behind this is in `docs/research/JS-RnD-Report.md` (18 Dec 2026). This file is the short version plus the decisions made since.
 
@@ -26,7 +26,8 @@ AI chat now answers "how do I…" questions, so plain written tutorials are losi
 2. **Every example is runnable and editable.** No more `// Expected output: …` comments: press Run to see what *your* browser prints, press Edit to change it. Any example opens in the full Playground.
 3. **Proven in three engines.** CI runs every example and every exercise in Chromium (V8), Firefox (SpiderMonkey) and WebKit (JavaScriptCore). When they differ, the page says so.
 4. **Correct about what's new.** Every lesson carries the ES edition it needs, checked against TC39's finished-proposals table. A generated `/es` timeline (ES5 → ES2027) checks support live in your browser. (Many blogs still call Temporal and `using` ES2026; they are ES2027.)
-5. **Built for how people actually get hired.** The syllabus ends with output puzzles, polyfills, machine coding and patterns, all as runnable practice.
+5. **Watch it run.** Press Step on an example or a solution and see the next line, every variable, array pointers and the call stack, forwards and backwards, with your own input. It is a recording of the real run, not a drawing.
+6. **Built for how people actually get hired.** 40 questions, not 400: a 30-second answer to say out loud, a runnable proof, the trap, the follow-ups, and a review that brings back what you missed. 30 problems, not 500: one per pattern or classic, from the simple solution to the best one.
 
 ## Decisions (Dec 2026)
 
@@ -34,11 +35,11 @@ AI chat now answers "how do I…" questions, so plain written tutorials are losi
 | --- | --- | --- |
 | Name | **JSProof** (working name; folder `js-proof`) | Says the difference; "JS Mastery" belongs to a 1.3M-subscriber YouTube brand. A quick search found no clash; check the domain and GitHub name before launch |
 | Framework | **Angular 22, on NgMastery's shell** | Most of the platform exists (registry, sidebar, search, glossary, notes pipeline, SSR, design system, CI). Also shows Vishnu's Angular in a second project |
-| "Say it like this" interview answers | **Removed** for JSProof | JavaScript is learned by doing: the Practice Lab replaces memorised answers. No `/interview` page, no recordings |
+| Interview answers | **40 questions, each with a runnable proof** (changed on 22 Dec 2026; first they were left out) | Readers want to clear interviews. Trying first, rating yourself and running the proof keeps it from being memorising |
 | Editor | **CodeMirror 6** | Small and modular (~50–200 kB vs Monaco's MB), real touch support; Monaco officially has no mobile support |
 | Where code runs | **A fresh Web Worker per run** (DOM lessons: a sandboxed iframe with loop protection) | A stuck worker is killed with `terminate()`, so `while (true) {}` never freezes the page |
 | Hosting | **A static host that never sleeps** (Cloudflare Pages or GitHub Pages) | The site needs no server. Render's free plan sleeps after 15 minutes, which loses visitors from a LinkedIn post |
-| Engine X-ray (step-through visualizer from the R&D report) | **Later** (Phase 4) | Big build; the Practice Lab gives more value per hour first |
+| Step-through player ("Engine X-ray" in the R&D report) | **Built** (22 Dec 2026) | It is what no free interview site does with the reader's own code. The queues of the event loop come later |
 | Accounts, backend, paid tiers, AI tutor | **Not building** | Keeps the site free, static and fast; progress lives in the browser |
 
 ## Brand link to NgMastery

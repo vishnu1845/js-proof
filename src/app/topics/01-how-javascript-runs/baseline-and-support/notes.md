@@ -1,6 +1,8 @@
 ## Definition
 
-**Baseline** tells you whether a web feature works in all the major browsers: Chrome (desktop and Android), Edge, Firefox (desktop and Android) and Safari (macOS and iOS). A feature is **Newly available** once all of them support it, and **Widely available** 30 months after that, when it's safe for almost every site. Before that, it has **Limited availability**. You'll see Baseline badges on MDN pages and on JSProof lessons.
+**Baseline** tells you if a web feature works in all major browsers.
+
+**Newly available** means all of them support it now. **Widely available** means they have for 30 months, so it's safe for almost every site. Before that, it has **limited availability**.
 
 ## Example
 
@@ -19,6 +21,8 @@ function
 ```
 
 ## How it works
+
+The major browsers are Chrome (desktop and Android), Edge, Firefox (desktop and Android) and Safari (macOS and iOS). You'll see Baseline badges on MDN pages.
 
 "It's in ES2024" doesn't tell you whether your users' browsers have it. Baseline does: it tracks when each feature became available in **every** core browser, using data from the `web-features` project (the same data behind MDN's compatibility tables).
 

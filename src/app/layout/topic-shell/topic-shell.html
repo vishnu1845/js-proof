@@ -49,7 +49,9 @@
 
       @if (current.es) {
         <p class="lesson-badges">
-          <span class="badge">{{ esLabel(current.es) }}</span>
+          <span class="badge" title="The version of JavaScript that brought this">
+            {{ esLabel(current.es) }}
+          </span>
         </p>
       }
 

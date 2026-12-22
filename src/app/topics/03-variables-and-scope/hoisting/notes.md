@@ -1,6 +1,8 @@
 ## Definition
 
-**Hoisting** is the name for this behaviour: you can refer to some variables and functions **before** the line that declares them. Nothing actually moves. Before running a [[scope|scope]]'s code, the engine first creates all of its declarations. Function declarations are created complete (usable at once), `var` starts as `undefined`, and `let`, `const` and `class` exist but stay off-limits until their line runs (the [[temporal-dead-zone|temporal dead zone]], next lesson).
+**Hoisting** means the engine creates all declarations of a [[scope|scope]] before it runs the code, so some names can be used before their line.
+
+People say "declarations move to the top", but nothing really moves.
 
 ## Example
 
@@ -22,6 +24,8 @@ undefined
 ```
 
 ## How it works
+
+Function declarations are created complete (usable at once), `var` starts as `undefined`, and `let`, `const` and `class` exist but stay off-limits until their line runs (the [[temporal-dead-zone|temporal dead zone]], next lesson).
 
 Running a scope happens in two steps. First, the **creation phase**: the engine scans the scope for declarations and makes room for each name. Then the **execution phase**: the code runs line by line. What each name holds between the two steps depends on how it was declared:
 
