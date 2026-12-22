@@ -34,7 +34,7 @@ export const GLOSSARY: GlossaryTerm[] = [
       "An object with a `length` and numbered properties (`0`, `1`, \u2026) that isn\u2019t a real array: `arguments`, strings, NodeLists, or `{ 0: 'a', length: 1 }`.",
     body: 'Generic array methods work on them through `call` (method borrowing). Convert with `Array.from(arrayLike)` to get a real array.',
     related: ['partial-application'],
-    lessons: ['/call-apply-bind/method-borrowing'],
+    lessons: ['/call-apply-bind/method-borrowing', '/arrays/array-like-and-iterables'],
   },
   {
     slug: 'arrow-function',
@@ -703,6 +703,15 @@ a; // still 'Goku'`,
     lessons: ['/numbers-and-math/safe-integers'],
   },
   {
+    slug: 'same-value-zero',
+    term: 'SameValueZero',
+    short:
+      'The equality rule used by `includes`, `Set` and `Map`: like `===`, except that `NaN` equals `NaN`.',
+    body: "`+0` and `-0` still count as equal (unlike `Object.is`). That's why `[NaN].includes(NaN)` is `true` while `[NaN].indexOf(NaN)` is `-1`, and why a `Set` removes duplicate `NaN`s.",
+    related: ['nan'],
+    lessons: ['/arrays/finding-items'],
+  },
+  {
     slug: 'scope',
     term: 'Scope',
     short: 'The part of the code where a variable can be used.',
@@ -782,6 +791,15 @@ function goSuper() {
     body: 'Side effects are necessary, but keeping them at the edges of a program makes the rest predictable.',
     related: ['pure-function'],
     lessons: ['/functional-patterns/pure-functions'],
+  },
+  {
+    slug: 'sparse-array',
+    term: 'Sparse array (holes)',
+    short:
+      'An array with missing indexes ("holes") below its `length`, like `[1, , 3]`. A hole doesn\'t exist at all, unlike an index that holds `undefined`.',
+    body: 'Holes come from `new Array(n)`, double commas, writing past the end, growing `length` and `delete arr[i]`. Methods disagree about them: `forEach` and `filter` skip them, `map` keeps them, `for...of` reads `undefined`. Avoid creating them.',
+    related: ['array-like'],
+    lessons: ['/arrays/length-and-holes'],
   },
   {
     slug: 'spread-syntax',

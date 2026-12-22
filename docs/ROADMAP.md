@@ -4,12 +4,12 @@
 
 | | Done | Planned |
 | --- | --- | --- |
-| Topics | 24 (01–04, 05 ⭐, 06–09, 10 ⭐, 11 ⭐, 12 ⭐, 13–19, 20 ⭐, 21, 22, 32 ⭐, 34 ⭐) | 52 |
-| Lessons | 189 | 394 |
-| Exercises | 383 (proven) | ~800 (1–3 per lesson) |
-| Glossary terms | 91 | — |
+| Topics | 25 (01–04, 05 ⭐, 06–09, 10 ⭐, 11 ⭐, 12 ⭐, 13–19, 20 ⭐, 21–23, 32 ⭐, 34 ⭐) | 52 |
+| Lessons | 197 | 394 |
+| Exercises | 399 (proven) | ~800 (1–3 per lesson) |
+| Glossary terms | 93 | — |
 
-**Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab and the Playground. **Phase 2 in progress:** The launch set is done (01, 02, 03, 11; 20 Dec 2026). Hero topics: all six done (05, 10, 12, 20, 32, 34). Then in order: 04, 06–09, 13–19, 21, 22 done; next 23. Updated: 21 Dec 2026.
+**Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab and the Playground. **Phase 2 in progress:** The launch set is done (01, 02, 03, 11; 20 Dec 2026). Hero topics: all six done (05, 10, 12, 20, 32, 34). Then in order: 04, 06–09, 13–19, 21–23 done; next 24. Updated: 21 Dec 2026.
 
 ## Target: 1 January 2027
 
@@ -72,7 +72,7 @@ Build order (from `docs/SYLLABUS.md`):
 
 1. **Launch set:** ~~01 How JavaScript Runs~~ ✓ · ~~02 Values & Types~~ ✓ · ~~03 Variables & Scope~~ ✓ · ~~11 ⭐ Scope Chain & Closures~~ ✓
 2. **Heroes:** ~~05 ⭐ Coercion & Equality~~ · ~~10 ⭐ Execution Context~~ · ~~12 ⭐ `this`~~ · ~~20 ⭐ Prototypes~~ · ~~32 ⭐ Event Loop~~ · ~~34 ⭐ Promises~~
-3. **Then in order:** ~~04~~, ~~06~~, ~~07~~, ~~08~~, ~~09~~, ~~13~~, ~~14~~, ~~15~~, ~~16~~, ~~17~~, ~~18~~, ~~19~~, ~~21~~, ~~22~~, 23–31, 33, 35–52
+3. **Then in order:** ~~04~~, ~~06~~, ~~07~~, ~~08~~, ~~09~~, ~~13~~, ~~14~~, ~~15~~, ~~16~~, ~~17~~, ~~18~~, ~~19~~, ~~21~~, ~~22~~, ~~23~~, 24–31, 33, 35–52
 
 Rhythm after launch: one topic every 2–3 days, each with three LinkedIn posts (a "What's the output?" puzzle from a predict exercise, a short screen recording of solving a write exercise, a one-page cheat sheet from the "Remember" lines). Link in the first comment, not the post.
 
