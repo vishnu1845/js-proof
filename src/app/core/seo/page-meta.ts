@@ -53,15 +53,25 @@ export function definitionOf(notes: string): string {
   return /^## Definition\s*\n([\s\S]*?)(?=\n## |$)/m.exec(notes)?.[1].trim() ?? '';
 }
 
-/** Notes markdown as plain text: [[slug|label]] → label, [text](url) → text, no ** or `. */
+/**
+ * Notes markdown as plain text: [[slug|label]] → label, [text](url) → text, no ** or `.
+ * Code spans are kept as they are, so `[[Prototype]]` or `2 ** 3` survive.
+ */
 export function plainText(markdown: string): string {
+  return markdown
+    .split(/(`[^`]*`)/)
+    .map((part, i) => (i % 2 ? part.slice(1, -1) : proseToText(part)))
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function proseToText(markdown: string): string {
   return markdown
     .replace(/\[\[[^\]|]*?\\?\|([^\]]+)\]\]/g, '$1')
     .replace(/\[\[([^\]]+)\]\]/g, (_, slug: string) => slug.replace(/-/g, ' '))
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/\*\*|`/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/\*\*|`/g, '');
 }
 
 /** Cut at a word before 160 characters, so search results show the whole text. */

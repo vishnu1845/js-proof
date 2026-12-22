@@ -56,6 +56,24 @@ setTimeout(() => console.log('later'), 50);`,
   await expect(page.locator('app-console-view .log-warn')).toHaveCount(1);
 });
 
+test('wrapper objects print the primitive inside, like DevTools', async ({ page }) => {
+  const lines = await run(
+    page,
+    "console.log(new String('Goku'), new Number(5), new Boolean(false), Object(10n));",
+  );
+  await expect(lines).toHaveText(["String {'Goku'} Number {5} Boolean {false} BigInt {10n}"]);
+});
+
+test('a timer callback gets the global object as this, like the real setTimeout', async ({
+  page,
+}) => {
+  const lines = await run(
+    page,
+    'setTimeout(function () { console.log(this === globalThis); }, 0);\nsetTimeout((a, b) => console.log(a + b), 0, 2, 3);',
+  );
+  await expect(lines).toHaveText(['true', '5']);
+});
+
 test('a worker has no document, and an endless loop is stopped', async ({ page }) => {
   const lines = await run(page, 'console.log(typeof document);\nwhile (true) {}');
   await expect(lines).toHaveText(['undefined', /infinite loop/], { timeout: 15_000 });

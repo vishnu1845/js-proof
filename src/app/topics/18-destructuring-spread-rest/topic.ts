@@ -15,7 +15,19 @@ export const destructuringSpreadRestTopic: Topic = {
     'rest-in-destructuring', // Rest in destructuring · ES2018
     'swap-and-tricks', // Swapping and other everyday tricks
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'array-destructuring', title: 'Array destructuring', es: 'es2015' },
+    {
+      slug: 'object-destructuring',
+      title: 'Object destructuring: rename & defaults',
+      es: 'es2015',
+    },
+    { slug: 'nested-destructuring', title: 'Nested destructuring', es: 'es2015' },
+    { slug: 'destructuring-parameters', title: 'Destructuring in parameters', es: 'es2020' },
+    { slug: 'spread', title: 'Spread in arrays, objects and calls', es: 'es2018' },
+    { slug: 'rest-in-destructuring', title: 'Rest in destructuring', es: 'es2018' },
+    { slug: 'swap-and-tricks', title: 'Swapping and other everyday tricks', es: 'es2018' },
+  ],
+  content: () => import('./lessons'),
 };

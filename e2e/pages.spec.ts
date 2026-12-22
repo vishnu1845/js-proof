@@ -65,7 +65,8 @@ test('a topic URL opens its first lesson', async ({ page }) => {
 });
 
 test('a topic with no lessons has no page', async ({ page }) => {
-  const response = await page.goto('/recursion');
+  // Topic 50 is built last; move this to another empty topic if it ever gets lessons first
+  const response = await page.goto('/polyfills');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: "This page doesn't exist" })).toBeVisible();
 });

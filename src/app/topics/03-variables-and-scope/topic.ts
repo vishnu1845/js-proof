@@ -16,7 +16,20 @@ export const variablesAndScopeTopic: Topic = {
     'temporal-dead-zone', // The temporal dead zone (TDZ) · ES2015
     'naming-and-style', // Naming and declaring well
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'let-const-var', title: 'let, const and var', es: 'es2015' },
+    { slug: 'const-is-not-immutable', title: 'const is not immutable', es: 'es2015' },
+    {
+      slug: 'block-function-global-scope',
+      title: 'Block, function and global scope',
+      es: 'es2015',
+    },
+    { slug: 'global-object', title: 'The global object & globalThis', es: 'es2020' },
+    { slug: 'shadowing', title: 'Shadowing', es: 'es2015' },
+    { slug: 'hoisting', title: 'Hoisting: what really moves', es: 'es2015' },
+    { slug: 'temporal-dead-zone', title: 'The temporal dead zone (TDZ)', es: 'es2015' },
+    { slug: 'naming-and-style', title: 'Naming and declaring well', es: 'es2015' },
+  ],
+  content: () => import('./lessons'),
 };

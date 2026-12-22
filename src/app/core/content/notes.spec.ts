@@ -164,5 +164,7 @@ describe('glossary links', () => {
     expect(termSlug('Object.freeze()')).toBe('object-freeze');
     expect(termSlug('this')).toBe('this');
     expect(glossaryRefs('[[TDZ]] and [[closure|closures]]')).toEqual(['tdz', 'closure']);
+    expect(glossaryRefs('The `[[Prototype]]` slot, [[scope]], ``a [[b]]``')).toEqual(['scope']);
+    expect(glossaryRefs('```js\nconst x = [[1]];\n```\n[[closure]]')).toEqual(['closure']);
   });
 });

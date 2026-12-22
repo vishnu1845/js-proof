@@ -6,7 +6,7 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 
 ## Status
 
-**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **Done topics:** 11 Scope Chain & Closures (the reference topic) and 01 How JavaScript Runs: 16 lessons, 37 exercises, 19 glossary terms. **Next: 02 Values & Types**, then 03 (`docs/ROADMAP.md` → "Build order").
+**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **Done topics:** the launch set (01, 02, 03, 11 — the reference topic) and heroes 05 Type Coercion & Equality, 10 Execution Context & Call Stack, 12 `this`, 20 Prototypes & Inheritance, 32 The Event Loop and 34 Promises (all six heroes), then 04 Operators, 06 Control Flow, 07 Numbers & Math, 08 Strings & Unicode, 09 Functions, 13 call, apply & bind, 14 Functional Patterns, 15 Recursion, 16 Objects, 17 References & Copying, 18 Destructuring, Spread & Rest, 19 Property Descriptors and 21 Classes: 183 lessons, 371 exercises, 87 glossary terms. **Next: 22, then the rest in build order** (`docs/ROADMAP.md` → "Build order").
 
 ## Working with Vishnu
 
@@ -74,3 +74,10 @@ Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p
 - **Don't build while e2e runs.** `npm run build` rewrites `dist/`, which the e2e server is serving.
 - **A DOM sandbox frame can fail to start** (seen once in Firefox: the frame never loaded its runtime). The frame now posts `ready`, the site waits for it with a 5 s limit and one fresh retry, and every failure ends as a console message. A Run button must never wait forever.
 - **When Firefox fails only in the full e2e run, test it alone before blaming the app.** `D:\dark\jsp-diag.mjs` runs every example of a lesson in Firefox, one browser at a time, and logs the time of each run. For Topic 11 that was about 250 runs, all correct, so the failures were Firefox stalling under parallel test load. Example pages now get 30 s per example.
+- **Don't run Prettier on `public/sandbox/`** either: `format:check` doesn't cover it, and Prettier rewrites the whole runtime. Edit those files by hand.
+- **The sandbox must behave like the real browser APIs it wraps.** Its `setTimeout` once called callbacks with `this = undefined`; the real one passes the global object (HTML spec). Fixed in Topic 12, with an e2e test. When a lesson leans on an API detail, check the wrapper too. `npm run e2e` serves `dist/`, so rebuild after changing `public/sandbox/`.
+- **`check:exercises` also runs each starter and needs it to finish.** A naive starter must stay fast (e.g. test `fib(30)`, not `fib(50)`).
+- **`e2e/pages.spec.ts` checks a topic with no lessons 404s** (`/polyfills` now). Move it if that topic gets lessons early.
+- **`link-terms.py` matches plain English too** ("currency symbols" → the `symbol` term). Read the dry run and unlink wrong matches before committing.
+- **Event-loop examples:** only assert orders the specs guarantee. Never compare a timer with a message, an event or `requestAnimationFrame` (different task sources), and remember `scheduler.yield()` resumes ahead of other tasks. `requestAnimationFrame` doesn't run in the hidden sandbox frame, so show it as static code.
+- **Spec notation like `[[Prototype]]` is fine inside backticks:** the renderer, the glossary link check and the meta description all leave code spans alone. Outside backticks, `[[x]]` is always a glossary link.

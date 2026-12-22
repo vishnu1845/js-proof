@@ -16,6 +16,9 @@ describe('Page meta helpers', () => {
     expect(plainText('See [the docs](https://angular.dev) and\n  [[change-detection]].')).toBe(
       'See the docs and change detection.',
     );
+    expect(plainText('Its `[[Prototype]]` link, `2 ** 3` and **[[scope]]**')).toBe(
+      'Its [[Prototype]] link, 2 ** 3 and scope',
+    );
   });
 
   it('cuts long text at a word, under 160 characters', () => {

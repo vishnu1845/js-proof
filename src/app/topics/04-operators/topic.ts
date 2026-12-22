@@ -17,7 +17,17 @@ export const operatorsTopic: Topic = {
     'bitwise-basics', // Bitwise operators (just enough)
     'precedence', // Precedence & associativity
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'arithmetic', title: 'Arithmetic, % and ** (exponent)', es: 'es2016' },
+    { slug: 'assignment-and-increment', title: 'Assignment, ++ and --', es: 'es2016' },
+    { slug: 'comparison-operators', title: 'Comparison operators', es: 'es2015' },
+    { slug: 'logical-operators', title: '&&, || and ! return values, not booleans', es: 'es2015' },
+    { slug: 'nullish-coalescing', title: '?? vs ||', es: 'es2020' },
+    { slug: 'logical-assignment', title: '||=, &&= and ??=', es: 'es2021' },
+    { slug: 'ternary-and-comma', title: 'Ternary and comma operators', es: 'es2015' },
+    { slug: 'bitwise-basics', title: 'Bitwise operators (just enough)', es: 'es2016' },
+    { slug: 'precedence', title: 'Precedence & associativity', es: 'es2020' },
+  ],
+  content: () => import('./lessons'),
 };

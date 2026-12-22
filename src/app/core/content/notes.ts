@@ -143,9 +143,13 @@ export function termSlug(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-/** Every glossary slug a notes file links to (used by the tests to catch broken links). */
+/**
+ * Every glossary slug a notes file links to (used by the tests to catch broken links).
+ * Code is skipped, so spec notation like `[[Prototype]]` in backticks isn't read as a link.
+ */
 export function glossaryRefs(markdown: string): string[] {
-  return [...markdown.matchAll(TERM_LINKS_ANYWHERE)].map((match) => termSlug(match[1]));
+  const prose = markdown.replace(/^```[\s\S]*?^```/gm, '').replace(/(`+)[\s\S]*?\1/g, '');
+  return [...prose.matchAll(TERM_LINKS_ANYWHERE)].map((match) => termSlug(match[1]));
 }
 
 const markdown = new Marked({

@@ -47,6 +47,27 @@
     return c && typeof c === 'function' && c.name && c !== Object ? c.name : '';
   }
 
+  // String / Number / Boolean / BigInt / Symbol wrapper objects → { name, value } (else null)
+  function wrapperValue(v) {
+    const kinds = [
+      ['String', String],
+      ['Number', Number],
+      ['Boolean', Boolean],
+      ['BigInt', typeof BigInt === 'function' ? BigInt : null],
+      ['Symbol', typeof Symbol === 'function' ? Symbol : null],
+    ];
+    const tag = Object.prototype.toString.call(v).slice(8, -1);
+    for (const [name, ctor] of kinds) {
+      if (tag !== name || !ctor) continue;
+      try {
+        return { name, value: ctor.prototype.valueOf.call(v) }; // throws if v isn't a real wrapper
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+
   function inspect(v, depth, seen, nested) {
     switch (typeof v) {
       case 'string': return nested ? quote(v) : v;
@@ -69,6 +90,9 @@
     }
     if (v instanceof Date) return isNaN(v) ? 'Invalid Date' : v.toISOString();
     if (v instanceof RegExp) return String(v);
+    // Wrapper objects (new String('a'), Object(1n)…): show the primitive inside, like DevTools
+    const wrapped = wrapperValue(v);
+    if (wrapped) return wrapped.name + ' {' + inspect(wrapped.value, depth + 1, next, true) + '}';
     if (typeof Promise !== 'undefined' && v instanceof Promise) return 'Promise {…}';
     if (v instanceof WeakMap) return 'WeakMap {}';
     if (v instanceof WeakSet) return 'WeakSet {}';
@@ -201,7 +225,8 @@
   const realClearInterval = G.clearInterval.bind(G);
 
   G.setTimeout = function (fn, ms, ...args) {
-    const id = realSetTimeout(() => { pending.delete(id); typeof fn === 'function' ? fn(...args) : (0, eval)(fn); }, ms);
+    // Like the real timer, call fn with `this` = the global object (HTML spec), even in strict code.
+    const id = realSetTimeout(() => { pending.delete(id); typeof fn === 'function' ? Reflect.apply(fn, G, args) : (0, eval)(fn); }, ms);
     pending.add(id);
     return id;
   };
