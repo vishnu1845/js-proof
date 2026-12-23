@@ -19,7 +19,7 @@ export async function siteSandbox(env: 'worker' | 'dom'): Promise<SandboxFactory
 }
 
 /**
- * Adds a hidden <iframe sandbox="allow-scripts"> and resolves when its runtime says "ready".
+ * Adds an invisible <iframe sandbox="allow-scripts"> and resolves when its runtime says "ready".
  * Waiting for that message, not the load event, means the frame is listening before we post the code.
  */
 function startFrame(): Promise<HTMLIFrameElement> {
@@ -27,7 +27,11 @@ function startFrame(): Promise<HTMLIFrameElement> {
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-scripts'); // never add allow-same-origin
     frame.setAttribute('aria-hidden', 'true');
-    frame.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+    // As big as the page and see-through: browsers don't lay out or draw a frame of size 0,
+    // and then requestAnimationFrame never runs in it
+    frame.tabIndex = -1;
+    frame.style.cssText =
+      'position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;z-index:-1';
     frame.src = '/sandbox/frame.html';
 
     const timer = setTimeout(() => {

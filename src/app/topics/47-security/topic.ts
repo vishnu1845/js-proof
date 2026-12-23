@@ -14,7 +14,14 @@ export const securityTopic: Topic = {
     'tokens-and-storage', // Storing tokens safely
     'regex-dos', // Regex denial of service
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'xss', title: 'XSS and safe DOM updates' },
+    { slug: 'eval-and-new-function', title: 'eval and new Function' },
+    { slug: 'prototype-pollution', title: 'Prototype pollution' },
+    { slug: 'csp', title: 'Content Security Policy in short' },
+    { slug: 'tokens-and-storage', title: 'Storing tokens safely' },
+    { slug: 'regex-dos', title: 'Regex denial of service' },
+  ],
+  content: () => import('./lessons'),
 };

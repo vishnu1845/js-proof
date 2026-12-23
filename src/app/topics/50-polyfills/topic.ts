@@ -14,7 +14,14 @@ export const polyfillsTopic: Topic = {
     'timing-utilities', // debounce, throttle, once, memoize
     'deep-utilities', // deepClone, deepEqual, flattenObject
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'array-polyfills', title: 'map, filter, reduce, forEach, flat' },
+    { slug: 'function-polyfills', title: 'call, apply, bind' },
+    { slug: 'object-polyfills', title: 'Object.create, new, instanceof, Object.assign' },
+    { slug: 'promise-polyfills', title: 'Promise.all, allSettled, any, race' },
+    { slug: 'timing-utilities', title: 'debounce, throttle, once, memoize' },
+    { slug: 'deep-utilities', title: 'deepClone, deepEqual, flattenObject' },
+  ],
+  content: () => import('./lessons'),
 };

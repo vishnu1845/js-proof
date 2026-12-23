@@ -14,7 +14,14 @@ export const binaryDataTopic: Topic = {
     'base64-and-hex', // Uint8Array to/from Base64 and hex · ES2026
     'blob-and-file', // Blob, File and object URLs · Web API
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'array-buffer', title: 'ArrayBuffer and views', es: 'es2015' },
+    { slug: 'typed-arrays', title: 'Typed arrays', es: 'es2015' },
+    { slug: 'data-view', title: 'DataView and byte order', es: 'es2015' },
+    { slug: 'text-encoder', title: 'TextEncoder and TextDecoder' },
+    { slug: 'base64-and-hex', title: 'Uint8Array to and from Base64 and hex', es: 'es2026' },
+    { slug: 'blob-and-file', title: 'Blob, File and object URLs' },
+  ],
+  content: () => import('./lessons'),
 };

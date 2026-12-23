@@ -17,7 +17,11 @@
     </div>
     <p class="hero-status">
       @if (catalog.lessonPath.length) {
-        {{ catalog.lessonPath.length }} of {{ catalog.plannedLessonCount }} lessons are live.
+        @if (catalog.lessonPath.length === catalog.plannedLessonCount) {
+          All {{ catalog.plannedLessonCount }} lessons are live.
+        } @else {
+          {{ catalog.lessonPath.length }} of {{ catalog.plannedLessonCount }} lessons are live.
+        }
         @if (progress.doneCount()) {
           You have finished {{ progress.doneCount() }}.
         }

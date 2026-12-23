@@ -15,7 +15,15 @@ export const designPatternsTopic: Topic = {
     'proxy-pattern', // Proxy pattern
     'solid-in-js', // SOLID in JavaScript, briefly
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'module-and-singleton', title: 'Module and singleton' },
+    { slug: 'factory', title: 'Factory' },
+    { slug: 'observer-pub-sub', title: 'Observer and pub/sub' },
+    { slug: 'strategy', title: 'Strategy' },
+    { slug: 'decorator', title: 'Decorator (the pattern)' },
+    { slug: 'proxy-pattern', title: 'Proxy pattern' },
+    { slug: 'solid-in-js', title: 'SOLID in JavaScript, briefly' },
+  ],
+  content: () => import('./lessons'),
 };

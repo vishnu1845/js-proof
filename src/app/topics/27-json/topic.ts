@@ -15,7 +15,15 @@ export const jsonTopic: Topic = {
     'json-source-text', // Reviver source text & JSON.rawJSON · ES2026
     'json-modules', // Importing JSON modules · ES2025
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'json-format', title: 'JSON is a text format, not an object' },
+    { slug: 'stringify', title: 'JSON.stringify: what gets dropped' },
+    { slug: 'replacer-and-space', title: 'Replacer, space and toJSON' },
+    { slug: 'parse-and-reviver', title: 'JSON.parse and revivers' },
+    { slug: 'json-edge-cases', title: 'BigInt, cycles, dates and big numbers' },
+    { slug: 'json-source-text', title: 'Source text and JSON.rawJSON', es: 'es2026' },
+    { slug: 'json-modules', title: 'Importing JSON modules', es: 'es2025' },
+  ],
+  content: () => import('./lessons'),
 };

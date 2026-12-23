@@ -13,7 +13,13 @@ export const observersAndWorkersTopic: Topic = {
     'web-workers', // Web Workers · Web API
     'structured-clone-and-messages', // postMessage & structured clone
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'intersection-observer', title: 'IntersectionObserver and lazy loading' },
+    { slug: 'mutation-observer', title: 'MutationObserver' },
+    { slug: 'resize-observer', title: 'ResizeObserver' },
+    { slug: 'web-workers', title: 'Web Workers' },
+    { slug: 'structured-clone-and-messages', title: 'postMessage and structured clone' },
+  ],
+  content: () => import('./lessons'),
 };

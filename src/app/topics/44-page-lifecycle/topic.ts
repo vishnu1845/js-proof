@@ -13,7 +13,13 @@ export const pageLifecycleTopic: Topic = {
     'long-tasks', // Long tasks & keeping the page responsive
     'visibility-and-unload', // visibilitychange & pagehide
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'script-loading', title: 'Scripts: async, defer and type="module"' },
+    { slug: 'dom-content-loaded', title: 'DOMContentLoaded vs load' },
+    { slug: 'critical-rendering-path', title: 'The critical rendering path' },
+    { slug: 'long-tasks', title: 'Long tasks and keeping the page responsive' },
+    { slug: 'visibility-and-unload', title: 'visibilitychange and pagehide' },
+  ],
+  content: () => import('./lessons'),
 };

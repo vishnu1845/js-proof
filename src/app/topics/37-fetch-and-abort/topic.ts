@@ -15,7 +15,15 @@ export const fetchAndAbortTopic: Topic = {
     'retries-and-backoff', // Retries with exponential backoff
     'cors-basics', // CORS in plain words
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'fetch-basics', title: 'fetch basics' },
+    { slug: 'response-ok', title: "404 doesn't reject: checking response.ok" },
+    { slug: 'sending-data', title: 'POST, headers and JSON bodies' },
+    { slug: 'abort-controller', title: 'AbortController and AbortSignal.timeout' },
+    { slug: 'race-conditions', title: 'Race conditions in search boxes' },
+    { slug: 'retries-and-backoff', title: 'Retries with exponential backoff' },
+    { slug: 'cors-basics', title: 'CORS in plain words' },
+  ],
+  content: () => import('./lessons'),
 };

@@ -247,6 +247,18 @@
   };
   G.clearInterval = (id) => { pending.delete(id); realClearInterval(id); };
 
+  // Animation frames count as pending too
+  if (!IS_WORKER) {
+    const realFrame = G.requestAnimationFrame.bind(G);
+    const realCancelFrame = G.cancelAnimationFrame.bind(G);
+    G.requestAnimationFrame = function (fn) {
+      const id = realFrame((time) => { pending.delete(`frame ${id}`); fn(time); });
+      pending.add(`frame ${id}`);
+      return id;
+    };
+    G.cancelAnimationFrame = (id) => { pending.delete(`frame ${id}`); realCancelFrame(id); };
+  }
+
   // ERRORS
   // Map a stack trace back to a line of the reader's code.
   let programUrl = '';
@@ -492,6 +504,8 @@
   };
 
   // RUN
+  let programDone = null;
+
   async function load(code, mode) {
     const blob = new Blob([code], { type: 'text/javascript' });
     programUrl = URL.createObjectURL(blob);
@@ -510,6 +524,8 @@
       s.onload = () => { G.removeEventListener('error', onError, true); resolve(); };
       document.body.appendChild(s);
     });
+    // onload doesn't wait for top-level await. Importing the same URL gives the same module, and that does.
+    if (mode === 'module') programDone = import(programUrl).catch(() => {});
   }
 
   async function start({ code, tests: testCode = '', mode = 'module', settleMs = 2000, testTimeoutMs = 2000, steps: withSteps = false }) {
@@ -539,6 +555,7 @@
 
     // let microtasks of the main code finish before tests run
     await tick();
+    if (programDone && !error) await Promise.race([programDone, new Promise((r) => realSetTimeout(r, settleMs))]);
 
     const results = [];
     if (!error) {

@@ -13,6 +13,8 @@ APPLY = '--apply' in sys.argv
 
 # slug -> (defining topic folder or None, [regex patterns]); longer phrases first overall
 TERMS = [
+    ('comparator', '24-array-methods/sort', [r'\bcompare functions?\b', r'\bcomparators?\b']),
+    ('predicate', '24-array-methods/filter', [r'\bpredicates?\b']),
     ('sparse-array', '23-arrays/length-and-holes', [r'\bsparse arrays?\b', r'\bholes?\b']),
     ('same-value-zero', '23-arrays/finding-items', [r'\bSameValueZero\b']),
     ('proxy', '22-symbols-and-metaprogramming/proxy', [r'\bProxy\b', r'\bproxies\b', r'\bproxy\b']),

@@ -15,7 +15,15 @@ export const problemPatternsTopic: Topic = {
     'stack-and-binary-search', // Stack & binary search
     'recursion-to-dp', // From recursion to dynamic programming
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'solve-in-five-steps', title: 'Solve any problem in five steps' },
+    { slug: 'big-o', title: 'Big O without math' },
+    { slug: 'counting-with-a-map', title: 'Counting with a Map' },
+    { slug: 'two-pointers', title: 'Two pointers' },
+    { slug: 'sliding-window', title: 'The sliding window' },
+    { slug: 'stack-and-binary-search', title: 'Stack and binary search' },
+    { slug: 'recursion-to-dp', title: 'From recursion to dynamic programming' },
+  ],
+  content: () => import('./lessons'),
 };

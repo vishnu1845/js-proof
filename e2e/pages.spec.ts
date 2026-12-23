@@ -43,18 +43,15 @@ for (const url of urls) {
   });
 }
 
-test('the sidebar lists all 10 parts and 52 topics, unbuilt ones as "Soon"', async ({ page }) => {
+test('the sidebar links all 52 topics in 10 parts', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   const sidebar = page.locator('app-sidebar');
   await expect(sidebar.locator('.part')).toHaveCount(10);
-  await expect(sidebar.locator('.topic-link')).toHaveCount(52);
-  // Only topics with finished lessons are links: one per topic folder in the prerendered lesson URLs
-  const liveTopics = new Set(lessonUrls.map((url) => url.split('/')[1]));
-  expect(liveTopics.size, 'live topics').toBeGreaterThan(0);
-  await expect(sidebar.locator('a.topic-link')).toHaveCount(liveTopics.size);
-  await expect(sidebar.locator('.topic-link.is-soon')).toHaveCount(52 - liveTopics.size);
-  await expect(sidebar.locator('.topic-link.is-soon').first()).toContainText('Soon');
+  // Every topic has lessons, so every topic is a link: one per topic folder in the prerendered URLs
+  expect(new Set(lessonUrls.map((url) => url.split('/')[1])).size, 'live topics').toBe(52);
+  await expect(sidebar.locator('a.topic-link')).toHaveCount(52);
+  await expect(sidebar.locator('.topic-link.is-soon')).toHaveCount(0);
 });
 
 test('a topic URL opens its first lesson', async ({ page }) => {
@@ -65,9 +62,8 @@ test('a topic URL opens its first lesson', async ({ page }) => {
   await expect(page.locator('.lesson-link')).toHaveCount(8);
 });
 
-test('a topic with no lessons has no page', async ({ page }) => {
-  // Topic 50 is built last; move this to another empty topic if it ever gets lessons first
-  const response = await page.goto('/polyfills');
+test('an unknown topic has no page', async ({ page }) => {
+  const response = await page.goto('/no-such-topic');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: "This page doesn't exist" })).toBeVisible();
 });

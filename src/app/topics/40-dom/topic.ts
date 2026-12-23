@@ -17,7 +17,17 @@ export const domTopic: Topic = {
     'fragments-and-templates', // DocumentFragment & <template>
     'reflow-and-repaint', // Reflow, repaint and layout thrashing
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'dom-tree', title: 'The DOM tree' },
+    { slug: 'selecting-elements', title: 'querySelector and friends; live vs static lists' },
+    { slug: 'walking-the-dom', title: 'Walking the DOM' },
+    { slug: 'creating-and-inserting', title: 'Creating, inserting, removing' },
+    { slug: 'attributes-vs-properties', title: 'Attributes vs properties' },
+    { slug: 'classes-styles-dataset', title: 'classList, style and dataset' },
+    { slug: 'text-vs-html', title: 'textContent vs innerHTML (and XSS)' },
+    { slug: 'fragments-and-templates', title: 'DocumentFragment and template' },
+    { slug: 'reflow-and-repaint', title: 'Reflow, repaint and layout thrashing' },
+  ],
+  content: () => import('./lessons'),
 };

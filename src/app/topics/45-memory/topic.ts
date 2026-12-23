@@ -14,7 +14,14 @@ export const memoryTopic: Topic = {
     'detached-dom', // Detached DOM nodes
     'finding-leaks', // Finding leaks in DevTools
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'stack-and-heap', title: 'Stack vs heap' },
+    { slug: 'reachability', title: 'Reachability' },
+    { slug: 'mark-and-sweep', title: 'Mark and sweep' },
+    { slug: 'common-leaks', title: 'Common leaks: globals, timers, listeners, closures' },
+    { slug: 'detached-dom', title: 'Detached DOM nodes' },
+    { slug: 'finding-leaks', title: 'Finding leaks in DevTools' },
+  ],
+  content: () => import('./lessons'),
 };

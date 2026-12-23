@@ -175,6 +175,15 @@ next(); // 2`,
     ],
   },
   {
+    slug: 'comparator',
+    term: 'Comparator',
+    short:
+      'The function you pass to `sort`: it compares two items and returns a negative number, a positive number or `0`.',
+    body: 'Negative means the first item comes first, positive means the second one does, and `0` keeps their order. For numbers it is `(a, b) => a - b`. A comparator that returns `true` or `false` is a bug, because it can never say "the first one comes first".',
+    related: ['callback', 'utf-16'],
+    lessons: ['/array-methods/sort'],
+  },
+  {
     slug: 'computed-key',
     term: 'Computed key',
     short:
@@ -439,6 +448,15 @@ counter.increment(); // 1`,
     lessons: ['/event-loop/task-queue', '/event-loop/ordering-puzzles'],
   },
   {
+    slug: 'map-collection',
+    term: 'Map',
+    short:
+      'A collection of key-value pairs where a key can be of any type. It keeps the order of adding and knows its `size`.',
+    body: "Use `set`, `get`, `has` and `delete`. Good for counting, caching and looking things up by id. Don't mix it up with the array method `map`.",
+    related: ['set-collection', 'weakmap'],
+    lessons: ['/map-and-set/map'],
+  },
+  {
     slug: 'memoization',
     term: 'Memoization',
     short:
@@ -544,6 +562,15 @@ counter.increment(); // 1`,
     body: 'A polyfill checks whether the feature exists and defines it only if it doesn\u2019t. It can add functions like `Array.prototype.at`, but not new syntax: that needs a [[transpiler]].',
     related: ['transpiler', 'baseline'],
     lessons: ['/how-javascript-runs/baseline-and-support'],
+  },
+  {
+    slug: 'predicate',
+    term: 'Predicate',
+    short:
+      'A function that answers yes or no about a value, like `(n) => n > 10`. `filter`, `find`, `some` and `every` take one.',
+    body: 'It should return a boolean, but any [[truthy|truthy]] or [[falsy|falsy]] value works. Good names read like a question: `isPaid`, `hasStock`.',
+    related: ['callback', 'higher-order-function', 'truthy'],
+    lessons: ['/array-methods/filter'],
   },
   {
     slug: 'primitive',
@@ -743,6 +770,14 @@ function show() {
     body: 'The first scope that has the name wins; if none has it, reading it throws a `ReferenceError`. A nearer variable with the same name hides the outer one ([[shadowing]]).',
     related: ['scope', 'lexical-scope', 'shadowing'],
     lessons: ['/closures/scope-chain'],
+  },
+  {
+    slug: 'set-collection',
+    term: 'Set',
+    short: 'A collection of unique values: adding a value that is already there changes nothing.',
+    body: '`[...new Set(list)]` removes duplicates of simple values. Objects are compared by [[reference]]. Checking with `has` stays fast in big sets.',
+    related: ['map-collection', 'same-value-zero'],
+    lessons: ['/map-and-set/set'],
   },
   {
     slug: 'shadowing',
@@ -957,6 +992,24 @@ function goSuper() {
     body: '`length`, indexes and `slice` count code units; `for...of` and spread iterate code points; `Intl.Segmenter` counts the characters people see.',
     related: ['surrogate-pair', 'template-literal'],
     lessons: ['/strings/unicode-and-length'],
+  },
+  {
+    slug: 'weakmap',
+    term: 'WeakMap',
+    short:
+      "A Map with objects as keys that doesn't keep those objects in memory. You can't loop over it, and it has no `size`.",
+    body: 'When nothing else uses the key object, the entry can be removed by [[garbage-collection|garbage collection]]. Good for extra data about an object and for caches.',
+    related: ['map-collection', 'garbage-collection'],
+    lessons: ['/map-and-set/weakmap-and-weakset'],
+  },
+  {
+    slug: 'weakref',
+    term: 'WeakRef',
+    short:
+      "A pointer to an object that doesn't keep the object in memory. `deref()` gives the object, or `undefined` if it is gone.",
+    body: 'Mostly for library authors. In normal code a [[weakmap|WeakMap]] is the simpler choice.',
+    related: ['weakmap', 'garbage-collection'],
+    lessons: ['/map-and-set/weakref-and-finalization'],
   },
   {
     slug: 'web-worker',

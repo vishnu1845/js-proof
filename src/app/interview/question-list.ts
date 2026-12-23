@@ -77,7 +77,7 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'closures-in-loops',
         question: 'Why does a var loop with setTimeout print the same number?',
-        lessons: ['/closures/closures-in-loops'],
+        lessons: ['/closures/closures-in-loops', '/output-puzzles/closure-puzzles'],
         problems: [],
       },
       {
@@ -146,7 +146,7 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'map-vs-object',
         question: 'When do you use a Map instead of an object?',
-        lessons: ['/objects/property-order'],
+        lessons: ['/map-and-set/map', '/map-and-set/set', '/map-and-set/choosing-a-collection'],
         problems: ['two-sum'],
       },
     ],
@@ -158,16 +158,17 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'array-methods',
         question: 'What is the difference between map, filter, reduce and forEach?',
-        lessons: [
-          '/functional-patterns/higher-order-functions',
-          '/functional-patterns/declarative-vs-imperative',
-        ],
+        lessons: ['/array-methods/map', '/array-methods/filter', '/array-methods/reduce'],
         problems: ['array-reduce'],
       },
       {
         slug: 'mutating-methods',
         question: 'Which array methods change the original array?',
-        lessons: ['/arrays/slice-vs-splice', '/arrays/add-and-remove'],
+        lessons: [
+          '/arrays/slice-vs-splice',
+          '/array-methods/sort',
+          '/array-methods/copying-methods',
+        ],
         problems: ['rotate-array'],
       },
       {
@@ -200,7 +201,7 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'output-order',
         question: 'In which order does this async code print?',
-        lessons: ['/event-loop/ordering-puzzles', '/event-loop/microtask-queue'],
+        lessons: ['/event-loop/microtask-queue', '/output-puzzles/async-ordering-puzzles'],
         problems: [],
       },
       {
@@ -212,31 +213,35 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'async-await',
         question: 'What is async/await, and how do you run things in parallel?',
-        lessons: ['/promises/chaining'],
+        lessons: ['/async-await/async-functions', '/async-await/await'],
         problems: ['async-pool'],
       },
       {
         slug: 'promise-combinators',
         question: 'What is the difference between Promise.all, allSettled, race and any?',
-        lessons: ['/promises/promise-states'],
+        lessons: ['/promise-combinators/promise-all', '/promise-combinators/promise-race'],
         problems: ['promise-all'],
       },
       {
         slug: 'async-errors',
         question: 'How do you handle errors in async code?',
-        lessons: ['/promises/error-propagation', '/promises/unhandled-rejections'],
+        lessons: [
+          '/async-await/error-handling-async',
+          '/promises/error-propagation',
+          '/promises/unhandled-rejections',
+        ],
         problems: [],
       },
       {
         slug: 'debounce-vs-throttle',
         question: 'What is the difference between debounce and throttle?',
-        lessons: ['/closures/closure-use-cases'],
+        lessons: ['/callbacks-and-timers/debounce', '/callbacks-and-timers/throttle'],
         problems: ['debounce', 'throttle'],
       },
       {
         slug: 'race-conditions',
         question: 'An old search result replaces a new one. How do you fix it?',
-        lessons: ['/promises/creating-promises'],
+        lessons: ['/fetch-and-abort/race-conditions', '/fetch-and-abort/abort-controller'],
         problems: ['debounce'],
       },
     ],
@@ -248,26 +253,35 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'event-delegation',
         question: 'What is event bubbling, and what is event delegation?',
-        lessons: [],
+        lessons: ['/events/event-delegation', '/events/bubbling-and-capturing'],
         problems: ['event-emitter'],
       },
       {
         slug: 'web-storage',
         question: 'What is the difference between localStorage, sessionStorage and cookies?',
-        lessons: [],
+        lessons: [
+          '/browser-storage/local-and-session-storage',
+          '/browser-storage/cookies',
+          '/browser-storage/what-to-store-where',
+        ],
         problems: [],
       },
       {
         slug: 'script-loading',
         question: 'What is the difference between async and defer?',
-        lessons: ['/how-javascript-runs/script-vs-module'],
+        lessons: ['/page-lifecycle/script-loading', '/page-lifecycle/dom-content-loaded'],
         problems: [],
       },
-      { slug: 'cors', question: 'What is CORS?', lessons: [], problems: [] },
+      {
+        slug: 'cors',
+        question: 'What is CORS?',
+        lessons: ['/fetch-and-abort/cors-basics'],
+        problems: [],
+      },
       {
         slug: 'xss',
         question: 'What is XSS, and how do you prevent it?',
-        lessons: [],
+        lessons: ['/security/xss', '/dom/text-vs-html', '/security/csp'],
         problems: [],
       },
     ],
@@ -279,25 +293,36 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'modules',
         question: 'What is the difference between ES modules and CommonJS?',
-        lessons: ['/how-javascript-runs/script-vs-module', '/closures/module-pattern'],
+        lessons: ['/modules/why-modules', '/modules/named-and-default', '/modules/esm-vs-commonjs'],
         problems: [],
       },
       {
         slug: 'memory-leaks',
         question: 'What causes a memory leak in JavaScript?',
-        lessons: ['/closures/closures-and-memory'],
+        lessons: [
+          '/memory/common-leaks',
+          '/memory/finding-leaks',
+          '/map-and-set/weakmap-and-weakset',
+        ],
         problems: [],
       },
       {
         slug: 'generators',
         question: 'What are iterators and generators?',
-        lessons: ['/symbols-and-metaprogramming/well-known-symbols'],
+        lessons: [
+          '/iterators-and-generators/generators',
+          '/iterators-and-generators/iteration-protocols',
+        ],
         problems: ['fibonacci'],
       },
       {
         slug: 'modern-javascript',
         question: 'Which new JavaScript features do you use?',
-        lessons: ['/how-javascript-runs/es-versions', '/how-javascript-runs/ecmascript-and-tc39'],
+        lessons: [
+          '/whats-new/es2020-to-es2022',
+          '/whats-new/es2023-to-es2025',
+          '/whats-new/es2026',
+        ],
         problems: ['merge-intervals'],
       },
     ],

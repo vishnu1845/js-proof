@@ -16,7 +16,16 @@ export const asyncAwaitTopic: Topic = {
     'async-iteration', // for await…of & async generators · ES2018
     'array-from-async', // Array.fromAsync · ES2026
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'async-functions', title: 'async functions always return a promise', es: 'es2017' },
+    { slug: 'await', title: 'What await really does', es: 'es2017' },
+    { slug: 'error-handling-async', title: 'try/catch with await' },
+    { slug: 'sequential-vs-parallel', title: 'Sequential vs parallel awaits' },
+    { slug: 'await-in-loops', title: 'await in loops (and forEach)' },
+    { slug: 'top-level-await', title: 'Top-level await', es: 'es2022' },
+    { slug: 'async-iteration', title: 'for await…of and async generators', es: 'es2018' },
+    { slug: 'array-from-async', title: 'Array.fromAsync', es: 'es2026' },
+  ],
+  content: () => import('./lessons'),
 };

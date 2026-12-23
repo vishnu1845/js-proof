@@ -8,7 +8,7 @@ A free, open-source JavaScript course where every example runs live in your brow
 ![Angular](https://img.shields.io/badge/Built%20with-Angular%2022-dd0031?logo=angular&logoColor=white)
 ![Status](https://img.shields.io/badge/status-in%20build-ffb547)
 
-> **Status:** 25 of 52 topics are ready (197 lessons, 399 exercises), with 40 interview questions, 30 coding problems and a Playground. The rest of the syllabus comes next. See [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status:** All 52 topics are ready (394 lessons, 656 exercises), with 40 interview questions, 30 coding problems and a Playground. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## What makes it different
 

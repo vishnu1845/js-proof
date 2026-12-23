@@ -14,7 +14,14 @@ export const outputPuzzlesTopic: Topic = {
     'coercion-puzzles', // Coercion puzzles
     'object-and-array-puzzles', // Object & array puzzles
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'hoisting-puzzles', title: 'Hoisting and TDZ puzzles' },
+    { slug: 'closure-puzzles', title: 'Closure and loop puzzles' },
+    { slug: 'this-puzzles', title: 'this puzzles' },
+    { slug: 'async-ordering-puzzles', title: 'Event loop ordering puzzles' },
+    { slug: 'coercion-puzzles', title: 'Coercion puzzles' },
+    { slug: 'object-and-array-puzzles', title: 'Object and array puzzles' },
+  ],
+  content: () => import('./lessons'),
 };

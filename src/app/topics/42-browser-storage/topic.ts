@@ -14,7 +14,14 @@ export const browserStorageTopic: Topic = {
     'indexeddb', // IndexedDB basics
     'what-to-store-where', // Where to keep what (tokens included)
   ],
-  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built,
-  // and `content: () => import('./lessons')` with the first one.
-  lessons: [],
+  // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
+  lessons: [
+    { slug: 'local-and-session-storage', title: 'localStorage vs sessionStorage' },
+    { slug: 'storing-objects', title: 'Storing objects safely' },
+    { slug: 'storage-event', title: 'The storage event across tabs' },
+    { slug: 'cookies', title: 'Cookies and their attributes' },
+    { slug: 'indexeddb', title: 'IndexedDB basics' },
+    { slug: 'what-to-store-where', title: 'Where to keep what (tokens included)' },
+  ],
+  content: () => import('./lessons'),
 };
