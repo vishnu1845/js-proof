@@ -1,6 +1,6 @@
 ## Definition
 
-**XSS** (cross-site scripting) means: somebody gets **their JavaScript to run on your page**. Then it can do everything the logged-in user can do.
+**XSS** (cross-site scripting) means an attacker injects **their own JavaScript** into your page. It then has the same access as your own code.
 
 It happens when text from a user is used as HTML or as code.
 

@@ -1,6 +1,6 @@
 ## Definition
 
-**Throttle** runs a function at most once in every `ms` milliseconds, no matter how often you call it.
+**Throttle** limits how often a function runs: at most once in every `ms` milliseconds, no matter how often you call it.
 
 It's for things that fire all the time, like scrolling or moving the mouse, where you want steady updates.
 

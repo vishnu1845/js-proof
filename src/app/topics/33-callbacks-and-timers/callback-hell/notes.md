@@ -1,6 +1,6 @@
 ## Definition
 
-**Callback hell** is code where each async step sits inside the [[callback|callback]] of the one before, so it grows to the right and gets hard to read.
+**Callback hell** is when callbacks are nested inside each other in a pyramid shape, so the code is hard to read and maintain.
 
 The deeper problem is **inversion of control**: you hand your function to somebody else and trust them to call it correctly.
 

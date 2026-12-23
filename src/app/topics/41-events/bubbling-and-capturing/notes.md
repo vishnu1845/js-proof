@@ -1,8 +1,8 @@
 ## Definition
 
-**Bubbling** means an event starts at the element where it happened and then goes up through all its parents.
+**Bubbling**: the event goes from the target **up** through its parents. **Capturing**: it goes from the top **down** to the target.
 
-**Capturing** is the way down before that: from the window to the element. Listeners use the bubbling phase, unless you ask for `capture`.
+Capturing comes first, then the target, then bubbling. Listeners use the bubbling phase, unless you ask for `capture`.
 
 ## Example
 

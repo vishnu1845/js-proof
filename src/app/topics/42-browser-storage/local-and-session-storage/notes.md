@@ -1,6 +1,6 @@
 ## Definition
 
-**`localStorage`** and **`sessionStorage`** keep small texts in the browser, as key and value. `localStorage` stays until somebody deletes it, `sessionStorage` only until the **tab** is closed.
+Both keep key-value texts in the browser. **`localStorage`** has no expiry and stays until you delete it. **`sessionStorage`** belongs to one **tab** and ends with it.
 
 Both belong to one origin: other websites can't read them.
 

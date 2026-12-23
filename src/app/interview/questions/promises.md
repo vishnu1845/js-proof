@@ -1,10 +1,10 @@
 ## Remember
 
-A **promise** is an object for a result that comes later: a value or an error.
+A **promise** is an object that represents the eventual completion or failure of an async operation.
 
 ## Answer
 
-It starts as pending and settles once: fulfilled with a value or rejected with an error. After that it never changes. `then` returns a new promise, so steps can be chained, and one `catch` at the end handles an error from any step.
+In short: a result that comes later. It starts as pending and settles once: fulfilled with a value or rejected with an error. After that it never changes. `then` returns a new promise, so steps can be chained, and one `catch` at the end handles an error from any step.
 
 ## Add this
 

@@ -6,7 +6,7 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 
 ## Status
 
-**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **All 52 topics are written (23 Dec 2026):** 394 lessons, 656 exercises, 99 glossary terms. Topic 11 is the reference topic. **`/interview` (40 questions), `/problems` (30 problems) and the step-through player: done (22 Dec 2026).** **Next: prove topics 24–52 in Firefox and WebKit (CI), deploy, then improve what readers report** (`docs/ROADMAP.md`).
+**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **All 52 topics are written (23 Dec 2026):** 395 lessons, 657 exercises, 99 glossary terms. Topic 11 is the reference topic. **`/interview` (40 questions), `/problems` (30 problems) and the step-through player: done (22 Dec 2026).** **Next: prove topics 24–52 in Firefox and WebKit (CI), deploy, then improve what readers report** (`docs/ROADMAP.md`).
 
 ## Working with Vishnu
 

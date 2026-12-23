@@ -1,8 +1,8 @@
 ## Definition
 
-The **DOM** (Document Object Model) is the page as a tree of objects. The browser builds it from your HTML, and JavaScript can read and change it.
+The **DOM** (Document Object Model) is the web page as a tree of objects. JavaScript uses it to read and change the HTML and CSS, and to handle events.
 
-Change the tree, and the browser changes what you see.
+The browser builds it from your HTML. Change the tree, and the browser changes what you see.
 
 ## Example
 

@@ -1,6 +1,6 @@
 ## Remember
 
-**Bubbling**: an event goes up through the parents. **Delegation**: one listener on the parent handles all the children.
+**Bubbling**: the event goes from the target up through its parents. **Delegation**: one listener on the parent handles all the children.
 
 ## Answer
 

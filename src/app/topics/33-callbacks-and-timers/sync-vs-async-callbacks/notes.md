@@ -1,6 +1,6 @@
 ## Definition
 
-A **[[callback|callback]]** is a function that you pass to another function, which calls it. A **sync** callback runs right now, an **async** one runs later.
+A **[[callback|callback]]** is a function passed as an argument to another function, which calls it. A **sync** callback runs right now, an **async** one runs later.
 
 `map` and `forEach` call it right away. `setTimeout` and `addEventListener` call it when something has happened.
 

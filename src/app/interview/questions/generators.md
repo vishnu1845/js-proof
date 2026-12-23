@@ -1,6 +1,6 @@
 ## Remember
 
-An **iterator** has a `next()` that returns `{ value, done }`. A **generator** is a function that can pause with `yield`.
+An **iterator** has a `next()` that returns `{ value, done }`. A **generator** is a function that can pause with `yield` and resume later.
 
 ## Answer
 

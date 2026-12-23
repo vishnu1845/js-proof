@@ -1,6 +1,6 @@
 ## Definition
 
-An **async function** always returns a [[promise|promise]], and lets you use `await` inside.
+**`async`/`await`** makes async code look like normal code. An **async function** always returns a [[promise|promise]], and lets you use `await` inside.
 
 What you `return` becomes the value of that promise. What you `throw` becomes its error.
 

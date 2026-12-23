@@ -18,6 +18,7 @@ export const classesTopic: Topic = {
     'extending-built-ins', // Extending Array, Error and other built-ins
     'mixins', // Mixins
     'class-vs-function', // Class vs constructor function: the real differences
+    'four-pillars', // The four pillars of OOP
   ],
   // Finished lessons only (same order as outline). Add { slug, title, es } as each one is built.
   lessons: [
@@ -38,6 +39,7 @@ export const classesTopic: Topic = {
       slug: 'class-vs-function',
       title: 'Class vs constructor function: the real differences',
     },
+    { slug: 'four-pillars', title: 'The four pillars of OOP' },
   ],
   content: () => import('./lessons'),
 };

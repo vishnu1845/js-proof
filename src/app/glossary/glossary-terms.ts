@@ -601,7 +601,7 @@ a; // still 'Goku'`,
     slug: 'promise',
     term: 'Promise',
     short:
-      'An object that stands for a result that arrives later: pending, then fulfilled with a value or rejected with a reason, once.',
+      'An object that represents the eventual completion or failure of an async operation: pending, then fulfilled or rejected, once.',
     body: 'Attach handlers with `then`, `catch` and `finally`, which always run as [[microtask|microtasks]]. `async`/`await` is built on promises. Added in ES2015.',
     related: ['thenable', 'unhandled-rejection', 'microtask'],
     lessons: ['/promises/why-promises', '/promises/promise-states', '/promises/chaining'],

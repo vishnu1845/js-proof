@@ -61,4 +61,9 @@ export default {
     exercises: () => import('./class-vs-function/exercises'),
     mdn: `${MDN}/Web/JavaScript/Guide/Using_classes`,
   },
+  'four-pillars': {
+    notes: () => import('./four-pillars/notes.md'),
+    exercises: () => import('./four-pillars/exercises'),
+    mdn: `${MDN}/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming`,
+  },
 } satisfies TopicContent;

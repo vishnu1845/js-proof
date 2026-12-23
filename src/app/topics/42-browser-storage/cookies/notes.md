@@ -1,6 +1,6 @@
 ## Definition
 
-A **cookie** is a small text (up to about 4 KB) that the browser stores and **sends to the server with every request**.
+A **cookie** is a small text (about 4 KB) that the browser stores and **sends to the server automatically with every request**.
 
 That's what makes it different from `localStorage`, and why logins use cookies.
 

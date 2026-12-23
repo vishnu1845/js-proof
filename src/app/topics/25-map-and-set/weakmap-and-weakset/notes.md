@@ -1,6 +1,6 @@
 ## Definition
 
-A **`WeakMap`** is a Map with objects as keys that doesn't keep them alive: when nothing else uses the object, its entry can be removed from memory.
+A **`WeakMap`** is like a `Map`, but its keys are objects that are held **weakly**: when nothing else uses the object, the entry can be removed from memory.
 
 A **`WeakSet`** is the same idea for a set of objects. You can't loop over them, and they have no `size`.
 

@@ -1,8 +1,8 @@
 ## Definition
 
-**`fetch(url)`** sends a request and gives you a [[promise|promise]] of a **`Response`**. Reading the body, for example with **`response.json()`**, is a second step and also returns a promise.
+The **Fetch API** makes network requests: **`fetch(url)`** gives you a [[promise|promise]] of a **`Response`**, and **`response.json()`** reads the data.
 
-So you need two `await`s: one for the headers, one for the body.
+Reading the body also returns a promise. So you need two `await`s: one for the headers, one for the body.
 
 ## Example
 

@@ -1,8 +1,8 @@
 ## Definition
 
-A **generator** is a function that can pause. It's written with **`function*`**, and **`yield`** gives out a value and stops there until you ask for the next one.
+A **generator** is a special function (**`function*`**) that can pause itself with **`yield`**, and resume from the same point on the next `next()` call.
 
-Calling it runs nothing yet: you get an iterator.
+Calling it runs nothing yet: you get an iterator. Each `yield` gives out one value and stops there.
 
 ## Example
 

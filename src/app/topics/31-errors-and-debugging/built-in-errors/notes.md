@@ -1,8 +1,8 @@
 ## Definition
 
-JavaScript has a few **built-in error types**. The most common are `TypeError`, `ReferenceError`, `SyntaxError` and `RangeError`.
+**`SyntaxError`**: the code is written wrong. **`ReferenceError`**: the variable doesn't exist. **`TypeError`**: the operation doesn't fit the type of the value.
 
-They all inherit from `Error` and have a `name`, a `message` and, in every engine, a `stack`.
+These are the three most common ones. A fourth is `RangeError`: a number is outside the allowed range. They all inherit from `Error` and have a `name`, a `message` and, in every engine, a `stack`.
 
 ## Example
 

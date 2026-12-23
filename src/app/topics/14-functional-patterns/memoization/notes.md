@@ -1,6 +1,6 @@
 ## Definition
 
-**Memoization** saves the results of a function, so the same arguments are not calculated twice.
+**Memoization** is a caching technique: a function saves its results and returns the saved one when the same arguments come again.
 
 It's only safe for **pure** functions (lesson 2), because a cached answer must stay correct.
 

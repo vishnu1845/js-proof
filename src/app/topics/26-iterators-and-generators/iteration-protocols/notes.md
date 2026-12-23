@@ -1,8 +1,8 @@
 ## Definition
 
-An **iterable** is anything you can loop over with `for...of`. An **iterator** is the object that gives the values one by one, with **`next()`**.
+An **iterable** has a `[Symbol.iterator]()` method that returns an iterator. An **iterator** has a **`next()`** method that returns `{ value, done }`.
 
-`next()` returns `{ value, done }`. Arrays, strings, Maps, Sets and many others are iterable.
+So you can loop over an iterable with `for...of`, and an iterator gives the values one by one and remembers its position. Arrays, strings, Maps and Sets are iterable.
 
 ## Example
 

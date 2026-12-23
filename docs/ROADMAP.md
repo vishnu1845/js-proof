@@ -5,8 +5,8 @@
 | | Done | Planned |
 | --- | --- | --- |
 | Topics | 52 (all) | 52 |
-| Lessons | 394 | 394 |
-| Exercises | 656 (proven) | 1–3 per lesson |
+| Lessons | 395 | 395 |
+| Exercises | 657 (proven) | 1–3 per lesson |
 | Glossary terms | 99 | — |
 | Interview questions | 40 (proven) | 40, on purpose |
 | Coding problems | 30 (proven) | 30, on purpose |

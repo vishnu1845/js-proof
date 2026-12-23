@@ -1,6 +1,6 @@
 ## Definition
 
-A **function declaration** can be called before its line. A **function expression** is a value, so it exists only after its line has run.
+A **function** is a reusable block of code that does one task. You can call a **declaration** before its line, but a **function expression** only after it.
 
 ## Example
 

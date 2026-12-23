@@ -2,7 +2,7 @@
 
 > Generated from `syllabus/syllabus.mjs` by `node scripts/gen-syllabus.mjs`. Edit the source, not this file.
 
-**52 topics · 394 lessons · 10 parts.** Learning order: the language first, then the browser, then the engine, then interview practice (the same split as javascript.info, so readers who know it feel at home). ⭐ marks the 7 hero topics, built first and to the highest standard.
+**52 topics · 395 lessons · 10 parts.** Learning order: the language first, then the browser, then the engine, then interview practice (the same split as javascript.info, so readers who know it feel at home). ⭐ marks the 7 hero topics, built first and to the highest standard.
 
 ## How to read this
 
@@ -389,6 +389,7 @@
 | 9 | Extending Array, Error and other built-ins | `extending-built-ins` |  |
 | 10 | Mixins | `mixins` |  |
 | 11 | Class vs constructor function: the real differences | `class-vs-function` |  |
+| 12 | The four pillars of OOP | `four-pillars` |  |
 
 **Practice:** write: BankAccount with a private balance · write: Stack and Queue classes · write: a ValidationError extends Error
 

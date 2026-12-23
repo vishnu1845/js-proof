@@ -1,10 +1,10 @@
 ## Remember
 
-**XSS** means an attacker gets their own JavaScript to run in your page.
+**XSS** means an attacker injects their own JavaScript into your page.
 
 ## Answer
 
-It often comes in through text that a user typed. Then it can do everything the user can. I prevent it by treating input as text: `textContent`, not `innerHTML`. Frameworks escape text for me. If I must show HTML, I clean it with a library like DOMPurify, and I add a Content Security Policy.
+It often comes in through text that a user typed. Then it has the same access as my own code. I prevent it by treating input as text: `textContent`, not `innerHTML`. Frameworks escape text for me. If I must show HTML, I clean it with a library like DOMPurify, and I add a Content Security Policy.
 
 ## Add this
 
