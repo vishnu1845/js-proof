@@ -2,6 +2,7 @@ import {
   Component,
   computed,
   DestroyRef,
+  ElementRef,
   inject,
   input,
   linkedSignal,
@@ -9,6 +10,7 @@ import {
   untracked,
 } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
+import { EffectsStore } from '@core/effects/effects-store';
 import { Markdown } from '@shared/ui/markdown/markdown';
 import { checkPrediction, PredictionCheck } from '../check-prediction';
 import { ConsoleView } from '../console-view/console-view';
@@ -54,6 +56,8 @@ export class CodeLab {
 
   private readonly store = inject(PracticeStore);
   private readonly runner = inject(RunnerService);
+  private readonly effects = inject(EffectsStore);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly engine = injectEngine();
 
   protected readonly key = computed(() => `${this.lessonKey()}/${this.exercise().id}`);
@@ -180,6 +184,7 @@ export class CodeLab {
     const progress = this.progress();
     if (progress.status === 'solved') return;
     this.store.update(this.key(), { status: 'solved', solvedAt: new Date().toISOString() });
+    this.effects.celebrate(this.host.nativeElement.querySelector('.btn-run')!);
   }
 
   protected nextHint(): void {

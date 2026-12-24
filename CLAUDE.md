@@ -6,7 +6,7 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 
 ## Status
 
-**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **All 52 topics are written (23 Dec 2026):** 395 lessons, 657 exercises, 99 glossary terms. Topic 11 is the reference topic. **`/interview` (40 questions), `/problems` (30 problems) and the step-through player: done (22 Dec 2026).** **Next: prove topics 24–52 in Firefox and WebKit (CI), deploy, then improve what readers report** (`docs/ROADMAP.md`).
+**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **All 52 topics are written (23 Dec 2026):** 395 lessons, 657 exercises, 99 glossary terms. Topic 11 is the reference topic. **`/interview` (40 questions), `/problems` (30 problems) and the step-through player: done (22 Dec 2026).** **Next: deploy (all topics are proven in Chromium, Firefox and WebKit since 24 Dec 2026), then improve what readers report** (`docs/ROADMAP.md`).
 
 ## Working with Vishnu
 
@@ -82,7 +82,8 @@ Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p
 - **Don't run Prettier on `public/sandbox/`** either: `format:check` doesn't cover it, and Prettier rewrites the whole runtime. Edit those files by hand.
 - **The sandbox must behave like the real browser APIs it wraps.** Its `setTimeout` once called callbacks with `this = undefined`; the real one passes the global object (HTML spec). Fixed in Topic 12, with an e2e test. When a lesson leans on an API detail, check the wrapper too. `npm run e2e` serves `dist/`, so rebuild after changing `public/sandbox/`.
 - **`check:exercises` also runs each starter and needs it to finish.** A naive starter must stay fast (e.g. test `fib(30)`, not `fib(50)`).
-- **`e2e/pages.spec.ts` checks a topic with no lessons 404s** (`/polyfills` now). Move it if that topic gets lessons early.
+- **Snow and confetti:** `core/effects/effects-store.ts` decides when, `layout/effects/effects.ts` draws both on one canvas. Snow starts by itself only on the home page from 1 December to 15 January, never for readers who ask for less motion. Keep it off lessons by default.
+- **WebKit surprises (24 Dec 2026):** `return f()` in strict code is a proper tail call, so an endless recursion never overflows (write `1 + f()`); `response.json()` rejects with an error that only has the *name* `SyntaxError`; `import(url, { with: { type: 'json' } })` ran a JavaScript `data:` URL.
 - **`link-terms.py` matches plain English too** ("currency symbols" → the `symbol` term). Read the dry run and unlink wrong matches before committing.
 - **Event-loop examples:** only assert orders the specs guarantee. Never compare a timer with a message, an event or `requestAnimationFrame` (different task sources), and remember `scheduler.yield()` resumes ahead of other tasks. `requestAnimationFrame` doesn't run in the hidden sandbox frame, so show it as static code.
 - **Spec notation like `[[Prototype]]` is fine inside backticks:** the renderer, the glossary link check and the meta description all leave code spans alone. Outside backticks, `[[x]]` is always a glossary link.

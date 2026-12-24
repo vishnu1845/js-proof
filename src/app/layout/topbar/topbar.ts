@@ -1,7 +1,8 @@
-import { Component, output } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { APP_LINKS } from '@core/app-links';
+import { EffectsStore } from '@core/effects/effects-store';
 import { Logo } from '../logo/logo';
 import { ThemeMenu } from '../theme-menu/theme-menu';
 
@@ -14,6 +15,8 @@ import { ThemeMenu } from '../theme-menu/theme-menu';
 export class Topbar {
   readonly menuClick = output<void>();
   readonly searchClick = output<void>();
+
+  protected readonly effects = inject(EffectsStore);
 
   // the source when it is public, else the author's GitHub profile
   protected readonly repoUrl = APP_LINKS.repoIsPublic ? APP_LINKS.repo : APP_LINKS.github;

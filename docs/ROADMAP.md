@@ -11,7 +11,7 @@
 | Interview questions | 40 (proven) | 40, on purpose |
 | Coding problems | 30 (proven) | 30, on purpose |
 
-**Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab and the Playground. **Phase 2 done:** all 52 topics are written (23 Dec 2026). Firefox and WebKit still have to prove topics 24–52: the GitHub check does that. **Interview, Problems and the step-through player: done** (22 Dec 2026), the second release after the lessons. Updated: 23 Dec 2026.
+**Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab and the Playground. **Phase 2 done:** all 52 topics are written (23 Dec 2026). All proven in Chromium, Firefox and WebKit by the GitHub check (24 Dec 2026). **Interview, Problems and the step-through player: done** (22 Dec 2026), the second release after the lessons. Updated: 23 Dec 2026.
 
 ## Target: 1 January 2027
 
@@ -113,3 +113,4 @@ Rhythm after launch: one topic every 2–3 days, each with three LinkedIn posts 
 | 18 Dec 2026 | R&D report: JSProof name, Angular 22 on NgMastery's shell, static hosting, hero topics first |
 | 19 Dec 2026 | Practice Lab becomes the hero feature (runnable, editable examples + exercises with tests, hints, show/hide solution). "Say it like this" and `/interview` removed. 52-topic, 394-lesson syllabus fixed. CodeMirror 6; a fresh Web Worker per run; Vishnu commits and pushes himself |
 | 22 Dec 2026 | `/interview` is back, on Vishnu's request: few but important questions, each with a runnable proof and self-rating instead of answers to memorise. 30 problems instead of hundreds. The step-through player moved up from Phase 4. Topic 51 became "Problem-Solving Patterns", because the problems now live in `/problems`. Every definition starts with one line to remember (30 words at most), taken from Vishnu's own old JavaScript notes where they were correct; the explanation comes after it. ES badges only on lessons about a newer feature |
+| 24 Dec 2026 | Snow (a button in the top bar, by itself only on the home page in the holiday season) and code confetti when an exercise is solved. One canvas, no library, nothing for readers who want less motion |
