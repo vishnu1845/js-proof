@@ -53,7 +53,7 @@ async function explain(request) {
     await response.json();
     return 'fine';
   } catch (error) {
-    return error instanceof SyntaxError ? 'not JSON' : 'no connection';
+    return error.name === 'SyntaxError' ? 'not JSON' : 'no connection';
   }
 }
 
@@ -72,6 +72,7 @@ no connection
 
 ## Key points
 
+- **Check `error.name`, not `instanceof SyntaxError`.** In Safari, `response.json()` rejects with another kind of error object that only has the same name.
 - **204 has no body.** `response.json()` throws there. Check the status first.
 - **The error body is useful:** many APIs send `{ "message": "…" }`. Read it before you throw.
 - **401 or 403?** 401: "who are you?". 403: "I know you, but no".

@@ -29,18 +29,10 @@ console.log(config.theme);
 
 **Why do we have to say it?** Security. The browser trusts the answer of the server, not the ending of the file. If somebody else's server sent JavaScript instead of JSON, an import without `with` would run it. With `type: 'json'` it's an error instead:
 
-```js run
-const code = 'data:text/javascript,console.log("I run!")';
-
-try {
-  await import(code, { with: { type: 'json' } });
-} catch {
-  console.log('blocked, and the code did not run');
-}
-```
-
-```output
-blocked, and the code did not run
+```js
+// The server answers with JavaScript, not JSON
+await import('https://other-site.dev/data.json', { with: { type: 'json' } });
+// TypeError: the import fails, and the code doesn't run
 ```
 
 **JSON has only a default export.** There are no named imports, and the object is shared by everybody who imports it.

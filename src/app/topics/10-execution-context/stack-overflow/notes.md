@@ -10,7 +10,7 @@ A recursive function with no base case calls itself forever:
 
 ```js run
 function forever() {
-  return forever(); // no way out: every call adds a context
+  return 1 + forever(); // no way out: every call waits for the next one
 }
 
 try {
@@ -58,7 +58,7 @@ For work that is genuinely deep (walking a long linked list, a huge tree), turn 
 - **The limit varies:** engine, device, and how many variables each call holds. Never depend on an exact number.
 - **Usual cause:** a recursive function with a missing or unreachable base case.
 - **Fix:** a correct base case, a step that always approaches it, or a loop instead of deep recursion.
-- **Not guaranteed in JavaScript today:** proper tail calls (ES2015) are only implemented by Safari, so don't count on tail recursion to save the stack.
+- **Not guaranteed in JavaScript today:** proper tail calls (ES2015) are only implemented by Safari, so don't count on tail recursion to save the stack. There, a plain `return forever()` never overflows: it runs forever, like an endless loop.
 
 ## Remember
 

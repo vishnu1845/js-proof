@@ -5,13 +5,18 @@ on:
     branches: [main]
   pull_request:
 
+# A new push stops the older run of the same branch
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -23,17 +28,36 @@ jobs:
       - run: npm run lint
       - run: npm run test:ci
 
-      # Every exercise proven in Chromium, Firefox and WebKit: solutions pass, starters fail
+      # Every exercise and problem proven in Chromium, Firefox and WebKit: solutions pass, starters fail
       - run: npm run check:exercises -- --browser=all
+      - run: npm run check:problems -- --browser=all
 
+      # The code of the interview questions (the lesson examples run in the e2e job)
+      - run: npm run check:examples -- interview --browser=all
+
+  # Every prerendered page and every lesson example, one job per engine, all at the same time
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
-
-      # Every prerendered page in all three engines at 360px, with no console errors
-      - run: npm run e2e
+      - run: npm run e2e -- --project=${{ matrix.browser }}
 
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
-          name: playwright-traces
+          name: playwright-traces-${{ matrix.browser }}
           path: test-results/
           retention-days: 7

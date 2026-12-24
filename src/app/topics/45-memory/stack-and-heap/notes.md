@@ -44,7 +44,7 @@ STACK                      HEAP
 **The stack is small.** Too many calls inside each other and it's full:
 
 ```js run
-const endless = () => endless();
+const endless = () => 1 + endless(); // every call waits for the next one
 
 try {
   endless();
