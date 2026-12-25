@@ -15,6 +15,16 @@ A free, open-source JavaScript course where every example runs live in your brow
 
 52 topics · 395 lessons · 657 exercises · 50 interview questions · 40 coding problems · a Playground
 
+## Start here
+
+| You want to… | Open |
+| --- | --- |
+| Learn JavaScript from the first variable | [How JavaScript runs](https://js-proof.pages.dev/how-javascript-runs/what-is-javascript) |
+| Finally understand closures | [What a closure is](https://js-proof.pages.dev/closures/what-is-a-closure) |
+| Get ready for an interview | [50 questions](https://js-proof.pages.dev/interview), then a [mock round](https://js-proof.pages.dev/interview/mock) |
+| Practise logic | [40 problems](https://js-proof.pages.dev/problems) |
+| Watch your own code run step by step | [Playground](https://js-proof.pages.dev/playground) |
+
 ## What makes it different
 
 - **Watch code run.** Press Step on an example or a solution and see each line, every variable, array pointers and the call stack, forwards and backwards. It works with your own code in the Playground.
@@ -45,20 +55,20 @@ A free, open-source JavaScript course where every example runs live in your brow
 | Under the Hood | Memory & GC, performance, security |
 | Modern JS & Interview | What's new ES2015 → ES2027, output puzzles, polyfills, problem-solving patterns, design patterns |
 
-## For contributors
+## Run it on your computer
 
-Found a mistake? Every lesson has an "Edit these notes on GitHub" link. To run the site, start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PRACTICE-LAB.md](docs/PRACTICE-LAB.md), [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) and [CLAUDE.md](CLAUDE.md) (the project rules).
+You need [Node.js](https://nodejs.org) 24.
 
 ```bash
+git clone https://github.com/vishnu1845/js-proof.git
+cd js-proof
 npm install
-npx playwright install                    # Chromium, Firefox and WebKit for the checks
-npm start                                 # dev server on http://localhost:4200
-npm run build                             # static site in dist/js-proof/browser, every route prerendered
-npm run e2e                               # every page in 3 engines at 360px (after a build)
-npm run check                             # prove every exercise, problem and example in Chromium
-npm run check:exercises -- --browser=all  # the same in Chromium, Firefox and WebKit (also check:problems, check:examples)
-npm run gen:syllabus                      # syllabus/syllabus.mjs → docs/SYLLABUS.md + topic files
+npm start        # http://localhost:4200
 ```
+
+## Contribute
+
+Found a mistake? Every lesson has a link at the end that opens its notes on GitHub. For anything bigger, [CONTRIBUTING.md](CONTRIBUTING.md) shows how the project is built and how every example is proven before it goes live.
 
 ## Also by the author
 

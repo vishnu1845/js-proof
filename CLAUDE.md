@@ -6,18 +6,18 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 
 ## Status
 
-**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **All 52 topics are written (23 Dec 2026):** 395 lessons, 657 exercises, 99 glossary terms. Topic 11 is the reference topic. **`/interview` (50 questions), `/problems` (40 problems) and the step-through player: done (22 Dec 2026).** **Next: deploy (all topics are proven in Chromium, Firefox and WebKit since 24 Dec 2026), then improve what readers report** (`docs/ROADMAP.md`).
+**Version 1.0.0, complete (25 Dec 2026).** All 52 topics are written: 395 lessons, 657 exercises, 99 glossary terms. `/interview` has 50 questions, `/problems` has 40 problems, and the step-through player works on examples, solutions and in the `/playground`. Everything is proven in Chromium, Firefox and WebKit by the GitHub check. Topic 11 is the reference topic. **Next: deploy, then improve what readers report** (`docs/ROADMAP.md`).
 
 ## Working with Vishnu
 
 - Replies are casual and brief. He often writes "bro", "dude", Hinglish. Lessons, notes and exercises are always in **simple English**.
 - **Never commit or push.** Vishnu does every git commit and push himself. When work is done and every check is green, stop and tell him it's ready, with a one-line suggested commit message.
-- **"next"** means: build the next topic in `docs/ROADMAP.md` → "Build order", end to end (checklist below), then reply in 4–6 short lines.
+- **"next"** means: take the next open item in `docs/ROADMAP.md`, end to end, then reply in 4–6 short lines. For a new lesson, follow the checklist below.
 - Code: the simplest, cleanest approach; section comments as `// SECTION NAME` (no `// ===== =====` banners). No line without a reason.
 - **Names in examples:** classic anime names (Naruto, Goku, Mikasa, Sasuke, Itachi, Kakashi, Luffy, Zoro) or classic modern names (Alex, Alice, Sarah). Never old-style names, and not his own name.
 - In public text about him (README, About page) he is a **"Software Developer"**, not "Angular developer".
 
-## "next": definition of done for a topic
+## Definition of done for a new topic or lesson
 
 1. **Read the outline** in the topic's `topic.ts` (generated from `syllabus/syllabus.mjs`). Keep its slugs and order; if a lesson should change, change `syllabus.mjs` and regenerate (`node scripts/gen-syllabus.mjs --app`).
 2. **Check every fact against a primary source:** MDN, the ECMAScript spec (tc39.es/ecma262), TC39's finished-proposals list for ES years. Never trust memory or blog posts for "which ES year" or "which browsers". Then **run it**: every claim in the notes must be shown by a runnable example.
@@ -34,7 +34,7 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 7. **Notion** (if the connector is available): fill the topic's page under "JavaScript" (format below).
 8. **Stop.** Reply in 4–6 short lines: what's ready, the surprising facts the runs showed, any engine differences, the suggested commit message, what's next.
 
-## Commands (once the app exists)
+## Commands
 
 ```bash
 npm start                                    # dev server on :4200
@@ -43,7 +43,6 @@ npm run check:exercises -- 11-closures       # prove one topic's exercises (add 
 npm run check:problems -- two-sum            # prove a problem: every solution, example, starter and "Watch it run"
 npm run check:examples -- closures           # prove runnable examples (lessons and interview), also while stepping
 node scripts/gen-syllabus.mjs --app          # regenerate topic.ts outlines from syllabus/syllabus.mjs
-cd prototype && node build.mjs               # rebuild the one-file Practice Lab prototype
 ```
 
 ## Rules that keep the site honest
@@ -64,14 +63,12 @@ Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p
 
 ## Lessons learned
 
-(Add hard-won lessons here as the build goes, like NgMastery's CLAUDE.md.)
-
-- **Inlining a big bundle into one HTML file:** escape `<script`, `</script` and `<!--` as `\x3C…` (see `prototype/build.mjs`). A `<!--` inside a regex in a library (acorn has one) plus a `<script` string puts the HTML parser in "script data double escaped" state and the page silently never runs.
+- **Inlining a big bundle into one HTML file:** escape `<script`, `</script` and `<!--` as `\x3C…`. A `<!--` inside a regex in a library (acorn has one) plus a `<script` string puts the HTML parser in "script data double escaped" state and the page silently never runs.
 - **The sandbox frame has an opaque origin**, so the real `localStorage` throws `SecurityError` there. The runtime installs an in-memory Storage in the frame; storage lessons run with `env: 'dom'`.
 - **Only Chromium is available in Claude's cloud workspace** (its firewall blocks Playwright's Firefox and WebKit downloads). Run three-engine checks on Vishnu's PC or in CI. The first three-engine run (19 Dec 2026, Windows) passed: the closures exercises and every page, in Chromium, Firefox and WebKit.
 - **Generated files must already be Prettier-clean.** `gen-syllabus.mjs` writes `topic.ts` with one space before `//` and double quotes around titles with an apostrophe, so regenerating never breaks `format:check`.
 - **Unit tests can't use `node:fs`**: the Angular Vitest runner bundles specs for a browser-like environment. To check files by name, use a dynamic import with a template literal (`import(\`./${folder}/topic.ts\`)`): esbuild bundles every match, and a wrong name fails the test.
-- **Static hosts need a top-level `404.html`.** Without one, Cloudflare Pages treats the site as a single-page app and answers every unknown URL with the home page. `postbuild` copies the prerendered `/404` page there; `scripts/serve-static.mjs` serves the build the same way for e2e.
+- **Static hosts need a top-level `404.html`.** Without one, Cloudflare Pages treats the site as a single-page app and answers every unknown URL with the home page. `postbuild` puts the prerendered `/404` page there; `scripts/serve-static.mjs` serves the build the same way for e2e.
 - **e2e: assert results, not "done" labels.** A run's "· 4 ms" label from the previous run can still be on screen for a moment after the next Run is pressed. Clear the old result when a run starts, and in tests wait for the exact output with an auto-retrying `expect(...).toHaveText([...])`.
 - **Error messages differ by engine, line numbers don't.** For ` ```js run error ` blocks write the V8 text in ` ```output ` and add ` ```output webkit ` (Safari says `Can't find variable: x` where V8 and Firefox say `x is not defined`). The runtime maps the line to the reader's code in all three engines.
 - **Don't run Prettier on `angular.json`**: `format:check` doesn't cover it, and Prettier rewrites the whole file. Edit it by hand.

@@ -8,7 +8,6 @@
 
 - **ES column:** the newest ECMAScript edition the lesson needs. `Web API` = a browser standard (WHATWG/W3C, not ECMAScript), `Node` = Node-only. ES editions are checked against TC39's [finished proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md) (ES2026 approved June 2026; Temporal and `using` are **ES2027**, not ES2026).
 - **Level:** Basic (first steps) · Core (every working developer) · Advanced (deep, or interview-heavy).
-- **From your repo:** the folder of `D:\Code\Javascript` whose code is the first draft of the topic.
 - **Practice:** the planned exercises. Every lesson ships with 1–3 (predict, write, fix or polyfill), proven by `scripts/check-exercises.mjs`.
 
 ## Build order
@@ -23,7 +22,7 @@
 | --- | --- | --- |
 | Getting Started | 01 How JavaScript Runs · 02 Values & Types · 03 Variables & Scope · 04 Operators · 05⭐ Type Coercion & Equality · 06 Control Flow & Loops · 07 Numbers & Math · 08 Strings & Unicode | 67 |
 | Functions & Scope | 09 Functions · 10⭐ Execution Context & Call Stack · 11⭐ Scope Chain & Closures · 12⭐ this in Every Context · 13 call, apply & bind · 14 Higher-Order Functions & Functional Patterns · 15 Recursion | 51 |
-| Objects & Prototypes | 16 Objects · 17 References & Copying · 18 Destructuring, Spread & Rest · 19 Property Descriptors, Getters & Setters · 20⭐ Prototypes & Inheritance · 21 Classes · 22 Symbols, Proxy & Reflect | 53 |
+| Objects & Prototypes | 16 Objects · 17 References & Copying · 18 Destructuring, Spread & Rest · 19 Property Descriptors, Getters & Setters · 20⭐ Prototypes & Inheritance · 21 Classes · 22 Symbols, Proxy & Reflect | 54 |
 | Data & Collections | 23 Arrays · 24 Array Methods · 25 Map, Set & Weak Collections · 26 Iterators & Generators · 27 JSON · 28 Dates, Intl & Temporal · 29 Regular Expressions · 30 Typed Arrays & Binary Data | 63 |
 | Errors & Debugging | 31 Errors & Debugging | 11 |
 | Async JavaScript | 32⭐ The Event Loop · 33 Callbacks & Timers · 34⭐ Promises · 35 Promise Combinators · 36 async / await · 37 fetch, AbortController & Networking | 47 |
@@ -36,7 +35,7 @@
 
 ### 01 · How JavaScript Runs
 
-**Basic** · folder `src/app/topics/01-how-javascript-runs` · URL `/how-javascript-runs` · from your repo: `1_Intro`
+**Basic** · folder `src/app/topics/01-how-javascript-runs` · URL `/how-javascript-runs`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -53,7 +52,7 @@
 
 ### 02 · Values & Types
 
-**Basic** · folder `src/app/topics/02-values-and-types` · URL `/values-and-types` · from your repo: `9_Primitive`, `10_NonPrimitive`
+**Basic** · folder `src/app/topics/02-values-and-types` · URL `/values-and-types`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -70,7 +69,7 @@
 
 ### 03 · Variables & Scope
 
-**Basic** · folder `src/app/topics/03-variables-and-scope` · URL `/variables-and-scope` · from your repo: `2_Variables`
+**Basic** · folder `src/app/topics/03-variables-and-scope` · URL `/variables-and-scope`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -87,7 +86,7 @@
 
 ### 04 · Operators
 
-**Basic** · folder `src/app/topics/04-operators` · URL `/operators` · from your repo: `3_Operators`
+**Basic** · folder `src/app/topics/04-operators` · URL `/operators`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -105,7 +104,7 @@
 
 ### 05 · Type Coercion & Equality ⭐
 
-**Core** · folder `src/app/topics/05-coercion-and-equality` · URL `/coercion-and-equality` · from your repo: `3_Operators`, `20_Fun`
+**Core** · folder `src/app/topics/05-coercion-and-equality` · URL `/coercion-and-equality`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -123,7 +122,7 @@
 
 ### 06 · Control Flow & Loops
 
-**Basic** · folder `src/app/topics/06-control-flow` · URL `/control-flow` · from your repo: `4_cStatements`
+**Basic** · folder `src/app/topics/06-control-flow` · URL `/control-flow`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -139,7 +138,7 @@
 
 ### 07 · Numbers & Math
 
-**Core** · folder `src/app/topics/07-numbers-and-math` · URL `/numbers-and-math` · from your repo: `9_Primitive`
+**Core** · folder `src/app/topics/07-numbers-and-math` · URL `/numbers-and-math`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -157,7 +156,7 @@
 
 ### 08 · Strings & Unicode
 
-**Core** · folder `src/app/topics/08-strings` · URL `/strings` · from your repo: `9_Primitive`
+**Core** · folder `src/app/topics/08-strings` · URL `/strings`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -177,7 +176,7 @@
 
 ### 09 · Functions
 
-**Basic** · folder `src/app/topics/09-functions` · URL `/functions` · from your repo: `5_Function`
+**Basic** · folder `src/app/topics/09-functions` · URL `/functions`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -194,7 +193,7 @@
 
 ### 10 · Execution Context & Call Stack ⭐
 
-**Core** · folder `src/app/topics/10-execution-context` · URL `/execution-context` · from your repo: `26_ExecutionContext`
+**Core** · folder `src/app/topics/10-execution-context` · URL `/execution-context`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -211,7 +210,7 @@
 
 ### 11 · Scope Chain & Closures ⭐
 
-**Core** · folder `src/app/topics/11-closures` · URL `/closures` · from your repo: `16_CoreConcepts`
+**Core** · folder `src/app/topics/11-closures` · URL `/closures`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -228,7 +227,7 @@
 
 ### 12 · this in Every Context ⭐
 
-**Core** · folder `src/app/topics/12-this-keyword` · URL `/this-keyword` · from your repo: `16_CoreConcepts`
+**Core** · folder `src/app/topics/12-this-keyword` · URL `/this-keyword`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -246,7 +245,7 @@
 
 ### 13 · call, apply & bind
 
-**Core** · folder `src/app/topics/13-call-apply-bind` · URL `/call-apply-bind` · from your repo: `17_CallBindApply`
+**Core** · folder `src/app/topics/13-call-apply-bind` · URL `/call-apply-bind`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -261,7 +260,7 @@
 
 ### 14 · Higher-Order Functions & Functional Patterns
 
-**Core** · folder `src/app/topics/14-functional-patterns` · URL `/functional-patterns` · from your repo: `15_FunConcepts`
+**Core** · folder `src/app/topics/14-functional-patterns` · URL `/functional-patterns`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -277,7 +276,7 @@
 
 ### 15 · Recursion
 
-**Core** · folder `src/app/topics/15-recursion` · URL `/recursion` · from your repo: `23_Logical`
+**Core** · folder `src/app/topics/15-recursion` · URL `/recursion`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -293,7 +292,7 @@
 
 ### 16 · Objects
 
-**Basic** · folder `src/app/topics/16-objects` · URL `/objects` · from your repo: `10_NonPrimitive`
+**Basic** · folder `src/app/topics/16-objects` · URL `/objects`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -310,7 +309,7 @@
 
 ### 17 · References & Copying
 
-**Core** · folder `src/app/topics/17-references-and-copying` · URL `/references-and-copying` · from your repo: `10_NonPrimitive`, `19_Memory`
+**Core** · folder `src/app/topics/17-references-and-copying` · URL `/references-and-copying`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -325,7 +324,7 @@
 
 ### 18 · Destructuring, Spread & Rest
 
-**Basic** · folder `src/app/topics/18-destructuring-spread-rest` · URL `/destructuring-spread-rest` · from your repo: `14_ES6`
+**Basic** · folder `src/app/topics/18-destructuring-spread-rest` · URL `/destructuring-spread-rest`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -341,7 +340,7 @@
 
 ### 19 · Property Descriptors, Getters & Setters
 
-**Advanced** · folder `src/app/topics/19-property-descriptors` · URL `/property-descriptors` · from your repo: `10_NonPrimitive`
+**Advanced** · folder `src/app/topics/19-property-descriptors` · URL `/property-descriptors`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -356,7 +355,7 @@
 
 ### 20 · Prototypes & Inheritance ⭐
 
-**Core** · folder `src/app/topics/20-prototypes` · URL `/prototypes` · from your repo: `17_OOPs`
+**Core** · folder `src/app/topics/20-prototypes` · URL `/prototypes`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -374,7 +373,7 @@
 
 ### 21 · Classes
 
-**Core** · folder `src/app/topics/21-classes` · URL `/classes` · from your repo: `17_OOPs`, `22_OOPs`
+**Core** · folder `src/app/topics/21-classes` · URL `/classes`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -395,7 +394,7 @@
 
 ### 22 · Symbols, Proxy & Reflect
 
-**Advanced** · folder `src/app/topics/22-symbols-and-metaprogramming` · URL `/symbols-and-metaprogramming` · from your repo: `14_ES6`
+**Advanced** · folder `src/app/topics/22-symbols-and-metaprogramming` · URL `/symbols-and-metaprogramming`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -412,7 +411,7 @@
 
 ### 23 · Arrays
 
-**Basic** · folder `src/app/topics/23-arrays` · URL `/arrays` · from your repo: `10_NonPrimitive`
+**Basic** · folder `src/app/topics/23-arrays` · URL `/arrays`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -429,7 +428,7 @@
 
 ### 24 · Array Methods
 
-**Core** · folder `src/app/topics/24-array-methods` · URL `/array-methods` · from your repo: `10_NonPrimitive`, `25_Practice`
+**Core** · folder `src/app/topics/24-array-methods` · URL `/array-methods`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -449,7 +448,7 @@
 
 ### 25 · Map, Set & Weak Collections
 
-**Core** · folder `src/app/topics/25-map-and-set` · URL `/map-and-set` · from your repo: `14_ES6`
+**Core** · folder `src/app/topics/25-map-and-set` · URL `/map-and-set`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -465,7 +464,7 @@
 
 ### 26 · Iterators & Generators
 
-**Advanced** · folder `src/app/topics/26-iterators-and-generators` · URL `/iterators-and-generators` · from your repo: `14_ES6`
+**Advanced** · folder `src/app/topics/26-iterators-and-generators` · URL `/iterators-and-generators`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -482,7 +481,7 @@
 
 ### 27 · JSON
 
-**Core** · folder `src/app/topics/27-json` · URL `/json` · from your repo: `10_NonPrimitive`
+**Core** · folder `src/app/topics/27-json` · URL `/json`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -498,7 +497,7 @@
 
 ### 28 · Dates, Intl & Temporal
 
-**Core** · folder `src/app/topics/28-dates-and-temporal` · URL `/dates-and-temporal` · from your repo: `11_Dates`
+**Core** · folder `src/app/topics/28-dates-and-temporal` · URL `/dates-and-temporal`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -514,7 +513,7 @@
 
 ### 29 · Regular Expressions
 
-**Core** · folder `src/app/topics/29-regular-expressions` · URL `/regular-expressions` · from your repo: `12_RegularExpressions`
+**Core** · folder `src/app/topics/29-regular-expressions` · URL `/regular-expressions`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -549,7 +548,7 @@
 
 ### 31 · Errors & Debugging
 
-**Core** · folder `src/app/topics/31-errors-and-debugging` · URL `/errors-and-debugging` · from your repo: `18_Errors`
+**Core** · folder `src/app/topics/31-errors-and-debugging` · URL `/errors-and-debugging`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -571,7 +570,7 @@
 
 ### 32 · The Event Loop ⭐
 
-**Core** · folder `src/app/topics/32-event-loop` · URL `/event-loop` · from your repo: `13_Async`
+**Core** · folder `src/app/topics/32-event-loop` · URL `/event-loop`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -588,7 +587,7 @@
 
 ### 33 · Callbacks & Timers
 
-**Core** · folder `src/app/topics/33-callbacks-and-timers` · URL `/callbacks-and-timers` · from your repo: `13_Async`, `6_Dom`
+**Core** · folder `src/app/topics/33-callbacks-and-timers` · URL `/callbacks-and-timers`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -605,7 +604,7 @@
 
 ### 34 · Promises ⭐
 
-**Core** · folder `src/app/topics/34-promises` · URL `/promises` · from your repo: `13_Async`
+**Core** · folder `src/app/topics/34-promises` · URL `/promises`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -624,7 +623,7 @@
 
 ### 35 · Promise Combinators
 
-**Core** · folder `src/app/topics/35-promise-combinators` · URL `/promise-combinators` · from your repo: `13_Async`, `25_Practice`
+**Core** · folder `src/app/topics/35-promise-combinators` · URL `/promise-combinators`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -639,7 +638,7 @@
 
 ### 36 · async / await
 
-**Core** · folder `src/app/topics/36-async-await` · URL `/async-await` · from your repo: `13_Async`
+**Core** · folder `src/app/topics/36-async-await` · URL `/async-await`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -656,7 +655,7 @@
 
 ### 37 · fetch, AbortController & Networking
 
-**Core** · folder `src/app/topics/37-fetch-and-abort` · URL `/fetch-and-abort` · from your repo: `13_Async`
+**Core** · folder `src/app/topics/37-fetch-and-abort` · URL `/fetch-and-abort`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -674,7 +673,7 @@
 
 ### 38 · Modules
 
-**Core** · folder `src/app/topics/38-modules` · URL `/modules` · from your repo: `14_ES6`
+**Core** · folder `src/app/topics/38-modules` · URL `/modules`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -709,7 +708,7 @@
 
 ### 40 · The DOM
 
-**Core** · folder `src/app/topics/40-dom` · URL `/dom` · from your repo: `6_Dom`
+**Core** · folder `src/app/topics/40-dom` · URL `/dom`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -727,7 +726,7 @@
 
 ### 41 · Events
 
-**Core** · folder `src/app/topics/41-events` · URL `/events` · from your repo: `6_Dom`, `8_DilogBox`
+**Core** · folder `src/app/topics/41-events` · URL `/events`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -746,7 +745,7 @@
 
 ### 42 · Browser Storage
 
-**Core** · folder `src/app/topics/42-browser-storage` · URL `/browser-storage` · from your repo: `7_Storage`
+**Core** · folder `src/app/topics/42-browser-storage` · URL `/browser-storage`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -775,7 +774,7 @@
 
 ### 44 · Page Loading & Rendering
 
-**Core** · folder `src/app/topics/44-page-lifecycle` · URL `/page-lifecycle` · from your repo: `6_Dom`
+**Core** · folder `src/app/topics/44-page-lifecycle` · URL `/page-lifecycle`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -791,7 +790,7 @@
 
 ### 45 · Memory & Garbage Collection
 
-**Advanced** · folder `src/app/topics/45-memory` · URL `/memory` · from your repo: `19_Memory`
+**Advanced** · folder `src/app/topics/45-memory` · URL `/memory`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -806,7 +805,7 @@
 
 ### 46 · Performance
 
-**Advanced** · folder `src/app/topics/46-performance` · URL `/performance` · from your repo: `6_Dom`, `25_Practice`
+**Advanced** · folder `src/app/topics/46-performance` · URL `/performance`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -838,7 +837,7 @@
 
 ### 48 · What's New: ES2015 → ES2027
 
-**Core** · folder `src/app/topics/48-whats-new` · URL `/whats-new` · from your repo: `14_ES6`
+**Core** · folder `src/app/topics/48-whats-new` · URL `/whats-new`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -855,7 +854,7 @@
 
 ### 49 · Output Puzzles
 
-**Advanced** · folder `src/app/topics/49-output-puzzles` · URL `/output-puzzles` · from your repo: `20_Fun`
+**Advanced** · folder `src/app/topics/49-output-puzzles` · URL `/output-puzzles`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -870,7 +869,7 @@
 
 ### 50 · Polyfills
 
-**Advanced** · folder `src/app/topics/50-polyfills` · URL `/polyfills` · from your repo: `25_Practice`
+**Advanced** · folder `src/app/topics/50-polyfills` · URL `/polyfills`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -885,7 +884,7 @@
 
 ### 51 · Problem-Solving Patterns
 
-**Advanced** · folder `src/app/topics/51-problem-patterns` · URL `/problem-patterns` · from your repo: `23_Logical`, `25_Practice`, `27_Snippet`
+**Advanced** · folder `src/app/topics/51-problem-patterns` · URL `/problem-patterns`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |
@@ -901,7 +900,7 @@
 
 ### 52 · Design Patterns in JavaScript
 
-**Advanced** · folder `src/app/topics/52-design-patterns` · URL `/design-patterns` · from your repo: `22_OOPs`
+**Advanced** · folder `src/app/topics/52-design-patterns` · URL `/design-patterns`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |

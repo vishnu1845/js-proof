@@ -4,7 +4,6 @@
 /out-tsc
 /.angular/cache
 .angular/
-!prototype/dist/
 
 # Node
 node_modules/

@@ -2,9 +2,9 @@
 
 The hero feature. Readers don't only read code: they **run every example, edit it, and solve exercises** with tests, hints and a solution they can show and hide, on the same page as the lesson.
 
-- **Try it:** `prototype/dist/practice-lab.html` (one file, open it in a browser). Built from `prototype/src` with the real engine.
+- **Try it:** any lesson, for example `/closures/what-is-a-closure`, or `/playground`.
 - **Engine source:** `src/app/practice/` and `public/sandbox/`.
-- **Status:** built (Phase 1). The Angular components below are live on `/closures/what-is-a-closure` and `/playground`, proven in Chromium, Firefox and WebKit by `e2e/examples.spec.ts`, `e2e/practice.spec.ts` and `e2e/sandbox.spec.ts`.
+- **Proven by:** `e2e/examples.spec.ts`, `e2e/practice.spec.ts` and `e2e/sandbox.spec.ts` in Chromium, Firefox and WebKit.
 
 ## What the reader gets
 
@@ -45,7 +45,7 @@ Every exercise card has:
 
 A full-page editor with console, any example opens there, and the code is shared by URL (compressed into the `#hash` with lz-string, so nothing is stored on a server).
 
-### 4. Practice index (`/practice`, Phase 3)
+### 4. Practice index (planned, `/practice`)
 
 Every exercise on the site, filterable by topic, kind, level, status and "interview classics". Plus a review queue: missed predictions come back after 1, 3 and 7 days.
 
@@ -122,7 +122,7 @@ logs()                       // console lines printed so far: expect(logs()).toE
 - predict: the code logs **exactly** `output`, and typing that output is accepted.
 - ids are unique, there are 1–3 hints, nothing hangs.
 
-Tested in the planning workspace: the sample passes, and a deliberately broken copy (wrong predicted output, broken solution) is caught with clear messages. Add it to `package.json` as `"check:exercises": "node scripts/check-exercises.mjs"` and to CI with `--browser=all`.
+Run it with `npm run check:exercises`. CI runs it with `--browser=all`.
 
 ## Angular components
 

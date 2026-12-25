@@ -4,12 +4,12 @@ Every lesson has the same shape, so readers always know where they are. Simple E
 
 ## The lesson page, top to bottom
 
-1. **Header:** title, ES badge (`ES2015`, `ES2026`, `Web API`), level, Baseline badge (from `web-features`), MDN link, spec link. All from `topic.ts` / `lessons.ts`.
+1. **Header:** title, and an ES badge (`ES2015`, `ES2026`, `Web API`) only when the lesson is about a newer feature. Both come from `topic.ts`.
 2. **Definition:** two paragraphs. First **one line to remember**: 30 words at most (a unit test counts them), simple words, bold key term, correct enough to say in an interview. Then 1–3 sentences that explain it. Lists, history and exceptions go to "How it works".
 3. **Example:** one small, realistic ` ```js run ` block with its ` ```output `. The reader runs and edits it.
 4. **How it works:** step by step, as short paragraphs, a table, or more runnable blocks. Every claim gets a block that proves it.
 5. **Key points:** 4–7 bullets: rules, gotchas, old vs new, what interviewers ask.
-6. **Remember:** 2–3 one-line takeaways (the cheat sheet; also the source for LinkedIn posts).
+6. **Remember:** 2–3 one-line takeaways (the lesson in one breath).
 7. **Practice:** rendered from `exercises.ts`, 1–3 exercises.
 
 ## notes.md format

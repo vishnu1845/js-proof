@@ -336,6 +336,7 @@ export const TOPICS = [
       ['extending-built-ins', 'Extending Array, Error and other built-ins'],
       ['mixins', 'Mixins'],
       ['class-vs-function', 'Class vs constructor function: the real differences'],
+      ['four-pillars', 'The four pillars of OOP'],
     ],
     practice: ['write: BankAccount with a private balance', 'write: Stack and Queue classes', 'write: a ValidationError extends Error'],
   },

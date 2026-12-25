@@ -1,7 +1,7 @@
 // GEN SYLLABUS
 // syllabus/syllabus.mjs → docs/SYLLABUS.md + the topic files of the app.
 //   node scripts/gen-syllabus.mjs            writes docs/SYLLABUS.md and scaffold/src/app/topics/**
-//   node scripts/gen-syllabus.mjs --app      writes into src/app/topics/** instead (after SETUP), and
+//   node scripts/gen-syllabus.mjs --app      writes into src/app/topics/** instead, and
 //                                            never overwrites a topic.ts that already has finished lessons
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -37,7 +37,6 @@ let md = `# JSProof syllabus
 
 - **ES column:** the newest ECMAScript edition the lesson needs. \`Web API\` = a browser standard (WHATWG/W3C, not ECMAScript), \`Node\` = Node-only. ES editions are checked against TC39's [finished proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md) (ES2026 approved June 2026; Temporal and \`using\` are **ES2027**, not ES2026).
 - **Level:** Basic (first steps) · Core (every working developer) · Advanced (deep, or interview-heavy).
-- **From your repo:** the folder of \`D:\\Code\\Javascript\` whose code is the first draft of the topic.
 - **Practice:** the planned exercises. Every lesson ships with 1–3 (predict, write, fix or polyfill), proven by \`scripts/check-exercises.mjs\`.
 
 ## Build order
@@ -62,7 +61,7 @@ for (const p of PARTS) {
   md += `\n## Part ${PARTS.indexOf(p) + 1} · ${p.title}\n`;
   for (const t of TOPICS.filter((x) => x.part === p.id)) {
     md += `\n### ${pad(t.id)} · ${t.title}${t.hero ? ' ⭐' : ''}\n\n`;
-    md += `**${LEVEL[t.level]}** · folder \`src/app/topics/${folder(t)}\` · URL \`/${t.slug}\`${t.legacy.length ? ` · from your repo: ${t.legacy.map((l) => '`' + l + '`').join(', ')}` : ''}\n\n`;
+    md += `**${LEVEL[t.level]}** · folder \`src/app/topics/${folder(t)}\` · URL \`/${t.slug}\`\n\n`;
     md += `| # | Lesson | Slug | ES |\n| --- | --- | --- | --- |\n`;
     t.lessons.forEach(([slug, title, es], i) => {
       md += `| ${i + 1} | ${title.replace(/\|/g, '\\|')} | \`${slug}\` | ${ES_LABEL(es)} |\n`;

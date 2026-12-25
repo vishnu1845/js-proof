@@ -65,7 +65,7 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'strict-mode',
         question: 'What is strict mode?',
-        lessons: ['/this-keyword/default-binding', '/execution-context/function-execution-context'],
+        lessons: ['/how-javascript-runs/strict-mode', '/this-keyword/default-binding'],
         problems: [],
       },
     ],
