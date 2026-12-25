@@ -13,7 +13,7 @@ test('a question hides its answer, and rating it moves the progress', async ({ p
   await expect(page.locator('app-rating')).toContainText('again in 1 day');
 
   await page.goto('/interview'); // a full load: it was saved
-  await expect(page.locator('.progress')).toContainText('1 of 40 ready');
+  await expect(page.locator('.progress')).toContainText('1 of 50 ready');
 });
 
 test('a question I did not know comes back in the review', async ({ page }) => {
@@ -64,7 +64,7 @@ test('a problem can be solved, and the list remembers it', async ({ page }) => {
   await lab.locator('.btn-run').click();
   await expect(lab.locator('.summary')).toContainText('tests pass. Nice work');
   await page.goto('/problems');
-  await expect(page.locator('.today')).toContainText('1 of 30 solved');
+  await expect(page.locator('.today')).toContainText('1 of 40 solved');
 });
 
 test('a solution can be watched step by step, with another input', async ({ page }) => {

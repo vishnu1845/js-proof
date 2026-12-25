@@ -2,11 +2,11 @@
 
 JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angular 22 site). **Read this file first**, then `docs/VISION.md` (why and what), `docs/ARCHITECTURE.md` (how the code works), `docs/PRACTICE-LAB.md` (the hero feature), `docs/CONTENT-GUIDE.md` (how to write a lesson and its exercises) and `docs/ROADMAP.md` (status and plan). The syllabus is `docs/SYLLABUS.md`, generated from `syllabus/syllabus.mjs`.
 
-**One line:** every example runs live in the reader's browser and can be watched step by step, every lesson ends with practice, and 40 questions plus 30 problems get the reader through a JavaScript interview.
+**One line:** every example runs live in the reader's browser and can be watched step by step, every lesson ends with practice, and 50 questions plus 40 problems get the reader through a JavaScript interview.
 
 ## Status
 
-**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **All 52 topics are written (23 Dec 2026):** 395 lessons, 657 exercises, 99 glossary terms. Topic 11 is the reference topic. **`/interview` (40 questions), `/problems` (30 problems) and the step-through player: done (22 Dec 2026).** **Next: deploy (all topics are proven in Chromium, Firefox and WebKit since 24 Dec 2026), then improve what readers report** (`docs/ROADMAP.md`).
+**Phase 0 and Phase 1: done (19 Dec 2026), not deployed yet.** The Practice Lab is live in Angular: runnable examples in the notes (` ```js run ` → `<app-run-example>`), exercise cards (`<app-code-lab>`), progress in `PracticeStore`, and `/playground` with share links. **All 52 topics are written (23 Dec 2026):** 395 lessons, 657 exercises, 99 glossary terms. Topic 11 is the reference topic. **`/interview` (50 questions), `/problems` (40 problems) and the step-through player: done (22 Dec 2026).** **Next: deploy (all topics are proven in Chromium, Firefox and WebKit since 24 Dec 2026), then improve what readers report** (`docs/ROADMAP.md`).
 
 ## Working with Vishnu
 
@@ -51,7 +51,7 @@ cd prototype && node build.mjs               # rebuild the one-file Practice Lab
 - **The browser is the source of truth.** If a run disagrees with MDN or with what you expected, the run wins; find out why and say it in the notes.
 - **Every ES-year claim** matches TC39's finished-proposals table. ES2026 = upsert (`Map.prototype.getOrInsert`), `Iterator.concat`, JSON.parse source text, Uint8Array Base64/hex, `Array.fromAsync`, `Error.isError`, `Math.sumPrecise`. Temporal and `using` are **ES2027**.
 - **Engine differences are content, not bugs.** When Firefox or Safari prints a different error message or doesn't support a feature yet, record it (` ```output firefox `) and show it on the page.
-- **Few but important.** 40 questions and 30 problems is the promise. To add one, replace a weaker one.
+- **Few but important.** 50 questions and 40 problems is the promise. To add one, replace a weaker one.
 - **The sandbox is the only place reader code runs.** Never `eval` reader code on the site's page; never add `allow-same-origin` to the frame.
 
 ## Notion page format
@@ -83,6 +83,10 @@ Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p
 - **The sandbox must behave like the real browser APIs it wraps.** Its `setTimeout` once called callbacks with `this = undefined`; the real one passes the global object (HTML spec). Fixed in Topic 12, with an e2e test. When a lesson leans on an API detail, check the wrapper too. `npm run e2e` serves `dist/`, so rebuild after changing `public/sandbox/`.
 - **`check:exercises` also runs each starter and needs it to finish.** A naive starter must stay fast (e.g. test `fib(30)`, not `fib(50)`).
 - **Snow and confetti:** `core/effects/effects-store.ts` decides when, `layout/effects/effects.ts` draws both on one canvas. Snow starts by itself only on the home page from 1 December to 15 January, never for readers who ask for less motion. Keep it off lessons by default.
+- **Code colors are in the prerendered HTML** (`injectHighlighted()` in `core/content/code-highlighter.ts`, `[appHtml]`). The browser loads Shiki only for new code (an edit, an in-app navigation). Markdown and code are written with `writeHtml()` (`shared/html/html.ts`), not `[innerHTML]`: that paints prerendered text a second time, which made phones slow.
+- **Pages are `about.html`, not `about/index.html`** (`scripts/clean-urls.mjs`, the last postbuild step), so Cloudflare serves `/about` without a redirect.
+- **Punctuation after `</a>`, `</strong>` or `</code>` in a template** ends up on its own line (Prettier) and shows as "word ,". Reword so the tag isn't followed by a comma or a full stop.
+- **`public/share.png` (1200×630) is the LinkedIn/WhatsApp preview.** It shows "52 topics · 657 exercises": make a new one if those change.
 - **WebKit surprises (24 Dec 2026):** `return f()` in strict code is a proper tail call, so an endless recursion never overflows (write `1 + f()`); `response.json()` rejects with an error that only has the *name* `SyntaxError`; `import(url, { with: { type: 'json' } })` ran a JavaScript `data:` URL.
 - **`link-terms.py` matches plain English too** ("currency symbols" → the `symbol` term). Read the dry run and unlink wrong matches before committing.
 - **Event-loop examples:** only assert orders the specs guarantee. Never compare a timer with a message, an event or `requestAnimationFrame` (different task sources), and remember `scheduler.yield()` resumes ahead of other tasks. `requestAnimationFrame` doesn't run in the hidden sandbox frame, so show it as static code.

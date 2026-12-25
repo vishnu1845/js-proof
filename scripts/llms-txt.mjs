@@ -31,7 +31,7 @@ const lessons = paths.filter(
 
 const text = `# JSProof
 
-> Learn JavaScript topic by topic, with runnable examples, 40 interview questions and 30 coding problems. Every example is checked in real browser engines.
+> Learn JavaScript topic by topic, with runnable examples, 50 interview questions and 40 coding problems. Every example is checked in real browser engines.
 
 ## Interview questions
 

@@ -8,8 +8,8 @@
 | Lessons | 395 | 395 |
 | Exercises | 657 (proven) | 1–3 per lesson |
 | Glossary terms | 99 | — |
-| Interview questions | 40 (proven) | 40, on purpose |
-| Coding problems | 30 (proven) | 30, on purpose |
+| Interview questions | 50 (proven) | 50, on purpose |
+| Coding problems | 40 (proven) | 40, on purpose |
 
 **Phase 0 done** (not deployed yet). **Phase 1 done:** the Practice Lab and the Playground. **Phase 2 done:** all 52 topics are written (23 Dec 2026). All proven in Chromium, Firefox and WebKit by the GitHub check (24 Dec 2026). **Interview, Problems and the step-through player: done** (22 Dec 2026), the second release after the lessons. Updated: 23 Dec 2026.
 
@@ -80,9 +80,9 @@ Rhythm after launch: one topic every 2–3 days, each with three LinkedIn posts 
 
 ## Phase 2b · Interview and Problems (22 Dec 2026)
 
-- [x] `/interview`: 40 questions in 7 groups. Each: a 30-second answer, points to add, a runnable proof, the trap, follow-ups, links to lessons and problems
+- [x] `/interview`: 50 questions in 7 groups. Each: a 30-second answer, points to add, a runnable proof, the trap, follow-ups, links to lessons and problems
 - [x] Self-rating with review after 1, 3, 7 and 21 days; `/interview/mock` (5 questions with a clock, then a problem); `/interview/cheat-sheet`; a one-week plan; a prompt that turns any AI chat into an interviewer
-- [x] `/problems`: 30 problems (20 logic, 10 JavaScript round). Each: examples, what to ask first, the Practice Lab card, approaches from simple to best with their cost, mistakes, follow-ups
+- [x] `/problems`: 40 problems (25 logic, 15 JavaScript round). Each: examples, what to ask first, the Practice Lab card, approaches from simple to best with their cost, mistakes, follow-ups
 - [x] The step-through player (`<app-step-through>`): on solutions, runnable examples, the Playground and the home page
 - [x] `check:problems` and `check:examples`; `llms.txt` after every build
 - [ ] First run of `check:problems` and `check:examples` in Firefox and WebKit (Vishnu's PC or CI)
@@ -114,3 +114,5 @@ Rhythm after launch: one topic every 2–3 days, each with three LinkedIn posts 
 | 19 Dec 2026 | Practice Lab becomes the hero feature (runnable, editable examples + exercises with tests, hints, show/hide solution). "Say it like this" and `/interview` removed. 52-topic, 394-lesson syllabus fixed. CodeMirror 6; a fresh Web Worker per run; Vishnu commits and pushes himself |
 | 22 Dec 2026 | `/interview` is back, on Vishnu's request: few but important questions, each with a runnable proof and self-rating instead of answers to memorise. 30 problems instead of hundreds. The step-through player moved up from Phase 4. Topic 51 became "Problem-Solving Patterns", because the problems now live in `/problems`. Every definition starts with one line to remember (30 words at most), taken from Vishnu's own old JavaScript notes where they were correct; the explanation comes after it. ES badges only on lessons about a newer feature |
 | 24 Dec 2026 | Snow (a button in the top bar, by itself only on the home page in the holiday season) and code confetti when an exercise is solved. One canvas, no library, nothing for readers who want less motion |
+| 25 Dec 2026 | Launch check: code colored at build time (phone lessons: Lighthouse performance 57 → 80 to 91, main content after 0.8 s instead of 5.1 s), share image, `about.html` URLs and cache rules for Cloudflare, accessibility fixes, README with the step player. Version 1.0.0 |
+| 25 Dec 2026 | 10 more questions (callbacks, currying, IIFE, strict mode, freeze and seal, OOP pillars, polyfills, rendering, web workers, fetch errors) and 10 more problems (duplicates, anagram groups, product except self, linked list, tree levels, deep equal, list to tree, LRU cache, pipe, retry), on Vishnu's OK: 50 and 40 now, and still few on purpose |

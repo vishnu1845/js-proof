@@ -1,5 +1,5 @@
 // INTERVIEW MODEL
-// 40 questions that cover what JavaScript interviews really ask.
+// 50 questions that cover what JavaScript interviews really ask.
 import type { NoteBlock } from '@core/content/notes';
 
 export interface QuestionInfo {

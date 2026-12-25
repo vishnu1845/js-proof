@@ -1,5 +1,5 @@
 // SERVE THE STATIC BUILD: what Cloudflare Pages does, for e2e tests and a local look.
-//   /about           → about/index.html
+//   /about           → about.html
 //   /unknown/page    → 404.html with status 404
 // Usage: node scripts/serve-static.mjs [port]   (default 4000; PORT also works)
 import { createServer } from 'node:http';
@@ -22,11 +22,11 @@ const TYPES = {
   '.woff2': 'font/woff2',
 };
 
-// FILE LOOKUP: the exact file, or the folder's index.html (a prerendered route)
+// FILE LOOKUP: the exact file, or the prerendered page (/about → about.html, / → index.html)
 async function findFile(urlPath) {
   const path = normalize(join(ROOT, decodeURIComponent(urlPath)));
   if (!path.startsWith(normalize(ROOT))) return null;
-  for (const candidate of [path, join(path, 'index.html')]) {
+  for (const candidate of [path, `${path}.html`, join(path, 'index.html')]) {
     try {
       if ((await stat(candidate)).isFile()) return candidate;
     } catch {

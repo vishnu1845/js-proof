@@ -1,11 +1,11 @@
 {
   "name": "js-proof",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "postbuild": "node scripts/sitemap.mjs && node scripts/llms-txt.mjs && node scripts/not-found-page.mjs",
+    "postbuild": "node scripts/sitemap.mjs && node scripts/llms-txt.mjs && node scripts/clean-urls.mjs",
     "serve:static": "node scripts/serve-static.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

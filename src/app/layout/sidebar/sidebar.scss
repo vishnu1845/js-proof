@@ -76,6 +76,10 @@
   color: var(--text-faint);
   font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
+
+  .is-active > & {
+    color: var(--text-muted); // the active row is lighter, so faint text is too weak there
+  }
 }
 
 .part-title {
@@ -146,6 +150,10 @@
 .topic-no {
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
+
+  .is-active > & {
+    color: var(--text-muted);
+  }
 }
 
 // FOOTER: stays at the bottom, even when the topic list scrolls

@@ -2,24 +2,31 @@
 
 **JavaScript, proven. Learn it, run it, watch it think.**
 
-A free, open-source JavaScript course where every example runs live in your browser, and every lesson ends with practice: you write real code, run it, and hidden tests tell you if it works. Stuck? Unlock a hint, or show the solution, compare it with yours, and hide it again. Then get ready for the interview with 40 questions and 30 problems.
+A free, open-source JavaScript course where every example runs live in your browser, and every lesson ends with practice: you write real code, run it, and hidden tests tell you if it works. Stuck? Unlock a hint, or show the solution, compare it with yours, and hide it again. Then get ready for the interview with 50 questions and 40 problems.
+
+**[Open JSProof →](https://js-proof.pages.dev)**
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES5%20→%20ES2027-f7df1e?logo=javascript&logoColor=black)
 ![Angular](https://img.shields.io/badge/Built%20with-Angular%2022-dd0031?logo=angular&logoColor=white)
-![Status](https://img.shields.io/badge/status-in%20build-ffb547)
+[![CI](https://github.com/vishnu1845/js-proof/actions/workflows/ci.yml/badge.svg)](https://github.com/vishnu1845/js-proof/actions/workflows/ci.yml)
+![License](https://img.shields.io/badge/license-MIT-4ade80)
 
-> **Status:** All 52 topics are ready (395 lessons, 657 exercises), with 40 interview questions, 30 coding problems and a Playground. See [docs/ROADMAP.md](docs/ROADMAP.md).
+![Bubble sort running one step at a time: the current line, the variables and the array change with every step](docs/images/step-through.gif)
+
+52 topics · 395 lessons · 657 exercises · 50 interview questions · 40 coding problems · a Playground
 
 ## What makes it different
 
 - **Watch code run.** Press Step on an example or a solution and see each line, every variable, array pointers and the call stack, forwards and backwards. It works with your own code in the Playground.
-- **40 interview questions, not 400.** A 30-second answer, a runnable proof, the common trap and the follow-ups. Rate yourself, and what you missed comes back. Plus a timed mock round.
-- **30 problems, not 500.** Each teaches a pattern. Solve it first, then compare the simple solution with the best one.
+- **50 interview questions, not 500.** A 30-second answer, a runnable proof, the common trap and the follow-ups. Rate yourself, and what you missed comes back. Plus a timed mock round.
+- **40 problems, not 400.** Each teaches a pattern. Solve it first, then compare the simple solution with the best one.
 - **Practice on every lesson.** Predict the output, write the code, fix the bug, rebuild a built-in. Hidden tests, up to 3 hints, a solution you can show and hide, "compare with mine", and your code saved as you type.
 - **Every example runs and edits.** Press Run to see what *your* browser prints. Press Edit to change it. No `// Expected output` comments.
 - **Safe by design.** Your code runs in a separate Web Worker (or a locked-down iframe for DOM lessons). An infinite loop is stopped, never freezes the page.
 - **Proven in three engines.** CI runs every example and every exercise in Chromium, Firefox and WebKit. When engines differ, the lesson tells you.
 - **Correct about what's new.** Lessons about newer features carry the ES edition that brought them (up to ES2027), checked against TC39's finished proposals.
+
+![An exercise: five of six hidden tests pass, and the failing one shows the expected and the received value](docs/images/practice.png)
 
 ## Syllabus
 
@@ -38,13 +45,9 @@ A free, open-source JavaScript course where every example runs live in your brow
 | Under the Hood | Memory & GC, performance, security |
 | Modern JS & Interview | What's new ES2015 → ES2027, output puzzles, polyfills, problem-solving patterns, design patterns |
 
-## Try the Practice Lab now
+## For contributors
 
-Open [`prototype/dist/practice-lab.html`](prototype/dist/practice-lab.html) in a browser: one lesson ("What a closure is") with a runnable example and three exercises, built on the same engine the site will use.
-
-## For contributors (and Claude)
-
-Start with [CLAUDE.md](CLAUDE.md), then [docs/VISION.md](docs/VISION.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PRACTICE-LAB.md](docs/PRACTICE-LAB.md), [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) and [docs/SETUP.md](docs/SETUP.md).
+Found a mistake? Every lesson has an "Edit these notes on GitHub" link. To run the site, start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PRACTICE-LAB.md](docs/PRACTICE-LAB.md), [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) and [CLAUDE.md](CLAUDE.md) (the project rules).
 
 ```bash
 npm install
@@ -55,7 +58,6 @@ npm run e2e                               # every page in 3 engines at 360px (af
 npm run check                             # prove every exercise, problem and example in Chromium
 npm run check:exercises -- --browser=all  # the same in Chromium, Firefox and WebKit (also check:problems, check:examples)
 npm run gen:syllabus                      # syllabus/syllabus.mjs → docs/SYLLABUS.md + topic files
-cd prototype && npm install && node build.mjs   # rebuild the prototype
 ```
 
 ## Also by the author

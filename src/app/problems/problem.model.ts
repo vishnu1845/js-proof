@@ -1,5 +1,5 @@
 // PROBLEM MODEL
-// 30 problems, few on purpose: each one teaches a pattern or is asked again and again.
+// 40 problems, few on purpose: each one teaches a pattern or is asked again and again.
 // The list below is light (menus, search, routes). The heavy part of a problem is its markdown
 // file, content/<slug>.md, loaded only on its page. Format: docs/CONTENT-GUIDE.md.
 import type { ExerciseLevel } from '@practice/exercise.model';

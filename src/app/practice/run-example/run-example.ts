@@ -1,18 +1,9 @@
-import { isPlatformBrowser } from '@angular/common';
-import {
-  Component,
-  computed,
-  inject,
-  input,
-  linkedSignal,
-  PLATFORM_ID,
-  resource,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
-import { CodeHighlighter } from '@core/content/code-highlighter';
+import { injectHighlighted } from '@core/content/code-highlighter';
 import type { RunExample as Example } from '@core/content/notes';
+import { Html } from '@shared/html/html';
 import { ConsoleView } from '../console-view/console-view';
 import { CodeEditor } from '../editor/code-editor';
 import { injectEngine } from '../engine';
@@ -22,12 +13,12 @@ import { RunnerService } from '../runner/runner-service';
 import { StepThrough } from '../step-through/step-through';
 
 /**
- * A ```js run block of the notes. The server renders plain code and the recorded output (SEO, no
+ * A ```js run block of the notes. The server renders the code and the recorded output (SEO, no
  * layout shift). Run executes it in a sandbox; Edit swaps in the editor (lazy, CodeMirror) so the
  * reader can change anything and run their own version. Step plays the run line by line.
  */
 @Component({
-  imports: [ConsoleView, CodeEditor, NgIcon, StepThrough],
+  imports: [ConsoleView, CodeEditor, Html, NgIcon, StepThrough],
   selector: 'app-run-example',
   styleUrl: './run-example.scss',
   templateUrl: './run-example.html',
@@ -37,8 +28,6 @@ export class RunExample {
 
   private readonly runner = inject(RunnerService);
   private readonly router = inject(Router);
-  private readonly highlighter = inject(CodeHighlighter);
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   protected readonly engine = injectEngine();
 
   /** The code on screen: the original until the reader edits it. */
@@ -63,10 +52,10 @@ export class RunExample {
     return sameOutput(expected, printedLines(result.logs));
   });
 
-  protected readonly highlighted = resource({
-    params: () => (this.isBrowser ? this.code() : undefined),
-    loader: ({ params }) => this.highlighter.toHtml(params, 'javascript'),
-  });
+  protected readonly highlighted = injectHighlighted(() => ({
+    code: this.code(),
+    lang: 'javascript',
+  }));
 
   protected async run(): Promise<void> {
     if (this.running()) return;

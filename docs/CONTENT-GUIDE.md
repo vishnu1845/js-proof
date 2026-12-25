@@ -116,7 +116,7 @@ The full reference is `src/app/topics/11-closures/what-is-a-closure/exercises.ts
 
 ## Interview questions (`src/app/interview/questions/<slug>.md`)
 
-Exactly 40. To add one, replace a weaker one. Register it in `question-list.ts` and `question-content.ts`.
+Exactly 50. To add one, replace a weaker one. Register it in `question-list.ts` and `question-content.ts`.
 
 | Heading | What it holds |
 | --- | --- |
@@ -129,7 +129,7 @@ Exactly 40. To add one, replace a weaker one. Register it in `question-list.ts` 
 
 ## Problems (`src/app/problems/content/<slug>.md`)
 
-Exactly 30. Each teaches a pattern or is asked all the time. Register it in `problem-list.ts` and `problem-content.ts`; the reference is `two-sum.md`.
+Exactly 40. Each teaches a pattern or is asked all the time. Register it in `problem-list.ts` and `problem-content.ts`; the reference is `two-sum.md`.
 
 | Heading | What it holds |
 | --- | --- |

@@ -21,7 +21,7 @@ export default class ProblemsIndex {
     {
       id: 'logic',
       title: 'Logic',
-      text: 'Numbers, strings and arrays. In this order, each pattern first appears in its easiest form.',
+      text: 'Numbers, strings, arrays, a linked list and a tree. In this order, each pattern first appears in its easiest form.',
       problems: PROBLEMS.filter(({ track }) => track === 'logic'),
     },
     {
@@ -52,6 +52,7 @@ export default class ProblemsIndex {
       idea: 'Remember in a Map',
       slug: 'two-sum',
     },
+    { clue: 'Things that belong together', idea: 'A key in a Map', slug: 'group-anagrams' },
     { clue: 'How many times, same letters', idea: 'Frequency counter', slug: 'valid-anagram' },
     { clue: 'Compare from both ends, or in place', idea: 'Two pointers', slug: 'valid-palindrome' },
     {
@@ -63,6 +64,13 @@ export default class ProblemsIndex {
     { clue: 'Nested, matching, undo', idea: 'Stack', slug: 'valid-parentheses' },
     { clue: 'Biggest, smallest, best so far', idea: 'Running best', slug: 'maximum-subarray' },
     { clue: 'Things that overlap', idea: 'Sort first', slug: 'merge-intervals' },
+    {
+      clue: 'Everything except this one',
+      idea: 'Left and right parts',
+      slug: 'product-except-self',
+    },
+    { clue: 'A chain of nodes', idea: 'Save next first', slug: 'reverse-linked-list' },
+    { clue: 'Level by level, the shortest way', idea: 'Breadth first search', slug: 'tree-levels' },
     { clue: 'Nested data, however deep', idea: 'Recursion', slug: 'flatten-array' },
     { clue: 'Recursion is too slow', idea: 'Save the answers (DP)', slug: 'fibonacci' },
   ].map((item) => ({ ...item, problem: findProblem(item.slug)?.title }));

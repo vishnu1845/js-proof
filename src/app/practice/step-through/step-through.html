@@ -99,10 +99,11 @@
               }
             </dd>
           </div>
-        } @empty {
-          <p class="note">No variables here yet.</p>
         }
       </dl>
+      @if (!variables().length) {
+        <p class="note">No variables here yet.</p>
+      }
     }
   </div>
 </div>

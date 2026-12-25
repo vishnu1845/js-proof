@@ -7,11 +7,16 @@
   <ng-icon name="lucideMenu" aria-hidden="true" />
 </button>
 
-<a class="mobile-brand" routerLink="/" aria-label="JSProof home">
+<a class="mobile-brand" routerLink="/" aria-label="JS Proof home">
   <app-logo />
 </a>
 
-<button class="search" type="button" aria-label="Search lessons" (click)="searchClick.emit()">
+<button
+  class="search"
+  type="button"
+  aria-label="Search lessons Ctrl K"
+  (click)="searchClick.emit()"
+>
   <ng-icon name="lucideSearch" aria-hidden="true" />
   <span class="search-text">Search lessons</span>
   <kbd>Ctrl K</kbd>

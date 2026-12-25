@@ -783,7 +783,7 @@ export const TOPICS = [
       ['stack-and-binary-search', 'Stack & binary search'],
       ['recursion-to-dp', 'From recursion to dynamic programming'],
     ],
-    practice: ['the patterns behind the 30 problems of /problems: each lesson links to its problems and adds 2 new ones'],
+    practice: ['the patterns behind the 40 problems of /problems: each lesson links to its problems and adds 2 new ones'],
   },
   {
     id: 52, slug: 'design-patterns', title: 'Design Patterns in JavaScript', part: 'interview', level: 'advanced',

@@ -5,10 +5,10 @@ import { oneLine, watchProgram } from './watch-program';
 
 // The code of every problem is proven in real browsers by scripts/check-problems.mjs
 describe('Problems', () => {
-  it('are 30, each with its own content file', () => {
+  it('are 40, each with its own content file', () => {
     const slugs = PROBLEMS.map(({ slug }) => slug);
-    expect(slugs).toHaveLength(30);
-    expect(new Set(slugs).size).toBe(30);
+    expect(slugs).toHaveLength(40);
+    expect(new Set(slugs).size).toBe(40);
     expect(Object.keys(PROBLEM_CONTENT).sort()).toEqual([...slugs].sort());
   });
 

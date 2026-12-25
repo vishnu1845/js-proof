@@ -143,3 +143,24 @@ test('an example can be edited, run, reset and opened in the Playground', async 
   await expect(page).toHaveURL(/\/playground#code=/);
   await expect(page.locator('app-playground .cm-content')).toContainText("['Zoro', 'Luffy']");
 });
+
+test('code keeps its colors: from the page itself, after an edit, and in the next lesson', async ({
+  page,
+}) => {
+  await page.goto(LESSON);
+  const example = page.locator('app-run-example').first();
+  const original = await example.locator('.shiki').innerText();
+
+  await example.getByRole('button', { name: 'Edit' }).click();
+  await typeCode(page, example, 'console.log("Kakashi");');
+  await example.getByRole('button', { name: 'Done' }).click();
+  await expect(example.locator('.shiki')).toHaveText('console.log("Kakashi");');
+  await example.getByRole('button', { name: 'Reset' }).click();
+  await expect(example.locator('.shiki')).toHaveText(original);
+
+  // The same component now shows other code
+  await page.locator('.pager-link.is-next').click();
+  await expect(page.locator('#lesson-title')).toHaveText('Private state with closures');
+  await expect(example.locator('.shiki')).toBeVisible();
+  await expect(example.locator('.shiki')).not.toHaveText(original);
+});

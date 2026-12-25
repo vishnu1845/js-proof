@@ -8,7 +8,7 @@ import { PROBLEMS } from '@problems/problem-list';
 
 const RATING_LABEL = { yes: 'Knew it', almost: 'Almost', no: 'Not yet' } as const;
 
-/** /interview: the 40 questions by group, how ready the reader is, and what to do today. */
+/** /interview: the 50 questions by group, how ready the reader is, and what to do today. */
 @Component({
   imports: [NgIcon, RouterLink],
   selector: 'app-interview-index',

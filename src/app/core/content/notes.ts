@@ -199,7 +199,7 @@ function linkTopics(html: string, topicOf: (number: number) => TopicTarget | und
   });
 }
 
-/** Markdown → HTML. Angular still sanitizes the result when it is bound to [innerHTML]. */
+/** Markdown → HTML. writeHtml() sanitizes the result before it reaches the page. */
 export function renderMarkdown(
   source: string,
   topicOf: (number: number) => TopicTarget | undefined = () => undefined,

@@ -47,12 +47,19 @@ test('every page carries its own title, description and canonical URL', async ({
   expect(problem.canonical).toBe(`${SITE}/problems/two-sum`);
 });
 
+test('a shared link shows the preview image', async ({ request }) => {
+  const html = await (await request.get('/closures/what-is-a-closure')).text();
+  expect(html).toContain(`<meta property="og:image" content="${SITE}/share.png">`);
+  expect((await request.get('/share.png')).status()).toBe(200);
+});
+
 test('a lesson is readable without JavaScript: notes, code and recorded output', async ({
   request,
 }) => {
   const html = await (await request.get('/closures/what-is-a-closure')).text();
   expect(html).toContain('A <strong>closure</strong> is a function');
   expect(html).toContain('makeGreeter');
+  expect(html).toContain('class="shiki'); // colored at build time, so phones don't load Shiki
   expect(html).toContain('Hello, Naruto!'); // the ```output block, prerendered as "Expected output"
 });
 

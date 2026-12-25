@@ -1,6 +1,6 @@
 import type { QuestionGroup } from './question.model';
 
-// THE 40 QUESTIONS, few on purpose: if you can answer these, you can answer their many variations.
+// THE 50 QUESTIONS, few on purpose: if you can answer these, you can answer their many variations.
 // The answers live in questions/<slug>.md (docs/CONTENT-GUIDE.md). `lessons` and `problems` are the
 // pages to open when an answer isn't clear yet.
 export const QUESTION_GROUPS: readonly QuestionGroup[] = [
@@ -60,6 +60,12 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
           '/references-and-copying/value-vs-reference',
           '/references-and-copying/mutation-traps',
         ],
+        problems: ['deep-equal'],
+      },
+      {
+        slug: 'strict-mode',
+        question: 'What is strict mode?',
+        lessons: ['/this-keyword/default-binding', '/execution-context/function-execution-context'],
         problems: [],
       },
     ],
@@ -99,6 +105,16 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
         problems: [],
       },
       {
+        slug: 'callbacks',
+        question: 'What is a callback, and what is a higher-order function?',
+        lessons: [
+          '/functional-patterns/higher-order-functions',
+          '/callbacks-and-timers/sync-vs-async-callbacks',
+          '/callbacks-and-timers/callback-hell',
+        ],
+        problems: ['array-reduce'],
+      },
+      {
         slug: 'execution-context',
         question: 'What is an execution context, and what is the call stack?',
         lessons: ['/execution-context/what-is-execution-context', '/execution-context/call-stack'],
@@ -112,6 +128,18 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
           '/functional-patterns/higher-order-functions',
         ],
         problems: ['memoize'],
+      },
+      {
+        slug: 'currying',
+        question: 'What is currying?',
+        lessons: ['/functional-patterns/currying', '/call-apply-bind/bind'],
+        problems: ['curry', 'pipe'],
+      },
+      {
+        slug: 'iife',
+        question: 'What is an IIFE?',
+        lessons: ['/functions/iife', '/closures/module-pattern'],
+        problems: [],
       },
     ],
   },
@@ -138,16 +166,28 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
         problems: ['event-emitter'],
       },
       {
+        slug: 'oop-pillars',
+        question: 'What are the four pillars of OOP in JavaScript?',
+        lessons: ['/classes/four-pillars', '/classes/private-fields', '/classes/mixins'],
+        problems: [],
+      },
+      {
         slug: 'shallow-deep-copy',
         question: 'What is the difference between a shallow and a deep copy?',
         lessons: ['/references-and-copying/shallow-copy', '/references-and-copying/deep-copy'],
         problems: ['deep-clone'],
       },
       {
+        slug: 'freeze-vs-seal',
+        question: 'What is the difference between const, Object.freeze and Object.seal?',
+        lessons: ['/property-descriptors/freeze-seal-prevent', '/property-descriptors/deep-freeze'],
+        problems: [],
+      },
+      {
         slug: 'map-vs-object',
         question: 'When do you use a Map instead of an object?',
         lessons: ['/map-and-set/map', '/map-and-set/set', '/map-and-set/choosing-a-collection'],
-        problems: ['two-sum'],
+        problems: ['two-sum', 'lru-cache'],
       },
     ],
   },
@@ -233,6 +273,16 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
         problems: [],
       },
       {
+        slug: 'fetch-errors',
+        question: 'Does fetch reject on a 404?',
+        lessons: [
+          '/fetch-and-abort/response-ok',
+          '/fetch-and-abort/fetch-basics',
+          '/fetch-and-abort/retries-and-backoff',
+        ],
+        problems: ['retry'],
+      },
+      {
         slug: 'debounce-vs-throttle',
         question: 'What is the difference between debounce and throttle?',
         lessons: ['/callbacks-and-timers/debounce', '/callbacks-and-timers/throttle'],
@@ -273,6 +323,21 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
         problems: [],
       },
       {
+        slug: 'rendering',
+        question: 'What is the difference between reflow and repaint?',
+        lessons: [
+          '/page-lifecycle/critical-rendering-path',
+          '/callbacks-and-timers/request-animation-frame',
+        ],
+        problems: [],
+      },
+      {
+        slug: 'web-workers',
+        question: 'How do you run heavy code without freezing the page?',
+        lessons: ['/observers-and-workers/web-workers', '/page-lifecycle/long-tasks'],
+        problems: [],
+      },
+      {
         slug: 'cors',
         question: 'What is CORS?',
         lessons: ['/fetch-and-abort/cors-basics'],
@@ -297,6 +362,12 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
         problems: [],
       },
       {
+        slug: 'polyfills',
+        question: 'What is a polyfill, and what is a transpiler?',
+        lessons: ['/polyfills/array-polyfills', '/tooling-and-runtimes/transpilers-and-polyfills'],
+        problems: ['array-reduce'],
+      },
+      {
         slug: 'memory-leaks',
         question: 'What causes a memory leak in JavaScript?',
         lessons: [
@@ -304,7 +375,7 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
           '/memory/finding-leaks',
           '/map-and-set/weakmap-and-weakset',
         ],
-        problems: [],
+        problems: ['lru-cache'],
       },
       {
         slug: 'generators',

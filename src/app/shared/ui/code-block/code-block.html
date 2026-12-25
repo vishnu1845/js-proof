@@ -7,8 +7,8 @@
 </div>
 
 <div class="code-surface">
-  @if (highlighted.value(); as html) {
-    <div [innerHTML]="html"></div>
+  @if (highlighted(); as html) {
+    <div [appHtml]="html"></div>
   } @else {
     <pre><code>{{ code() }}</code></pre>
   }

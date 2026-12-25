@@ -1,6 +1,6 @@
 import type { ProblemInfo } from './problem.model';
 
-// THE 30 PROBLEMS, in learning order: each pattern appears first in its easiest form.
+// THE 40 PROBLEMS, in learning order: each pattern appears first in its easiest form.
 export const PROBLEMS: readonly ProblemInfo[] = [
   // LOGIC
   {
@@ -52,6 +52,15 @@ export const PROBLEMS: readonly ProblemInfo[] = [
     summary: 'Find the first character that appears only once.',
   },
   {
+    slug: 'remove-duplicates',
+    title: 'Remove Duplicates',
+    track: 'logic',
+    pattern: 'Remember in a Set',
+    level: 'easy',
+    summary:
+      'Keep every value once, in order. A Set does it in one line, but can you write the loop?',
+  },
+  {
     slug: 'string-compression',
     title: 'String Compression',
     track: 'logic',
@@ -100,6 +109,14 @@ export const PROBLEMS: readonly ProblemInfo[] = [
     summary: 'One buy, one sell, the biggest profit, in a single pass.',
   },
   {
+    slug: 'group-anagrams',
+    title: 'Group Anagrams',
+    track: 'logic',
+    pattern: 'A key in a Map',
+    level: 'medium',
+    summary: 'Put words with the same letters together by finding a key they share.',
+  },
+  {
     slug: 'valid-parentheses',
     title: 'Valid Parentheses',
     track: 'logic',
@@ -116,12 +133,29 @@ export const PROBLEMS: readonly ProblemInfo[] = [
     summary: 'Find a value in a sorted array by throwing away half of it each time.',
   },
   {
+    slug: 'reverse-linked-list',
+    title: 'Reverse a Linked List',
+    track: 'logic',
+    pattern: 'Three pointers',
+    level: 'easy',
+    summary: 'Turn a chain of nodes around, one arrow at a time.',
+  },
+  {
     slug: 'maximum-subarray',
     title: 'Maximum Subarray',
     track: 'logic',
     pattern: 'Running best',
     level: 'medium',
     summary: "The biggest sum of neighbouring numbers: Kadane's algorithm.",
+  },
+  {
+    slug: 'product-except-self',
+    title: 'Product of Array Except Self',
+    track: 'logic',
+    pattern: 'Left and right parts',
+    level: 'medium',
+    summary:
+      'For each position, multiply all the others, without division and without a second loop.',
   },
   {
     slug: 'rotate-array',
@@ -163,6 +197,14 @@ export const PROBLEMS: readonly ProblemInfo[] = [
     level: 'medium',
     summary: 'Join meetings that overlap into one block.',
   },
+  {
+    slug: 'tree-levels',
+    title: 'Tree Level by Level',
+    track: 'logic',
+    pattern: 'Breadth first search',
+    level: 'medium',
+    summary: 'Read a tree from top to bottom, one level at a time.',
+  },
 
   // JAVASCRIPT
   {
@@ -190,12 +232,28 @@ export const PROBLEMS: readonly ProblemInfo[] = [
     summary: 'Turn [1, [2, [3]]] into [1, 2, 3] without flat(), then without recursion.',
   },
   {
+    slug: 'array-to-tree',
+    title: 'Flat List to Tree',
+    track: 'js',
+    pattern: 'A Map of nodes',
+    level: 'medium',
+    summary: 'Turn comments or a menu with parent ids into a nested tree.',
+  },
+  {
     slug: 'deep-clone',
     title: 'Deep Clone',
     track: 'js',
     pattern: 'Recursion',
     level: 'medium',
     summary: 'Copy nested objects, arrays, dates and Maps, and survive a cycle.',
+  },
+  {
+    slug: 'deep-equal',
+    title: 'Deep Equal',
+    track: 'js',
+    pattern: 'Recursion',
+    level: 'medium',
+    summary: 'Do two objects have the same content? Why JSON is not enough.',
   },
   {
     slug: 'array-reduce',
@@ -206,12 +264,28 @@ export const PROBLEMS: readonly ProblemInfo[] = [
     summary: 'Your own reduce, with the case most people miss: no starting value.',
   },
   {
+    slug: 'pipe',
+    title: 'Build pipe()',
+    track: 'js',
+    pattern: 'Closure and reduce',
+    level: 'easy',
+    summary: 'Join small functions into one: the result of each goes into the next.',
+  },
+  {
     slug: 'memoize',
     title: 'Memoize',
     track: 'js',
     pattern: 'Closure and cache',
     level: 'medium',
     summary: 'Remember results, for any number of arguments.',
+  },
+  {
+    slug: 'lru-cache',
+    title: 'LRU Cache',
+    track: 'js',
+    pattern: 'A Map with an order',
+    level: 'medium',
+    summary: 'A cache with a limit that forgets what was not used for the longest time.',
   },
   {
     slug: 'curry',
@@ -236,6 +310,14 @@ export const PROBLEMS: readonly ProblemInfo[] = [
     pattern: 'Promises',
     level: 'medium',
     summary: 'Wait for many promises, keep their order, fail fast.',
+  },
+  {
+    slug: 'retry',
+    title: 'Retry With Backoff',
+    track: 'js',
+    pattern: 'Promises',
+    level: 'medium',
+    summary: 'Try a failing request again, and wait longer each time.',
   },
   {
     slug: 'async-pool',

@@ -897,7 +897,7 @@
 | 6 | Stack & binary search | `stack-and-binary-search` |  |
 | 7 | From recursion to dynamic programming | `recursion-to-dp` |  |
 
-**Practice:** the patterns behind the 30 problems of /problems: each lesson links to its problems and adds 2 new ones
+**Practice:** the patterns behind the 40 problems of /problems: each lesson links to its problems and adds 2 new ones
 
 ### 52 · Design Patterns in JavaScript
 

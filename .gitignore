@@ -28,6 +28,7 @@ __screenshots__/
 # Images (except docs)
 *.png
 !docs/**/*.png
+!public/**/*.png
 
 # System and secrets
 .DS_Store
