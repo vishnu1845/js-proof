@@ -16,7 +16,7 @@ export interface GlossaryTerm {
 }
 
 // THE GLOSSARY: kept in A–Z order by slug. Terms are added with the lessons that teach them
-// (CLAUDE.md, "next" step 4), so every entry links to a lesson that exists.
+// (docs/CONTENT-GUIDE.md), so every entry links to a lesson that exists.
 export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: 'accessor-property',

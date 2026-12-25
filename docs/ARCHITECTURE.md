@@ -14,7 +14,6 @@ JSProof is an Angular 22 app: standalone components, signals, zoneless, OnPush, 
 ```text
 js-proof/
 ├── CONTRIBUTING.md           # start here: run it, change it, prove it
-├── CLAUDE.md                 # the project rules and the lessons learned
 ├── docs/                     # VISION, SYLLABUS (generated), ARCHITECTURE, PRACTICE-LAB, CONTENT-GUIDE, ROADMAP
 ├── syllabus/syllabus.mjs     # the syllabus: single source of truth
 ├── scripts/
