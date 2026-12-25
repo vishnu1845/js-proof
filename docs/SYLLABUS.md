@@ -176,7 +176,7 @@
 
 ### 09 · Functions
 
-**Basic** · folder `src/app/topics/09-functions` · URL `/functions`
+**Basic** · folder `src/app/topics/09-function-basics` · URL `/function-basics`
 
 | # | Lesson | Slug | ES |
 | --- | --- | --- | --- |

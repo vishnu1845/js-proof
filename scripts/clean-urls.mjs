@@ -3,7 +3,7 @@
 // which slows down every shared link and disagrees with our canonical URLs. about.html is served at /about.
 // It also puts the 404 page at 404.html, where hosts look for it. Without one, Cloudflare treats
 // the site as a single-page app and serves index.html for every unknown URL.
-import { readFileSync, renameSync, rmdirSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, rmdirSync } from 'node:fs';
 
 const DIST = 'dist/js-proof';
 const { routes } = JSON.parse(readFileSync(`${DIST}/prerendered-routes.json`, 'utf8'));
@@ -19,5 +19,11 @@ for (const path of pages) {
   } catch {
     // a topic folder that still holds its lessons
   }
+}
+// Cloudflare Pages doesn't upload a folder with this name: it is reserved for its own server code
+if (existsSync(`${DIST}/browser/functions`)) {
+  throw new Error(
+    'No page may start with /functions/: Cloudflare Pages would answer it with a 404',
+  );
 }
 console.log(`clean URLs: ${pages.length} pages moved to <path>.html`);

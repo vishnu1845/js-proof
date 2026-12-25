@@ -1,8 +1,8 @@
 import { Topic } from '@core/models/topic.model';
 
-export const functionsTopic: Topic = {
+export const functionBasicsTopic: Topic = {
   id: 9,
-  slug: 'functions',
+  slug: 'function-basics',
   title: 'Functions',
   part: 'functions',
   level: 'basic',

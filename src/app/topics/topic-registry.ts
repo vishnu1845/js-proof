@@ -7,7 +7,7 @@ import { coercionAndEqualityTopic } from './05-coercion-and-equality/topic';
 import { controlFlowTopic } from './06-control-flow/topic';
 import { numbersAndMathTopic } from './07-numbers-and-math/topic';
 import { stringsTopic } from './08-strings/topic';
-import { functionsTopic } from './09-functions/topic';
+import { functionBasicsTopic } from './09-function-basics/topic';
 import { executionContextTopic } from './10-execution-context/topic';
 import { closuresTopic } from './11-closures/topic';
 import { thisKeywordTopic } from './12-this-keyword/topic';
@@ -62,7 +62,7 @@ export const TOPICS: readonly Topic[] = [
   controlFlowTopic,
   numbersAndMathTopic,
   stringsTopic,
-  functionsTopic,
+  functionBasicsTopic,
   executionContextTopic,
   closuresTopic,
   thisKeywordTopic,

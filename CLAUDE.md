@@ -6,7 +6,7 @@ JSProof is a JavaScript learning site by Vishnu (sibling of NgMastery, his Angul
 
 ## Status
 
-**Version 1.0.0, complete (25 Dec 2026).** All 52 topics are written: 395 lessons, 657 exercises, 99 glossary terms. `/interview` has 50 questions, `/problems` has 40 problems, and the step-through player works on examples, solutions and in the `/playground`. Everything is proven in Chromium, Firefox and WebKit by the GitHub check. Topic 11 is the reference topic. **Next: deploy, then improve what readers report** (`docs/ROADMAP.md`).
+**Version 1.0.0, complete (25 Dec 2026).** All 52 topics are written: 395 lessons, 657 exercises, 99 glossary terms. `/interview` has 50 questions, `/problems` has 40 problems, and the step-through player works on examples, solutions and in the `/playground`. Everything is proven in Chromium, Firefox and WebKit by the GitHub check. Topic 11 is the reference topic. **Live since 25 Dec 2026: https://js-proof.pages.dev** (Cloudflare Pages builds every push to `main`). **Next: improve what readers report** (`docs/ROADMAP.md`).
 
 ## Working with Vishnu
 
@@ -82,6 +82,7 @@ Each topic has a page under Vishnu's "JavaScript" page (https://app.notion.com/p
 - **Snow and confetti:** `core/effects/effects-store.ts` decides when, `layout/effects/effects.ts` draws both on one canvas. Snow starts by itself only on the home page from 1 December to 15 January, never for readers who ask for less motion. Keep it off lessons by default.
 - **Code colors are in the prerendered HTML** (`injectHighlighted()` in `core/content/code-highlighter.ts`, `[appHtml]`). The browser loads Shiki only for new code (an edit, an in-app navigation). Markdown and code are written with `writeHtml()` (`shared/html/html.ts`), not `[innerHTML]`: that paints prerendered text a second time, which made phones slow.
 - **Pages are `about.html`, not `about/index.html`** (`scripts/clean-urls.mjs`, the last postbuild step), so Cloudflare serves `/about` without a redirect.
+- **No URL may start with `/functions/`.** Cloudflare Pages reserves that folder for its own server code and silently leaves it out, so topic 09 was a 404 on launch day. Its slug is `function-basics` now, and `clean-urls.mjs` stops a build that brings the folder back. After a deploy, open every URL of the live sitemap once.
 - **Punctuation after `</a>`, `</strong>` or `</code>` in a template** ends up on its own line (Prettier) and shows as "word ,". Reword so the tag isn't followed by a comma or a full stop.
 - **`public/share.png` (1200×630) is the LinkedIn/WhatsApp preview.** It shows "52 topics · 657 exercises": make a new one if those change.
 - **WebKit surprises (24 Dec 2026):** `return f()` in strict code is a proper tail call, so an endless recursion never overflows (write `1 + f()`); `response.json()` rejects with an error that only has the *name* `SyntaxError`; `import(url, { with: { type: 'json' } })` ran a JavaScript `data:` URL.

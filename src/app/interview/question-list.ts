@@ -101,7 +101,7 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'arrow-functions',
         question: 'How are arrow functions different from normal functions?',
-        lessons: ['/functions/arrow-functions', '/this-keyword/arrow-this'],
+        lessons: ['/function-basics/arrow-functions', '/this-keyword/arrow-this'],
         problems: [],
       },
       {
@@ -138,7 +138,7 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
       {
         slug: 'iife',
         question: 'What is an IIFE?',
-        lessons: ['/functions/iife', '/closures/module-pattern'],
+        lessons: ['/function-basics/iife', '/closures/module-pattern'],
         problems: [],
       },
     ],

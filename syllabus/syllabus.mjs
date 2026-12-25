@@ -149,7 +149,7 @@ export const TOPICS = [
 
   // PART 2 · FUNCTIONS & SCOPE
   {
-    id: 9, slug: 'functions', title: 'Functions', part: 'functions', level: 'basic',
+    id: 9, slug: 'function-basics', title: 'Functions', part: 'functions', level: 'basic',
     legacy: ['5_Function'],
     lessons: [
       ['declaration-vs-expression', 'Declaration vs expression'],

@@ -17,8 +17,8 @@
 
 - [x] All lessons, questions and problems written and proven
 - [x] Link preview image, sitemap, `robots.txt`, `llms.txt`, a real 404 page
-- [ ] Live on Cloudflare Pages: project `js-proof`, branch `main`, build `npm run build`, output `dist/js-proof/browser`
-- [ ] If the address isn't `js-proof.pages.dev`: change it in `src/app/core/app-links.ts`, `src/index.html`, `public/robots.txt`, `e2e/seo.spec.ts` and `README.md`
+- [x] Live at https://js-proof.pages.dev since 25 Dec 2026 (Cloudflare Pages: project `js-proof`, build `npm run build`, output `dist/js-proof/browser`). Every push to `main` goes live by itself
+- [ ] The LinkedIn post
 
 ## Next
 
