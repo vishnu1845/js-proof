@@ -65,7 +65,7 @@ With `call`, the code is a function and the reader can change the input. Code wi
 lesson page ──runCode(factory, { code, tests, mode, env })──► SandboxFactory
                                                               │
                          env: 'worker' (default)              │            env: 'dom'
-              new Worker('/sandbox/worker.js') ◄──────────────┴──────────► <iframe sandbox="allow-scripts"
+              new Worker('/sandbox/worker.js') ◄──────────────┴──────────► <iframe sandbox="allow-scripts allow-forms"
                      │  importScripts('runtime.js')                          src="/sandbox/frame.html">
                      ▼                                                        + loop protection (acorn)
             runtime: console capture · timer tracking · test()/expect() · run code+tests as module/script
@@ -79,7 +79,8 @@ lesson page ──runCode(factory, { code, tests, mode, env })──► SandboxF
 | `public/sandbox/worker.js`, `frame.html` | The two sandbox shells. Static files: cached, no `blob:` workers needed |
 | `practice/runner/run-code.ts` | Host side, framework-free: starts a fresh sandbox per run, streams logs, enforces limits, terminates or removes the sandbox when done |
 | `practice/runner/site-sandbox.ts` | The site's factory; lazy-loads loop protection only for DOM runs |
-| `practice/runner/loop-protect.ts` | For the frame (it may share the page's thread): every loop checks the clock and throws after the limit. Inserts code on the same line so error line numbers stay right |
+| `practice/runner/with-page.ts` | UI builds: puts the given HTML and CSS into the frame before the code, on the first line |
+| `practice/runner/loop-protect.ts` | For the frame (it may share the page's thread): a loop that keeps the page busy for longer than the limit throws. The clock starts again for every event, so click handlers of a live preview work however old the page is. Inserts code on the same line so error line numbers stay right |
 | `practice/check-prediction.ts` | Compares a predicted output with the real one, line by line |
 | `practice/exercise.model.ts` | The `Exercise` and `ExerciseProgress` types |
 | `scripts/check-exercises.mjs` | CI proof for every `exercises.ts` (see below) |
@@ -110,7 +111,7 @@ logs()                       // console lines printed so far: expect(logs()).toE
 
 ### Security
 
-- Reader code **never** runs on the site's page. Workers have no DOM and are terminated after each run. The frame is `sandbox="allow-scripts"` **without** `allow-same-origin`, so it has an opaque origin: no access to the site's DOM, cookies or storage (tested: reading `parent.document` throws `SecurityError`).
+- Reader code **never** runs on the site's page. Workers have no DOM and are terminated after each run. The frame is `sandbox="allow-scripts allow-forms"` **without** `allow-same-origin`, so it has an opaque origin: no access to the site's DOM, cookies or storage (tested: reading `parent.document` throws `SecurityError`).
 - Messages from the frame are accepted only when `e.source` is that frame.
 - Each run uses a new worker or frame: no state leaks between runs or between exercises.
 

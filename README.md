@@ -13,7 +13,7 @@ A free, open-source JavaScript course where every example runs live in your brow
 
 ![Bubble sort running one step at a time: the current line, the variables and the array change with every step](docs/images/step-through.gif)
 
-52 topics · 395 lessons · 657 exercises · 50 interview questions · 40 coding problems · a Playground
+52 topics · 395 lessons · 657 exercises · 55 interview questions · 40 coding problems · 12 interfaces to build · a Playground
 
 ## Start here
 
@@ -21,15 +21,17 @@ A free, open-source JavaScript course where every example runs live in your brow
 | --- | --- |
 | Learn JavaScript from the first variable | [How JavaScript runs](https://js-proof.pages.dev/how-javascript-runs/what-is-javascript) |
 | Finally understand closures | [What a closure is](https://js-proof.pages.dev/closures/what-is-a-closure) |
-| Get ready for an interview | [50 questions](https://js-proof.pages.dev/interview), then a [mock round](https://js-proof.pages.dev/interview/mock) |
+| Get ready for an interview | [55 questions](https://js-proof.pages.dev/interview), then a [mock round](https://js-proof.pages.dev/interview/mock) |
 | Practise logic | [40 problems](https://js-proof.pages.dev/problems) |
+| Practise the UI round | [12 interfaces to build](https://js-proof.pages.dev/build) |
 | Watch your own code run step by step | [Playground](https://js-proof.pages.dev/playground) |
 
 ## What makes it different
 
 - **Watch code run.** Press Step on an example or a solution and see each line, every variable, array pointers and the call stack, forwards and backwards. It works with your own code in the Playground.
-- **50 interview questions, not 500.** A 30-second answer, a runnable proof, the common trap and the follow-ups. Rate yourself, and what you missed comes back. Plus a timed mock round.
+- **55 interview questions, not 500.** A 30-second answer, a runnable proof, the common trap and the follow-ups. Rate yourself, and what you missed comes back. Plus a timed mock round.
 - **40 problems, not 400.** Each teaches a pattern. Solve it first, then compare the simple solution with the best one.
+- **12 interfaces to build.** Tabs, modal, autocomplete and more: the UI round of a frontend interview. The HTML and CSS are given; you get a live preview, and hidden tests that also check the keyboard.
 - **Practice on every lesson.** Predict the output, write the code, fix the bug, rebuild a built-in. Hidden tests, up to 3 hints, a solution you can show and hide, "compare with mine", and your code saved as you type.
 - **Every example runs and edits.** Press Run to see what *your* browser prints. Press Edit to change it. No `// Expected output` comments.
 - **Safe by design.** Your code runs in a separate Web Worker (or a locked-down iframe for DOM lessons). An infinite loop is stopped, never freezes the page.

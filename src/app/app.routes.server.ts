@@ -27,6 +27,14 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   {
+    path: 'build/:slug',
+    renderMode: RenderMode.Prerender,
+    async getPrerenderParams() {
+      const { BUILDS } = await import('@builds/build-list');
+      return BUILDS.map(({ slug }) => ({ slug }));
+    },
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender,
   },

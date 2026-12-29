@@ -37,6 +37,10 @@ export const routes: Routes = [
         loadChildren: () => import('./pages/problems/problems-routes'),
       },
       {
+        path: 'build',
+        loadChildren: () => import('./pages/builds/builds-routes'),
+      },
+      {
         path: 'playground',
         title: 'JavaScript Playground',
         data: {

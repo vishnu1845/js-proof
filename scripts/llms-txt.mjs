@@ -24,14 +24,15 @@ function line(path) {
 }
 
 const inside = (folder) => paths.filter((path) => path.startsWith(`/${folder}/`));
-const folders = ['interview', 'problems', 'glossary'];
+const questions = inside('interview').filter((path) => !/\/(mock|cheat-sheet)$/.test(path));
+const folders = ['interview', 'problems', 'build', 'glossary'];
 const lessons = paths.filter(
   (path) => path.split('/').length === 3 && !folders.includes(path.split('/')[1]),
 );
 
 const text = `# JSProof
 
-> Learn JavaScript topic by topic, with runnable examples, 50 interview questions and 40 coding problems. Every example is checked in real browser engines.
+> Learn JavaScript topic by topic, with runnable examples, ${questions.length} interview questions, ${inside('problems').length} coding problems and ${inside('build').length} interfaces to build. Every example is checked in real browser engines.
 
 ## Interview questions
 
@@ -40,6 +41,10 @@ ${inside('interview').map(line).join('\n')}
 ## Coding problems
 
 ${inside('problems').map(line).join('\n')}
+
+## Interfaces to build
+
+${inside('build').map(line).join('\n')}
 
 ## Lessons
 

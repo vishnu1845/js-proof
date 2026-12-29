@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { inCollection, lessonUrls, urls } from './site-urls';
 
-// EVERY PAGE THE BUILD PRERENDERED: home, about, glossary, lessons, interview, problems, 404
+// EVERY PAGE THE BUILD PRERENDERED: home, about, glossary, lessons, interview, problems, build, 404
 
 test('the build prerendered the site pages', () => {
   expect(urls).toEqual(
@@ -14,6 +14,8 @@ test('the build prerendered the site pages', () => {
       '/interview/closures',
       '/problems',
       '/problems/two-sum',
+      '/build',
+      '/build/counter',
       '/404',
       '/closures/what-is-a-closure',
     ]),
@@ -22,7 +24,7 @@ test('the build prerendered the site pages', () => {
 
 for (const url of urls) {
   test(`${url} opens with no errors and fits a 360px phone`, async ({ page }, info) => {
-    // Glossary, interview and problem pages share one template each: one engine is enough
+    // Glossary, interview, problem and build pages share one template each: one engine is enough
     test.skip(inCollection(url) && info.project.name !== 'chromium', 'checked in Chromium');
 
     const problems: string[] = [];

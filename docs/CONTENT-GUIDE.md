@@ -116,7 +116,7 @@ The full reference is `src/app/topics/11-closures/what-is-a-closure/exercises.ts
 
 ## Interview questions (`src/app/interview/questions/<slug>.md`)
 
-Exactly 50. To add one, replace a weaker one. Register it in `question-list.ts` and `question-content.ts`.
+Exactly 55. To add one, replace a weaker one. Register it in `question-list.ts` and `question-content.ts`.
 
 | Heading | What it holds |
 | --- | --- |
@@ -145,3 +145,20 @@ Exactly 40. Each teaches a pattern or is asked all the time. Register it in `pro
 | `## Mistakes`, `## Follow-ups` | As people really make them, and as interviewers really ask |
 
 `npm run check:problems` must be green.
+
+## Builds (`src/app/builds/content/<slug>.md`)
+
+Exactly 12, in learning order. Each is a small interface that interviews really ask for. Register it in `build-list.ts` and `build-content.ts`; the reference is `counter.md`.
+
+| Heading | What it holds |
+| --- | --- |
+| `## Task` | The function to write, in 1–3 sentences. It gets a `root`, so two of them can live on one page |
+| `## Rules` | A list of everything the hidden tests check, and nothing they don't |
+| `## Ask first` | What to ask the interviewer, with the answer for this version |
+| `## HTML`, `## CSS` | Given to the reader. The CSS is small; a base style comes from `with-page.ts` |
+| `## Hints` | 2–4, numbered, from a nudge to almost the answer |
+| `## Starter`, `## Tests`, `## Solution` | ` ```js ` blocks. Starter and solution end with the call that starts the interface. A test begins with a clean page: `document.body.innerHTML = pageHtml`. Test what a user does and sees, not how the code is written |
+| `## Why` | Why the solution looks like this |
+| `## Remember`, `## Mistakes`, `## Follow-ups` | As for problems |
+
+`npm run check:builds` must be green.

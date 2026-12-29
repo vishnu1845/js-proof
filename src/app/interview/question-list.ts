@@ -1,6 +1,6 @@
 import type { QuestionGroup } from './question.model';
 
-// THE 50 QUESTIONS, few on purpose: if you can answer these, you can answer their many variations.
+// THE 55 QUESTIONS, few on purpose: if you can answer these, you can answer their many variations.
 // The answers live in questions/<slug>.md (docs/CONTENT-GUIDE.md). `lessons` and `problems` are the
 // pages to open when an answer isn't clear yet.
 export const QUESTION_GROUPS: readonly QuestionGroup[] = [
@@ -294,6 +294,12 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
         lessons: ['/fetch-and-abort/race-conditions', '/fetch-and-abort/abort-controller'],
         problems: ['debounce'],
       },
+      {
+        slug: 'websocket-vs-sse',
+        question: 'WebSocket, Server-Sent Events or polling: when do you use which?',
+        lessons: ['/fetch-and-abort/fetch-basics', '/fetch-and-abort/retries-and-backoff'],
+        problems: ['retry'],
+      },
     ],
   },
   {
@@ -332,6 +338,16 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
         problems: [],
       },
       {
+        slug: 'page-speed',
+        question: 'A page is slow. How do you make it faster?',
+        lessons: [
+          '/performance/measuring',
+          '/performance/lazy-loading-code',
+          '/page-lifecycle/long-tasks',
+        ],
+        problems: ['memoize'],
+      },
+      {
         slug: 'web-workers',
         question: 'How do you run heavy code without freezing the page?',
         lessons: ['/observers-and-workers/web-workers', '/page-lifecycle/long-tasks'],
@@ -347,6 +363,22 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
         slug: 'xss',
         question: 'What is XSS, and how do you prevent it?',
         lessons: ['/security/xss', '/dom/text-vs-html', '/security/csp'],
+        problems: [],
+      },
+      {
+        slug: 'csrf',
+        question: 'What is CSRF, and how do you prevent it?',
+        lessons: [
+          '/security/tokens-and-storage',
+          '/browser-storage/cookies',
+          '/fetch-and-abort/cors-basics',
+        ],
+        problems: [],
+      },
+      {
+        slug: 'spa-routing',
+        question: 'How does routing work in a single-page app?',
+        lessons: ['/events/default-actions', '/events/event-delegation'],
         problems: [],
       },
     ],
@@ -366,6 +398,12 @@ export const QUESTION_GROUPS: readonly QuestionGroup[] = [
         question: 'What is a polyfill, and what is a transpiler?',
         lessons: ['/polyfills/array-polyfills', '/tooling-and-runtimes/transpilers-and-polyfills'],
         problems: ['array-reduce'],
+      },
+      {
+        slug: 'testing-types',
+        question: 'Unit, integration and end-to-end tests: what is the difference?',
+        lessons: ['/functional-patterns/pure-functions', '/tooling-and-runtimes/lint-and-format'],
+        problems: ['event-emitter'],
       },
       {
         slug: 'memory-leaks',

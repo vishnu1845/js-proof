@@ -95,7 +95,7 @@ export type RunEvent = { type: 'log'; line: LogLine } | { type: 'clear' };
 /** How the host creates sandboxes. The site serves them as static files; the prototype inlines them. */
 export interface SandboxFactory {
   worker(): Worker;
-  /** An <iframe sandbox="allow-scripts"> already in the page and loaded. */
+  /** A sandboxed <iframe> already in the page and loaded. */
   frame(): Promise<HTMLIFrameElement>;
   /** For dom runs: rewrites loops so an infinite loop throws instead of freezing the page. */
   protectLoops?(code: string, limitMs: number): string;

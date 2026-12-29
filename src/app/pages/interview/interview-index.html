@@ -58,7 +58,7 @@
 <section class="group" aria-labelledby="plan">
   <h2 id="plan">One week to go?</h2>
   <p class="hint">
-    About an hour a day: read the questions of one group, solve the problems, then review what is
+    One to two hours a day: answer the questions of one group, solve and build, then review what is
     due.
   </p>
   <div class="table-wrap">
@@ -68,6 +68,7 @@
           <th scope="col">Day</th>
           <th scope="col">Questions</th>
           <th scope="col">Problems</th>
+          <th scope="col">Build</th>
         </tr>
       </thead>
       <tbody>
@@ -78,6 +79,12 @@
             <td>
               @for (problem of item.solve; track problem.slug) {
                 <a [routerLink]="['/problems', problem.slug]">{{ problem.title }}</a>
+                {{ $last ? '' : ' · ' }}
+              }
+            </td>
+            <td>
+              @for (build of item.build; track build.slug) {
+                <a [routerLink]="['/build', build.slug]">{{ build.title }}</a>
                 {{ $last ? '' : ' · ' }}
               }
             </td>

@@ -8,10 +8,10 @@ import { QUESTIONS } from './question-list';
 const LESSONS = TOPICS.flatMap((topic) => topic.lessons.map((lesson) => lessonUrl(topic, lesson)));
 
 describe('Interview questions', () => {
-  it('are 50, each with its own content file', () => {
+  it('are 55, each with its own content file', () => {
     const slugs = QUESTIONS.map(({ slug }) => slug);
-    expect(slugs).toHaveLength(50);
-    expect(new Set(slugs).size).toBe(50);
+    expect(slugs).toHaveLength(55);
+    expect(new Set(slugs).size).toBe(55);
     expect(Object.keys(QUESTION_CONTENT).sort()).toEqual([...slugs].sort());
   });
 

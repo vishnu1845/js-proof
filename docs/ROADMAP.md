@@ -9,8 +9,9 @@
 | Topics | 52 |
 | Lessons | 395 |
 | Exercises | 657 |
-| Interview questions | 50, on purpose |
+| Interview questions | 55, on purpose |
 | Coding problems | 40, on purpose |
+| Interfaces to build | 12 |
 | Glossary terms | 99 |
 
 ## Launch: 1 January 2027
@@ -25,7 +26,7 @@
 What readers report comes first. After that, in this order:
 
 - [ ] `/practice`: every exercise with filters (topic, kind, level, status), and a review that brings back missed ones after 1, 3 and 7 days, as the interview questions already do
-- [ ] A browser coding round with `env: 'dom'`: todo list, star rating, accordion, autocomplete, modal, infinite scroll
+- [x] A browser coding round: `/build`, 12 interfaces with a live preview (29 Dec 2026). Later maybe: carousel, infinite scroll, data table
 - [ ] The microtask and task queues in the step-through player, for the event loop lessons
 - [ ] JavaScript error index: `x is not a function`, `Cannot access 'x' before initialization` and others, with the exact message of each engine
 - [ ] Share images for single puzzles
@@ -47,3 +48,4 @@ What readers report comes first. After that, in this order:
 | 25 Dec 2026 | Launch check: code colored at build time (phone lessons: Lighthouse performance 57 → 80 to 91, main content after 0.8 s instead of 5.1 s), share image, `about.html` URLs and cache rules for Cloudflare, accessibility fixes, README with the step player. Version 1.0.0 |
 | 25 Dec 2026 | 10 more questions (callbacks, currying, IIFE, strict mode, freeze and seal, OOP pillars, polyfills, rendering, web workers, fetch errors) and 10 more problems (duplicates, anagram groups, product except self, linked list, tree levels, deep equal, list to tree, LRU cache, pipe, retry), on Vishnu's OK: 50 and 40 now, and still few on purpose |
 | 25 Dec 2026 | Docs cleaned up for the public repo: CONTRIBUTING.md is new; the setup guide, the first prototype and the planning report are gone (they stay in the git history) |
+| 29 Dec 2026 | After a look at NamasteDev, Chai aur Code, MDN, BigFrontEnd and GreatFrontEnd: `/build`, the UI round (12 interfaces, given HTML and CSS, live preview, hidden tests that also check the keyboard), and 5 more questions (CSRF, WebSocket and SSE, kinds of tests, SPA routing, page speed): 55 now |

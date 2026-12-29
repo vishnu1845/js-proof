@@ -18,22 +18,50 @@ export async function siteSandbox(env: 'worker' | 'dom'): Promise<SandboxFactory
   };
 }
 
-/**
- * Adds an invisible <iframe sandbox="allow-scripts"> and resolves when its runtime says "ready".
- * Waiting for that message, not the load event, means the frame is listening before we post the code.
- */
+/** An invisible frame for one run. */
 function startFrame(): Promise<HTMLIFrameElement> {
-  return new Promise((resolve, reject) => {
-    const frame = document.createElement('iframe');
-    frame.setAttribute('sandbox', 'allow-scripts'); // never add allow-same-origin
-    frame.setAttribute('aria-hidden', 'true');
-    // As big as the page and see-through: browsers don't lay out or draw a frame of size 0,
-    // and then requestAnimationFrame never runs in it
-    frame.tabIndex = -1;
-    frame.style.cssText =
-      'position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;z-index:-1';
-    frame.src = '/sandbox/frame.html';
+  const frame = createFrame();
+  frame.setAttribute('aria-hidden', 'true');
+  // New Chrome versions ignore focus() in a frame nobody clicked in. Tests of tabs and menus need it
+  frame.allow = 'focus-without-user-activation *';
+  // As big as the page and see-through: browsers don't lay out or draw a frame of size 0,
+  // and then requestAnimationFrame never runs in it
+  frame.tabIndex = -1;
+  frame.style.cssText =
+    'position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;z-index:-1';
+  return whenReady(frame, document.body);
+}
 
+/** A visible frame the reader can click and type in. It replaces the last one in `host`. */
+export function openPreview(host: HTMLElement, label: string): Promise<HTMLIFrameElement> {
+  const open = () => {
+    const frame = createFrame();
+    frame.title = label;
+    frame.style.cssText = 'display:block;width:100%;height:100%;border:0';
+    host.replaceChildren();
+    return whenReady(frame, host);
+  };
+  // One more try, but not when a newer preview is already there
+  return open().catch((error) => {
+    if (host.childElementCount) throw error;
+    return open();
+  });
+}
+
+function createFrame(): HTMLIFrameElement {
+  const frame = document.createElement('iframe');
+  // Never add allow-same-origin. allow-forms: without it a form doesn't even fire "submit"
+  frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+  frame.src = '/sandbox/frame.html';
+  return frame;
+}
+
+/**
+ * Adds the frame to the page and resolves when its runtime says "ready". Waiting for that message,
+ * not the load event, means the frame is listening before we post the code.
+ */
+function whenReady(frame: HTMLIFrameElement, host: HTMLElement): Promise<HTMLIFrameElement> {
+  return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
       stop();
       frame.remove();
@@ -52,6 +80,6 @@ function startFrame(): Promise<HTMLIFrameElement> {
     }
 
     window.addEventListener('message', onMessage);
-    document.body.appendChild(frame);
+    host.append(frame);
   });
 }

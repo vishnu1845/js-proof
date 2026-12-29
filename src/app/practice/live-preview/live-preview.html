@@ -1,0 +1,14 @@
+<div class="bar">
+  <span class="label">
+    <ng-icon name="lucideMonitor" aria-hidden="true" />
+    {{ label() }}
+  </span>
+  <button class="btn-ghost" type="button" (click)="restart()">
+    <ng-icon name="lucideRotateCcw" aria-hidden="true" />
+    Start again
+  </button>
+</div>
+<div #stage class="stage"></div>
+@if (lines().length) {
+  <app-console-view [lines]="lines()" label="Console of the preview" />
+}

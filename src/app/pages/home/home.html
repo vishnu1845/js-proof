@@ -6,8 +6,8 @@
     </h1>
     <p class="hero-text">
       Learn it, run it, watch it think. {{ catalog.topics.length }} topics with live examples,
-      {{ questionCount }} interview questions and {{ problemCount }} coding problems. All in your
-      browser, all free.
+      {{ questionCount }} interview questions, {{ problemCount }} coding problems and
+      {{ buildCount }} interfaces to build. All in your browser, all free.
     </p>
     <div class="hero-actions">
       @if (startUrl(); as url) {
@@ -49,8 +49,8 @@
   </figure>
 </section>
 
-<!-- THREE WAYS IN -->
-<section class="ways" aria-label="Three ways to use this site">
+<!-- FOUR WAYS IN -->
+<section class="ways" aria-label="Four ways to use this site">
   @for (way of ways; track way.url) {
     <a class="way" [routerLink]="way.url">
       <ng-icon [name]="way.icon" aria-hidden="true" />

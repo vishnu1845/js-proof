@@ -22,6 +22,7 @@ npm start                      # http://localhost:4200
 | A lesson | `src/app/topics/NN-topic/lesson/`: `notes.md` and `exercises.ts` |
 | An interview question | `src/app/interview/questions/*.md` |
 | A coding problem | `src/app/problems/content/*.md` |
+| A UI build | `src/app/builds/content/*.md` |
 | A glossary word | `src/app/glossary/glossary-terms.ts` |
 | The code that runs reader code | `src/app/practice/runner/` and `public/sandbox/` |
 
@@ -31,7 +32,7 @@ npm start                      # http://localhost:4200
 
 - Simple English and short sentences. Explain why, not only what.
 - Modern JavaScript first: `let` and `const`, arrow functions, modules, `?.` and `??`.
-- Few but important: 50 questions and 40 problems. A new one replaces a weaker one.
+- Few but important: 55 questions, 40 problems and 12 builds. A new one replaces a weaker one.
 - For "which ES version", check [TC39's finished proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md), not a blog post.
 
 ## Prove it
@@ -41,7 +42,7 @@ npx playwright install         # once: the three test browsers
 npm run format                 # Prettier
 npm run lint
 npm run test:ci                # unit tests
-npm run check                  # every exercise, problem and example, in Chromium
+npm run check                  # every exercise, problem, build and example, in Chromium
 npm run build
 npm run e2e                    # every page on a small phone, in three browsers (takes a while)
 ```
@@ -51,6 +52,7 @@ To check only what you changed, add a filter:
 ```bash
 npm run check:exercises -- 11-closures
 npm run check:problems -- two-sum
+npm run check:builds -- counter
 npm run check:examples -- closures --browser=all
 ```
 

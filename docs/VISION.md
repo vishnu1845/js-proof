@@ -25,7 +25,7 @@ AI chat now answers "how do I…" questions, so plain written tutorials are losi
 3. **Proven in three engines.** CI runs every example and every exercise in Chromium (V8), Firefox (SpiderMonkey) and WebKit (JavaScriptCore). When they differ, the page says so.
 4. **Correct about what's new.** Lessons about newer features carry the ES edition that brought them, checked against TC39's finished-proposals table. (Many blogs still call Temporal and `using` ES2026; they are ES2027.)
 5. **Watch it run.** Press Step on an example or a solution and see the next line, every variable, array pointers and the call stack, forwards and backwards, with your own input. It is a recording of the real run, not a drawing.
-6. **Built for how people actually get hired.** 50 questions, not 500: a 30-second answer to say out loud, a runnable proof, the trap, the follow-ups, and a review that brings back what you missed. 40 problems, not 400: one per pattern or classic, from the simple solution to the best one.
+6. **Built for how people actually get hired.** 55 questions, not 500: a 30-second answer to say out loud, a runnable proof, the trap, the follow-ups, and a review that brings back what you missed. 40 problems, not 400: one per pattern or classic, from the simple solution to the best one.
 
 ## Decisions (Dec 2026)
 
@@ -33,7 +33,7 @@ AI chat now answers "how do I…" questions, so plain written tutorials are losi
 | --- | --- | --- |
 | Name | **JSProof** | Says the difference: nothing on the site is just claimed, everything runs |
 | Framework | **Angular 22, on NgMastery's shell** | The registry, sidebar, search, glossary, notes pipeline, prerendering, design system and CI already existed |
-| Interview answers | **50 questions, each with a runnable proof** (changed on 22 Dec 2026; first they were left out) | Readers want to clear interviews. Trying first, rating yourself and running the proof keeps it from being memorising |
+| Interview answers | **55 questions, each with a runnable proof** (changed on 22 Dec 2026; first they were left out) | Readers want to clear interviews. Trying first, rating yourself and running the proof keeps it from being memorising |
 | Editor | **CodeMirror 6** | Small and modular (~50–200 kB vs Monaco's MB), real touch support; Monaco officially has no mobile support |
 | Where code runs | **A fresh Web Worker per run** (DOM lessons: a sandboxed iframe with loop protection) | A stuck worker is killed with `terminate()`, so `while (true) {}` never freezes the page |
 | Hosting | **A static host that never sleeps** (Cloudflare Pages) | The site needs no server. Render's free plan sleeps after 15 minutes, which loses visitors from a LinkedIn post |

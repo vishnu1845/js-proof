@@ -1,6 +1,6 @@
 // SITEMAP: written after every build (npm "postbuild"), from the pages the build prerendered.
 // Lists the pages people search for: home, about, glossary, the lessons,
-// glossary terms, interview questions and problems.
+// glossary terms, interview questions, problems and builds.
 // Leaves out /404 and the topic redirects (/closures → its first lesson).
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -9,7 +9,7 @@ const site = /site: '([^']+)'/.exec(readFileSync('src/app/core/app-links.ts', 'u
 if (!site) throw new Error('No site URL in src/app/core/app-links.ts');
 
 const { routes } = JSON.parse(readFileSync(`${DIST}/prerendered-routes.json`, 'utf8'));
-const TOP_PAGES = ['/', '/about', '/glossary', '/interview', '/playground', '/problems'];
+const TOP_PAGES = ['/', '/about', '/build', '/glossary', '/interview', '/playground', '/problems'];
 
 const urls = Object.keys(routes)
   .filter((path) => TOP_PAGES.includes(path) || path.split('/').length === 3)

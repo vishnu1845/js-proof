@@ -15,6 +15,12 @@ export type ExerciseKind = 'predict' | 'write' | 'fix' | 'polyfill';
 
 export type ExerciseLevel = 'easy' | 'medium' | 'hard';
 
+/** The HTML and CSS a UI build starts with. The reader writes only the JavaScript. */
+export interface ExercisePage {
+  html: string;
+  css: string;
+}
+
 export interface Exercise {
   /** Unique in the lesson, kebab-case. Saved progress is keyed by `${topic}/${lesson}/${id}`. */
   id: string;
@@ -37,6 +43,8 @@ export interface Exercise {
   output?: string[];
   mode?: RunMode; // default 'module' (strict). 'script' for sloppy-mode lessons (this, var on window).
   env?: RunEnv; // default 'worker'. 'dom' when the code needs document/window.
+  /** UI builds: the page the code works on. It gets a live preview, and needs env 'dom'. */
+  page?: ExercisePage;
   /** Shown in /practice under "Interview classics". */
   interview?: boolean;
 }

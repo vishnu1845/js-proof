@@ -79,6 +79,11 @@
   </span>
 </div>
 
+<!-- UI BUILDS: what the reader's code looks like -->
+@if (exercise().page; as page) {
+  <app-live-preview [code]="previewed()" [page]="page" label="Your version" />
+}
+
 <!-- HINTS: one at a time, from a nudge to almost the answer -->
 @if (hintsShown().length) {
   <ol class="hints" aria-label="Hints">

@@ -1,0 +1,122 @@
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a routerLink="/build">Build</a>
+  <ng-icon name="lucideChevronRight" aria-hidden="true" />
+  <span>{{ info()?.skill ?? slug() }}</span>
+</nav>
+
+@if (info(); as info) {
+  <header class="head">
+    <p class="position">Build {{ index() + 1 }} of {{ total }}</p>
+    <h1>{{ info.title }}</h1>
+    <p class="badges">
+      <span class="badge">{{ info.level }}</span>
+      <span class="badge">{{ info.skill }}</span>
+      <span class="badge">about {{ info.minutes }} min</span>
+      @if (solved()) {
+        <span class="badge is-solved">
+          <ng-icon name="lucideCheck" aria-hidden="true" />
+          Built
+        </span>
+      }
+    </p>
+  </header>
+
+  <!-- 1. SEE IT -->
+  <section class="part" aria-labelledby="see">
+    <h2 id="see">
+      <span class="no">1</span>
+      See what you build
+    </h2>
+    <app-markdown [content]="build().task" />
+    @defer (on viewport; prefetch on idle) {
+      <app-live-preview
+        [code]="build().solution"
+        [page]="build().page"
+        label="The finished one: try it"
+      />
+    } @placeholder {
+      <div class="preview-space"></div>
+    }
+    <h3>The rules</h3>
+    <app-markdown [content]="build().rules" />
+    <div class="ask">
+      <h3>Ask before you code</h3>
+      <app-markdown [content]="build().askFirst" />
+    </div>
+  </section>
+
+  <!-- 2. BUILD IT -->
+  <section class="part" aria-labelledby="try">
+    <h2 id="try">
+      <span class="no">2</span>
+      Build it yourself
+    </h2>
+    <p class="hint">This HTML is already on the page. You only write the JavaScript.</p>
+    <app-code-block [code]="build().page.html" [lang]="'html'" label="HTML" />
+    <details class="disclosure">
+      <summary>The CSS</summary>
+      <app-code-block [code]="build().page.css" [lang]="'css'" />
+    </details>
+    @defer (on viewport; prefetch on idle) {
+      <app-code-lab [exercise]="exercise()" lessonKey="build" />
+    } @placeholder {
+      <app-code-block [code]="build().starter" label="Starter code" />
+    }
+  </section>
+
+  <!-- 3. COMPARE -->
+  <section class="part" aria-labelledby="solution">
+    <h2 id="solution">
+      <span class="no">3</span>
+      Compare
+    </h2>
+    <p class="hint">Open it after your own try. Yours can look different and still be right.</p>
+    <details class="disclosure">
+      <summary>One good solution, and why it looks like this</summary>
+      <div class="approach-body">
+        <app-markdown [content]="build().why" />
+        <app-code-block [code]="build().solution" />
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. REMEMBER -->
+  <section class="part" aria-labelledby="remember">
+    <h2 id="remember">
+      <span class="no">4</span>
+      Keep this
+    </h2>
+    <app-markdown class="callout" [content]="build().remember" />
+    <h3>Common mistakes</h3>
+    <app-markdown [content]="build().mistakes" />
+    <h3>They will ask next</h3>
+    @for (item of build().followUps; track item.question) {
+      <details class="disclosure">
+        <summary>{{ item.question }}</summary>
+        <app-markdown [content]="item.answer" />
+      </details>
+    }
+  </section>
+
+  <nav class="footer-nav" aria-label="Build navigation">
+    @if (previous(); as previous) {
+      <a class="btn" [routerLink]="['/build', previous.slug]">
+        <ng-icon name="lucideArrowLeft" aria-hidden="true" />
+        {{ previous.title }}
+      </a>
+    }
+    @if (next(); as next) {
+      <a class="btn btn-primary" [routerLink]="['/build', next.slug]">
+        {{ next.title }}
+        <ng-icon name="lucideArrowRight" aria-hidden="true" />
+      </a>
+    }
+    <a class="btn" routerLink="/build">All builds</a>
+  </nav>
+} @else {
+  <section class="part">
+    <h1>No build called “{{ slug() }}”</h1>
+    <p>It may have been renamed. The full list is on the Build page.</p>
+    <a class="btn" routerLink="/build">All builds</a>
+  </section>
+}

@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
+import { BUILDS } from '@builds/build-list';
 import { ProgressStore } from '@core/progress/progress-store';
 import { QUESTIONS } from '@interview/question-list';
 import { StepThrough } from '@practice/step-through/step-through';
@@ -21,7 +22,7 @@ const DEMO = {
   call: 'sort([5, 2, 9, 1])',
 };
 
-/** Home: the pitch, three ways in, the step-through player, and the full 52-topic map. */
+/** Home: the pitch, four ways in, the step-through player, and the full 52-topic map. */
 @Component({
   imports: [RouterLink, NgIcon, StepThrough],
   selector: 'app-home',
@@ -34,6 +35,7 @@ export default class Home {
 
   protected readonly questionCount = QUESTIONS.length;
   protected readonly problemCount = PROBLEMS.length;
+  protected readonly buildCount = BUILDS.length;
   protected readonly demo = DEMO;
   protected readonly ways = [
     {
@@ -53,6 +55,12 @@ export default class Home {
       icon: 'lucidePuzzle',
       title: `Solve ${PROBLEMS.length} problems`,
       text: 'Fewer, but each teaches a pattern. Then watch the solution run.',
+    },
+    {
+      url: '/build',
+      icon: 'lucideHammer',
+      title: `Build ${BUILDS.length} interfaces`,
+      text: 'Tabs, modal, autocomplete: the UI round, with a live preview and hidden tests.',
     },
   ];
 

@@ -44,14 +44,16 @@ js-proof/
         │   ├── steps/instrument.ts     # code → the same code that reports its steps (acorn, lazy)
         │   ├── step-through/           # <app-step-through>: plays the recorded steps
         │   ├── code-lab/               # one exercise card
+        │   ├── live-preview/           # <app-live-preview>: a UI build in a visible frame
         │   ├── practice-section/       # the Practice section of a lesson
         │   └── console-view/
-        ├── interview/                  # 50 questions: question-list.ts, questions/*.md, review-store.ts, answer, rating
+        ├── interview/                  # 55 questions: question-list.ts, questions/*.md, review-store.ts, answer, rating
         ├── problems/                   # 40 problems: problem-list.ts, content/*.md, parse-problem.ts
+        ├── builds/                     # 12 UI builds: build-list.ts, content/*.md, parse-build.ts
         ├── layout/                     # app shell, sidebar, top bar, command palette, topic shell (from NgMastery)
         ├── shared/                     # markdown, code-block, badges
         ├── glossary/                   # glossary-terms.ts (from NgMastery, new terms)
-        ├── pages/                      # home, about, glossary, interview, problems, playground, not-found
+        ├── pages/                      # home, about, glossary, interview, problems, builds, playground, not-found
         └── topics/
             ├── parts.ts · topic-registry.ts · catalog.ts
             └── NN-topic-slug/
@@ -89,16 +91,17 @@ TOPICS ──► topicRoutes() ──► /closures/what-is-a-closure
 | `/` | Home: what JSProof is, the step player, the syllabus with your progress |
 | `/:topic/:lesson` | A lesson |
 | `/playground` | Full-page editor + console, code shared through the URL hash |
-| `/interview`, `/interview/:slug` | The 50 questions, one page each |
+| `/interview`, `/interview/:slug` | The 55 questions, one page each |
 | `/interview/mock`, `/interview/cheat-sheet` | A mock round; all lines to remember and short answers on one page |
 | `/problems`, `/problems/:slug` | The 40 problems, one page each |
+| `/build`, `/build/:slug` | The 12 interfaces to build, one page each |
 | `/glossary`, `/glossary/:term` | 99 words, each in a line or two, with an example and the lessons that teach it |
 | `/about` | The project, the author (Software Developer), NgMastery link |
 | `/404` | Not found |
 
 ## Coding conventions
 
-Modern Angular only (standalone, signals, `inject()`, `@if`/`@for`/`@defer`, OnPush, zoneless), v20+ file naming (`practice-store.ts` → `PracticeStore`), path aliases (`@core/*`, `@practice/*`, `@topics/*`, `@shared/*`, `@layout/*`, `@glossary/*`), section comments `// SECTION NAME`, no `any`, strict TypeScript and templates.
+Modern Angular only (standalone, signals, `inject()`, `@if`/`@for`/`@defer`, OnPush, zoneless), v20+ file naming (`practice-store.ts` → `PracticeStore`), path aliases (`@core/*`, `@practice/*`, `@topics/*`, `@shared/*`, `@layout/*`, `@glossary/*`, `@interview/*`, `@problems/*`, `@builds/*`), section comments `// SECTION NAME`, no `any`, strict TypeScript and templates.
 
 ## Quality gates
 
@@ -109,6 +112,7 @@ Modern Angular only (standalone, signals, `inject()`, `@if`/`@for`/`@defer`, OnP
 | `npm run test:ci` | Vitest: registry (outline order, unique slugs, ES tags valid), glossary links, notes parser (` ```js run ` / ` ```output ` pairs), `check-prediction`, the runtime's `inspect` |
 | `npm run check:exercises -- --browser=all` | Every exercise proven in Chromium, Firefox, WebKit |
 | `npm run check:problems -- --browser=all` | Every solution, example, starter and "Watch it run" of the 40 problems |
+| `npm run check:builds -- --browser=all` | Every UI build: the solution passes its hidden tests, the starter doesn't |
 | `npm run check:examples -- --browser=all` | Every ` ```js run ` prints its ` ```output `, and prints the same while stepping |
 | `npm run build` | Static prerender of every route, budgets |
 | `npm run e2e` | Every page at 360px with no console errors and no sideways scroll; every ` ```js run ` prints its ` ```output ` (per engine); Practice Lab flows (run, hint, show/hide solution, compare, autosave) |

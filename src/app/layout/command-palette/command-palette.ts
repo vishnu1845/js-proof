@@ -1,8 +1,26 @@
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
+import { BUILDS } from '@builds/build-list';
+import { QUESTIONS } from '@interview/question-list';
+import { PROBLEMS } from '@problems/problem-list';
 import { Catalog, SearchResult, topicNumber } from '@topics/catalog';
 import type { GlossaryTerm } from '@glossary/glossary-terms';
+
+/** Everything to practise, as search results. */
+const PRACTICE: readonly SearchResult[] = [
+  ...QUESTIONS.map(({ question, slug }) => ({
+    label: question,
+    context: 'Interview',
+    url: `/interview/${slug}`,
+  })),
+  ...PROBLEMS.map(({ title, slug }) => ({
+    label: title,
+    context: 'Problem',
+    url: `/problems/${slug}`,
+  })),
+  ...BUILDS.map(({ title, slug }) => ({ label: title, context: 'Build', url: `/build/${slug}` })),
+];
 
 /**
  * Quick search (Ctrl/Cmd + K or "/"), built on the native <dialog> element:
@@ -29,7 +47,11 @@ export class CommandPalette {
   protected readonly results = computed<SearchResult[]>(() => {
     const query = this.query();
     if (query.trim())
-      return [...this.catalog.search(query, 8), ...this.searchTerms(query)].slice(0, 10);
+      return [
+        ...this.catalog.search(query, 6),
+        ...this.searchPractice(query).slice(0, 6),
+        ...this.searchTerms(query),
+      ].slice(0, 12);
     return this.catalog.lessonPath.slice(0, 6).map(({ topic, lesson, url }) => ({
       label: lesson.title,
       context: `${topicNumber(topic)} ${topic.title}`,
@@ -74,6 +96,11 @@ export class CommandPalette {
       this.router.navigateByUrl(this.results()[this.activeIndex()].url);
       this.close();
     }
+  }
+
+  private searchPractice(query: string): SearchResult[] {
+    const term = query.trim().toLowerCase();
+    return PRACTICE.filter(({ label }) => label.toLowerCase().includes(term));
   }
 
   private searchTerms(query: string): SearchResult[] {

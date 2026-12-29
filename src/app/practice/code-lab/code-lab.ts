@@ -16,6 +16,7 @@ import { checkPrediction, PredictionCheck } from '../check-prediction';
 import { ConsoleView } from '../console-view/console-view';
 import { CodeEditor } from '../editor/code-editor';
 import { injectEngine } from '../engine';
+import { LivePreview } from '../live-preview/live-preview';
 import type { Exercise, ExerciseKind, ExerciseProgress } from '../exercise.model';
 import { PracticeStore } from '../practice-store';
 import type { LogLine, RunResult } from '../runner/run-code';
@@ -41,7 +42,7 @@ const STATUS_LABEL = {
  * predict: the code is read-only until the reader has guessed and run it.
  */
 @Component({
-  imports: [CodeEditor, ConsoleView, Markdown, NgIcon],
+  imports: [CodeEditor, ConsoleView, LivePreview, Markdown, NgIcon],
   selector: 'app-code-lab',
   host: { '[attr.aria-labelledby]': 'titleId()' },
   styleUrl: './code-lab.scss',
@@ -84,6 +85,12 @@ export class CodeLab {
   /** predict: after the first run the code becomes editable ("change var to let and run again"). */
   protected readonly revealed = signal(false);
   protected readonly locked = computed(() => this.isPredict() && !this.revealed());
+
+  /** UI builds: the code the preview shows. It changes on Run, not on every key. */
+  protected readonly previewed = linkedSignal({
+    source: this.key,
+    computation: () => untracked(() => this.code()),
+  });
 
   // RESULTS
   protected readonly running = signal(false);
@@ -140,9 +147,16 @@ export class CodeLab {
     this.logs.set([]);
     this.result.set(null);
     this.check.set(null);
+    this.previewed.set(this.code());
 
     const result = await this.runner.run(
-      { code: this.code(), tests: exercise.tests, mode: exercise.mode, env: exercise.env },
+      {
+        code: this.code(),
+        tests: exercise.tests,
+        mode: exercise.mode,
+        env: exercise.env,
+        page: exercise.page,
+      },
       (line) => this.logs.update((lines) => [...lines, line]),
     );
     this.logs.set(result.logs);
@@ -206,6 +220,7 @@ export class CodeLab {
     this.code.set(this.exercise().starter);
     this.result.set(null);
     this.logs.set([]);
+    this.previewed.set(this.code());
     clearTimeout(this.saveTimer);
     this.saveTimer = undefined;
     this.store.update(this.key(), { draft: undefined });

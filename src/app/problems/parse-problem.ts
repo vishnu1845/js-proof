@@ -1,18 +1,9 @@
-import type { Approach, FollowUp, Problem, ProblemExample } from './problem.model';
-
-const CODE = /^```js(?: partial)?\n([\s\S]*?)^```$/m;
+import { CODE, codeOf, listItems, readFollowUps, readSections } from './markdown-parts';
+import type { Approach, Problem, ProblemExample } from './problem.model';
 
 /** Reads content/<slug>.md. Every "## " heading is one part of the page (docs/CONTENT-GUIDE.md). */
 export function parseProblem(markdown: string): Problem {
-  const sections = markdown
-    .replace(/\r\n/g, '\n')
-    .split(/^## /m)
-    .slice(1)
-    .map((chunk) => {
-      const newline = chunk.indexOf('\n');
-      return { title: chunk.slice(0, newline).trim(), body: chunk.slice(newline + 1).trim() };
-    });
-  const read = (title: string) => sections.find((section) => section.title === title)?.body ?? '';
+  const { sections, read } = readSections(markdown);
 
   return {
     statement: read('Problem'),
@@ -56,28 +47,4 @@ function readApproach(name: string, body: string): Approach {
     code: codeOf(body),
     partial: /^```js partial$/m.test(body),
   };
-}
-
-/** "### question" and its answer. */
-function readFollowUps(body: string): FollowUp[] {
-  return body
-    .split(/^### /m)
-    .slice(1)
-    .map((chunk) => {
-      const newline = chunk.indexOf('\n');
-      return { question: chunk.slice(0, newline).trim(), answer: chunk.slice(newline).trim() };
-    });
-}
-
-/** The first ```js block. */
-function codeOf(body: string): string {
-  return CODE.exec(body)?.[1].trimEnd() ?? '';
-}
-
-/** "1. first\n2. second" → ['first', 'second'] */
-function listItems(body: string): string[] {
-  return body
-    .split(/^\d+\. /m)
-    .slice(1)
-    .map((item) => item.trim());
 }

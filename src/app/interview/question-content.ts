@@ -52,4 +52,9 @@ export const QUESTION_CONTENT: Record<string, LazyDefault<string>> = {
   'memory-leaks': () => import('./questions/memory-leaks.md'),
   generators: () => import('./questions/generators.md'),
   'modern-javascript': () => import('./questions/modern-javascript.md'),
+  'websocket-vs-sse': () => import('./questions/websocket-vs-sse.md'),
+  csrf: () => import('./questions/csrf.md'),
+  'page-speed': () => import('./questions/page-speed.md'),
+  'spa-routing': () => import('./questions/spa-routing.md'),
+  'testing-types': () => import('./questions/testing-types.md'),
 };

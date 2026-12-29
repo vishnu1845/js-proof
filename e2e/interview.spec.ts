@@ -13,7 +13,7 @@ test('a question hides its answer, and rating it moves the progress', async ({ p
   await expect(page.locator('app-rating')).toContainText('again in 1 day');
 
   await page.goto('/interview'); // a full load: it was saved
-  await expect(page.locator('.progress')).toContainText('1 of 50 ready');
+  await expect(page.locator('.progress')).toContainText('1 of 55 ready');
 });
 
 test('a question I did not know comes back in the review', async ({ page }) => {
@@ -100,7 +100,7 @@ test('an example of a lesson can be stepped through', async ({ page }) => {
 });
 
 test('an unknown question or problem says so', async ({ page }) => {
-  for (const path of ['/interview/nothing', '/problems/nothing']) {
+  for (const path of ['/interview/nothing', '/problems/nothing', '/build/nothing']) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(404);
   }

@@ -1,0 +1,65 @@
+<header class="intro">
+  <h1>Build: {{ total }} small interfaces</h1>
+  <p class="lead">
+    Many frontend interviews give you a screen and 30 minutes. The HTML and CSS are here, you write
+    the JavaScript: no framework, a live preview, and hidden tests that also check the keyboard.
+  </p>
+  <div class="today">
+    <p>
+      <strong>{{ solvedCount() }}</strong>
+      of {{ total }} built
+    </p>
+    <a class="btn btn-primary" [routerLink]="['/build', nextUp().slug]">
+      {{ solvedCount() ? 'Next: ' + nextUp().title : 'Start with the ' + nextUp().title }}
+    </a>
+  </div>
+</header>
+
+<section class="track" aria-labelledby="list">
+  <h2 id="list">In this order</h2>
+  <p class="hint">Each one adds an idea that the later ones use again.</p>
+  <ol>
+    @for (build of builds(); track build.slug) {
+      <li>
+        <a [routerLink]="['/build', build.slug]">
+          <ng-icon
+            class="state"
+            [class.is-solved]="build.solved"
+            [name]="build.solved ? 'lucideCircleCheck' : 'lucideCode'"
+            [attr.aria-label]="build.solved ? 'Built' : null"
+            [attr.aria-hidden]="build.solved ? null : true"
+          />
+          <span class="title">{{ build.title }}</span>
+          <span class="pattern">{{ build.skill }}</span>
+          <span class="level">{{ build.minutes }} min</span>
+        </a>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="track" aria-labelledby="how">
+  <h2 id="how">How to work in the interview</h2>
+  <ol class="steps">
+    <li>
+      <strong>Ask first.</strong>
+      Two or three questions about the edges show more than ten fast lines.
+    </li>
+    <li>
+      <strong>Name the state.</strong>
+      Say what has to be saved, and keep it small. What you can work out, you don't save.
+    </li>
+    <li>
+      <strong>Write draw().</strong>
+      One function puts the state on the page. Every event changes the state, then calls it.
+    </li>
+    <li>
+      <strong>Make the simple way work,</strong>
+      then talk about the rest: keyboard, slow answers, long lists.
+    </li>
+    <li>
+      <strong>Try it like a user.</strong>
+      Click twice, press Tab, type HTML into the input. Say what you check.
+    </li>
+  </ol>
+</section>
