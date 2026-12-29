@@ -87,7 +87,7 @@ document.querySelector('#stop').addEventListener('click', stop);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 if (typeof stop === 'function') stop(); // the light that is already on the page
 const fresh = (times) => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const end = startLight(document.body, times);
   const on = () =>
     [...document.querySelectorAll('.lamp.is-on')].map((lamp) => lamp.dataset.color).join('+');

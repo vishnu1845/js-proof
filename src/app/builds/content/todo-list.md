@@ -98,7 +98,7 @@ createTodo(document.querySelector('.todo'));
 
 ```js
 const fresh = (...tasks) => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.todo');
   createTodo(root);
   const form = root.querySelector('form');

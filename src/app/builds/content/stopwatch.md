@@ -74,7 +74,7 @@ createStopwatch(document.querySelector('.stopwatch'));
 ```js
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const fresh = () => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.stopwatch');
   createStopwatch(root);
   const text = () => root.querySelector('output').textContent.trim();

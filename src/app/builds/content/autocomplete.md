@@ -110,7 +110,7 @@ createSearch(document.querySelector('.search'), searchHeroes);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const PAUSE = 260; // the 200 ms, and a little more
 const fresh = (search) => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.search');
   const asked = [];
   createSearch(root, (text) => {

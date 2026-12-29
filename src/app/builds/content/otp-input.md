@@ -67,7 +67,7 @@ createOtp(document.querySelector('.otp'), (code) => {
 
 ```js
 const fresh = () => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.otp');
   const codes = [];
   createOtp(root, (code) => codes.push(code));

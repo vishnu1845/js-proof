@@ -81,7 +81,7 @@ const parts = (root) => ({
   value: () => root.querySelector('output').textContent.trim(),
 });
 const fresh = () => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.counter');
   createCounter(root);
   return parts(root);
@@ -112,7 +112,7 @@ test('stops at 10 and disables plus', () => {
   expect(more.disabled).toBe(true);
 });
 test('two counters count on their own', () => {
-  document.body.innerHTML = pageHtml + pageHtml;
+  freshPage(2);
   const [first, second] = [...document.querySelectorAll('.counter')].map((root) => {
     createCounter(root);
     return parts(root);

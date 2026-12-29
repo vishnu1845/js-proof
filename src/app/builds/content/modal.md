@@ -79,7 +79,7 @@ createModal(document.querySelector('#open'), document.querySelector('dialog'));
 
 ```js
 const fresh = () => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const open = document.querySelector('#open');
   const dialog = document.querySelector('dialog');
   createModal(open, dialog);

@@ -157,7 +157,7 @@ Exactly 12, in learning order. Each is a small interface that interviews really 
 | `## Ask first` | What to ask the interviewer, with the answer for this version |
 | `## HTML`, `## CSS` | Given to the reader. The CSS is small; a base style comes from `with-page.ts` |
 | `## Hints` | 2–4, numbered, from a nudge to almost the answer |
-| `## Starter`, `## Tests`, `## Solution` | ` ```js ` blocks. Starter and solution end with the call that starts the interface. A test begins with a clean page: `document.body.innerHTML = pageHtml`. Test what a user does and sees, not how the code is written |
+| `## Starter`, `## Tests`, `## Solution` | ` ```js ` blocks. Starter and solution end with the call that starts the interface. A test begins with a clean page: `freshPage()`. Test what a user does and sees, not how the code is written |
 | `## Why` | Why the solution looks like this |
 | `## Remember`, `## Mistakes`, `## Follow-ups` | As for problems |
 

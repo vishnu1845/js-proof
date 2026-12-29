@@ -12,13 +12,15 @@ button { cursor: pointer; }
 
 /**
  * The code with its page. The setup stays on the first line, so line numbers in errors are right.
- * Tests start again from a clean page with `document.body.innerHTML = pageHtml`.
+ * Tests start again with `freshPage()`, or with the page twice: `freshPage(2)`. It empties the body
+ * first: Safari keeps what was typed in an <input> when the same innerHTML is set again.
  */
 export function withPage(code: string, page: ExercisePage): string {
   const style = JSON.stringify(`<style>${BASE_CSS}${page.css}</style>`);
   const html = JSON.stringify(page.html);
   return (
-    `globalThis.pageHtml=${html};document.head.insertAdjacentHTML('beforeend',${style});` +
-    `document.body.innerHTML=pageHtml;${code}`
+    `document.head.insertAdjacentHTML('beforeend',${style});` +
+    `globalThis.freshPage=(times=1)=>{document.body.replaceChildren();document.body.innerHTML=${html}.repeat(times)};` +
+    `freshPage();${code}`
   );
 }

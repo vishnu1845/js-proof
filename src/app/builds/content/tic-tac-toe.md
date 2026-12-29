@@ -91,7 +91,7 @@ createGame(document.querySelector('.game'));
 
 ```js
 const fresh = (...moves) => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.game');
   createGame(root);
   const cells = [...root.querySelectorAll('.board button')];

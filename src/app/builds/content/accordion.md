@@ -90,7 +90,7 @@ createAccordion(document.querySelector('.accordion'));
 
 ```js
 const fresh = () => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.accordion');
   createAccordion(root);
   const buttons = [...root.querySelectorAll('button')];

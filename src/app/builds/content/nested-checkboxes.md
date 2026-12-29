@@ -84,7 +84,7 @@ const DATA = [
   { label: 'Ramen' },
 ];
 const fresh = (data = DATA) => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.tree');
   createTree(root, data);
   const box = (label) => {

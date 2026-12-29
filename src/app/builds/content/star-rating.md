@@ -71,7 +71,7 @@ createRating(document.querySelector('.rating'), (rating) => {
 const send = (target, type, bubbles) =>
   target.dispatchEvent(new MouseEvent(type, { bubbles, relatedTarget: document.body }));
 const fresh = () => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.rating');
   const calls = [];
   createRating(root, (rating) => calls.push(rating));

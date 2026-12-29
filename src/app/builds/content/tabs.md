@@ -82,7 +82,7 @@ createTabs(document.querySelector('.tabs'));
 
 ```js
 const fresh = () => {
-  document.body.innerHTML = pageHtml;
+  freshPage();
   const root = document.querySelector('.tabs');
   createTabs(root);
   const tabs = [...root.querySelectorAll('[role="tab"]')];
