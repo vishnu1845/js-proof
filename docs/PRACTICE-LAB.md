@@ -79,6 +79,7 @@ lesson page ──runCode(factory, { code, tests, mode, env })──► SandboxF
 | `public/sandbox/worker.js`, `frame.html` | The two sandbox shells. Static files: cached, no `blob:` workers needed |
 | `practice/runner/run-code.ts` | Host side, framework-free: starts a fresh sandbox per run, streams logs, enforces limits, terminates or removes the sandbox when done |
 | `practice/runner/site-sandbox.ts` | The site's factory; lazy-loads loop protection only for DOM runs |
+| `public/sandbox/runtime.js`, TEST FOCUS | Safari ignores `focus()` in a frame nobody clicked in. For the hidden tests of a UI build, the frame remembers it instead |
 | `practice/runner/with-page.ts` | UI builds: puts the given HTML and CSS into the frame before the code, on the first line |
 | `practice/runner/loop-protect.ts` | For the frame (it may share the page's thread): a loop that keeps the page busy for longer than the limit throws. The clock starts again for every event, so click handlers of a live preview work however old the page is. Inserts code on the same line so error line numbers stay right |
 | `practice/check-prediction.ts` | Compares a predicted output with the real one, line by line |

@@ -8,12 +8,18 @@ const FRAME_START_MS = 5000;
 
 let protect: ((code: string, ms: number) => string) | undefined;
 
-export async function siteSandbox(env: 'worker' | 'dom'): Promise<SandboxFactory> {
+/** `focus`: the frame gets the focus, for code and tests that use focus() (UI builds). */
+export async function siteSandbox(env: 'worker' | 'dom', focus = false): Promise<SandboxFactory> {
   if (env === 'dom' && !protect) protect = (await import('./loop-protect')).protectLoops;
   return {
     worker: () => new Worker('/sandbox/worker.js', { name: 'jsproof-sandbox' }),
     // A frame that doesn't start (seen once in Firefox) is replaced by a fresh one, once
-    frame: () => startFrame().catch(() => startFrame()),
+    frame: async () => {
+      const frame = await startFrame().catch(() => startFrame());
+      // The page hands the focus over before the code runs, so it can't move in the middle of a test
+      if (focus) frame.focus();
+      return frame;
+    },
     protectLoops: protect,
   };
 }

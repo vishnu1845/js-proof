@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { expect, Page, test } from '@playwright/test';
+import { expect, Locator, Page, test } from '@playwright/test';
 
 // THE UI BUILDS: every solution in every engine, and the live preview the way a reader uses it
 
@@ -29,13 +29,18 @@ async function run(page: Page, code: string) {
   await page.keyboard.press('ControlOrMeta+Enter');
 }
 
+/** All tests pass. If not, the report names the ones that don't. */
+async function expectSolved(lab: Locator) {
+  await expect(lab.locator('.summary')).toBeVisible({ timeout: 30_000 });
+  await expect(lab.locator('.test.fail')).toHaveText([]);
+  await expect(lab.locator('.summary')).toContainText('Nice work');
+}
+
 for (const slug of slugs) {
   test(`${slug}: the solution passes its tests`, async ({ page }) => {
     const lab = await openLab(page, slug);
     await run(page, solutionOf(slug));
-    await expect(lab.locator('.summary')).toContainText('tests pass. Nice work', {
-      timeout: 30_000,
-    });
+    await expectSolved(lab);
   });
 }
 
@@ -51,7 +56,7 @@ test('the finished one can be used, and the list remembers what was built', asyn
   await expect(finished.locator('output')).toHaveText('0');
 
   await run(page, solutionOf('counter'));
-  await expect(lab.locator('.summary')).toContainText('Nice work', { timeout: 30_000 });
+  await expectSolved(lab);
   await page.goto('/build');
   await expect(page.locator('.today')).toContainText('1 of 12 built');
 });
@@ -84,7 +89,7 @@ document.querySelector('.less').addEventListener('click', () => {
 test('code that moves the focus gives it back to the editor', async ({ page }) => {
   const lab = await openLab(page, 'otp-input');
   await run(page, solutionOf('otp-input'));
-  await expect(lab.locator('.summary')).toContainText('Nice work', { timeout: 30_000 });
+  await expectSolved(lab);
   await expect(lab.locator('.cm-content').first()).toBeFocused();
 });
 

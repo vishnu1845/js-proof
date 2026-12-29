@@ -593,5 +593,30 @@
     });
   }
 
+  // TEST FOCUS
+  // Safari ignores focus() in a frame nobody clicked in, and the hidden tests of a UI build run in such
+  // a frame. There, a focus() the browser ignored is remembered, and document.activeElement answers
+  // with it. Not in the live preview: the reader clicks in it, so its focus is real.
+  function rememberFocus() {
+    const focus = HTMLElement.prototype.focus;
+    const active = Object.getOwnPropertyDescriptor(Document.prototype, 'activeElement').get;
+    let remembered = null;
+
+    HTMLElement.prototype.focus = function (options) {
+      focus.call(this, options);
+      if (active.call(document) === this) {
+        remembered = null;
+        return;
+      }
+      const canFocus = this.tabIndex >= 0 || this.hasAttribute('tabindex');
+      const isVisible = this.getClientRects().length > 0;
+      if (canFocus && isVisible && !this.matches(':disabled')) remembered = this;
+    };
+    Object.defineProperty(document, 'activeElement', {
+      get: () => (remembered && remembered.isConnected ? remembered : active.call(document)),
+    });
+  }
+
   G.__jspStart = start;
+  G.__jspRememberFocus = rememberFocus;
 })();

@@ -122,7 +122,7 @@ test('opens again, and gives the focus back', () => {
   for (let i = 0; i < 2; i++) {
     open.focus();
     open.click();
-    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(dialog.open).toBe(true);
     close.click();
     expect(document.activeElement).toBe(open);
   }

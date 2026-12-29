@@ -47,7 +47,12 @@ async function check({ files, filter }) {
     const run = (code) =>
       runCode(
         { ...sandbox, protectLoops },
-        { code: withPage(code, build.page), tests: build.tests, env: 'dom', settleMs: 100 },
+        {
+          code: withPage(`__jspRememberFocus();${code}`, build.page),
+          tests: build.tests,
+          env: 'dom',
+          settleMs: 100,
+        },
       );
 
     // PARTS

@@ -38,8 +38,11 @@ export class RunnerService {
         import('./site-sandbox'),
         import('./with-page'),
       ]);
-      const code = request.page ? withPage(request.code, request.page) : request.code;
-      const factory = await siteSandbox(env);
+      // For Safari, see TEST FOCUS in public/sandbox/runtime.js
+      const code = request.page
+        ? withPage(`__jspRememberFocus();${request.code}`, request.page)
+        : request.code;
+      const factory = await siteSandbox(env, !!request.page);
       const focused = document.activeElement;
       const result = await runCode(
         factory,
@@ -55,7 +58,7 @@ export class RunnerService {
           if (event.type === 'log') onLog?.(event.line);
         },
       );
-      // Code that calls focus() took it from the editor: give it back
+      // The frame took the focus from the editor: give it back
       if (focused instanceof HTMLElement && document.activeElement === document.body)
         focused.focus();
       return result;
